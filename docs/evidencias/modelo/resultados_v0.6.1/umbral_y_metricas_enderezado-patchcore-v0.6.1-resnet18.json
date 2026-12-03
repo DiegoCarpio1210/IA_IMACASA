@@ -1,0 +1,155 @@
+{
+  "artifact": "ml\\enderezado\\artifacts\\enderezado-patchcore-v0.6.1-resnet18",
+  "umbral_propuesto": {
+    "tool_version": "enderezado-threshold-proposal-v0.1.0",
+    "status": "proposed",
+    "objective": "youden_j",
+    "threshold": 1.773476243019104,
+    "threshold_direction": "score >= threshold => defectuosa",
+    "candidate": {
+      "threshold": 1.773476243019104,
+      "youden_j": 0.7614285714285715,
+      "metrics": {
+        "threshold": 1.773476243019104,
+        "tp": 136,
+        "fp": 21,
+        "tn": 79,
+        "fn": 4,
+        "tpr": 0.9714285714285714,
+        "fpr": 0.21,
+        "precision": 0.8662420382165605,
+        "specificity": 0.79,
+        "f1": 0.9158249158249159,
+        "youden_j": 0.7614285714285715,
+        "balanced_accuracy": 0.8807142857142858
+      }
+    },
+    "source_metrics_sha256": "a708ed270454aa6d55609b9366555de37f089f7e156d137b10d9e034b6ed956f",
+    "approval": {
+      "declared_by": null,
+      "note": null,
+      "recorded_at_utc": null
+    },
+    "production_ready": false,
+    "requires_human_approval": true,
+    "warnings": [
+      "Umbral propuesto sobre datos revisados, no validado industrialmente.",
+      "No se autoriza uso productivo sin evidencia independiente y aprobación registrada."
+    ],
+    "note": "La propuesta de umbral es descriptiva. No sustituye validación industrial, revisión humana ni registro formal de aprobación."
+  },
+  "calibracion": {
+    "AUROC": 0.8964285714285715,
+    "AP": 0.9158372667324777,
+    "candidato_youden": {
+      "threshold": 1.773476243019104,
+      "youden_j": 0.7614285714285715,
+      "metrics": {
+        "threshold": 1.773476243019104,
+        "tp": 136,
+        "fp": 21,
+        "tn": 79,
+        "fn": 4,
+        "tpr": 0.9714285714285714,
+        "fpr": 0.21,
+        "precision": 0.8662420382165605,
+        "specificity": 0.79,
+        "f1": 0.9158249158249159,
+        "youden_j": 0.7614285714285715,
+        "balanced_accuracy": 0.8807142857142858
+      }
+    }
+  },
+  "prueba_final": {
+    "golpes_todos": {
+      "n": 250,
+      "AUROC": 0.8717333333333334,
+      "AP": 0.9164711283013041,
+      "umbral": 1.773476243019104,
+      "recall_TPR": 0.9666666666666667,
+      "falsas_alarmas_FPR": 0.4,
+      "precision": 0.7837837837837838,
+      "matriz": {
+        "tp": 145,
+        "fp": 40,
+        "tn": 60,
+        "fn": 5
+      },
+      "bootstrap": {
+        "samples": 500,
+        "valid_samples": 500,
+        "seed": 0,
+        "roc_auc_ci95": {
+          "low": 0.8295185215292301,
+          "median": 0.8724816583558093,
+          "high": 0.912676819483932
+        },
+        "average_precision_ci95": {
+          "low": 0.8847054852815811,
+          "median": 0.917300751407871,
+          "high": 0.9480267962415271
+        }
+      }
+    },
+    "golpes_reales": {
+      "n": 150,
+      "AUROC": 0.8076,
+      "AP": 0.6863388671824036,
+      "umbral": 1.773476243019104,
+      "recall_TPR": 1.0,
+      "falsas_alarmas_FPR": 0.4,
+      "precision": 0.5555555555555556,
+      "matriz": {
+        "tp": 50,
+        "fp": 40,
+        "tn": 60,
+        "fn": 0
+      },
+      "bootstrap": {
+        "samples": 500,
+        "valid_samples": 500,
+        "seed": 0,
+        "roc_auc_ci95": {
+          "low": 0.7381827634937292,
+          "median": 0.808396998309356,
+          "high": 0.8703968253968254
+        },
+        "average_precision_ci95": {
+          "low": 0.5629793262170495,
+          "median": 0.6844852527293539,
+          "high": 0.8058584716514109
+        }
+      }
+    },
+    "golpes_sinteticos": {
+      "n": 200,
+      "AUROC": 0.9038,
+      "AP": 0.9204981017651368,
+      "umbral": 1.773476243019104,
+      "recall_TPR": 0.95,
+      "falsas_alarmas_FPR": 0.4,
+      "precision": 0.7037037037037037,
+      "matriz": {
+        "tp": 95,
+        "fp": 40,
+        "tn": 60,
+        "fn": 5
+      },
+      "bootstrap": {
+        "samples": 500,
+        "valid_samples": 500,
+        "seed": 0,
+        "roc_auc_ci95": {
+          "low": 0.8644998328901289,
+          "median": 0.9068420573107596,
+          "high": 0.9393881610160213
+        },
+        "average_precision_ci95": {
+          "low": 0.8808522393483629,
+          "median": 0.921563793073654,
+          "high": 0.9500259000580134
+        }
+      }
+    }
+  }
+}

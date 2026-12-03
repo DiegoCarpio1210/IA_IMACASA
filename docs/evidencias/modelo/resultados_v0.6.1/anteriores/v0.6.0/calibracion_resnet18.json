@@ -1,0 +1,53 @@
+{
+  "artifact": "ml\\enderezado\\artifacts\\enderezado-patchcore-v0.6.0-resnet18",
+  "blocked_reason": null,
+  "classes": {
+    "golpes_reales_m11-4": {
+      "available_count": 40,
+      "excluded_test_overlap_count": 0,
+      "excluded_test_overlap_images": [],
+      "method": "patchcore_candidate_unconfirmed",
+      "score_summary": {
+        "count": 40,
+        "max": 2.529608726501465,
+        "mean": 2.2063316702842712,
+        "min": 1.9687180519104004,
+        "p50": 2.234463930130005,
+        "p95": 2.3976981043815613
+      },
+      "usable_count": 40
+    },
+    "golpes_sinteticos": {
+      "available_count": 100,
+      "excluded_test_overlap_count": 0,
+      "excluded_test_overlap_images": [],
+      "method": "patchcore_candidate_unconfirmed",
+      "score_summary": {
+        "count": 100,
+        "max": 3.4306862354278564,
+        "mean": 2.348653473854065,
+        "min": 1.527715802192688,
+        "p50": 2.3481953144073486,
+        "p95": 3.092603862285614
+      },
+      "usable_count": 100
+    }
+  },
+  "dataset_manifest_sha256": "a7ad5ce78e2a4669ecdda681a660aba376632d5ba8df29b45c65e865e632e141",
+  "dataset_root": "C:\\Users\\danie\\OneDrive - KEY INSTITUTE\\Desktop\\Ciclo II 2026\\ML\\imacasa\\IA_IMACASA\\datos-locales\\dataset_patchcore",
+  "defect_classes": [
+    "golpes_reales_m11-4",
+    "golpes_sinteticos"
+  ],
+  "duplicate_counts": {
+    "calibration_internal": 0,
+    "test_internal": 0,
+    "total_groups": 0,
+    "train_overlaps": 0,
+    "validation_test_overlaps": 0
+  },
+  "excluded_defect_classes": [],
+  "module_version": "0.5.0",
+  "note": "Distribuciones descriptivas de calibración; no hay umbral calibrado ni decisión OK/DEFECTO. Las imágenes duplicadas en good/test se excluyeron por SHA-256.",
+  "status": "ok"
+}
