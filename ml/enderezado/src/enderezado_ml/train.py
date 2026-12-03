@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 
 from .backbones import FeatureExtractor
 from .config import PatchCoreConfig
@@ -15,6 +15,8 @@ def train_patchcore(
     config: PatchCoreConfig | None = None,
     *,
     dataset_provenance: Mapping[str, object] | None = None,
+    total_images: int | None = None,
+    progress_callback: Callable[[str, str], None] | None = None,
 ) -> PatchCoreModel:
     """Ajusta el banco de parches sin leer archivos ni calcular métricas.
 
@@ -27,4 +29,6 @@ def train_patchcore(
     return model.fit(
         normal_images,
         dataset_provenance=dataset_provenance,
+        total_images=total_images,
+        progress_callback=progress_callback,
     )

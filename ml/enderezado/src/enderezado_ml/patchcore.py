@@ -6,7 +6,8 @@ import hashlib
 import json
 import os
 import re
-from collections.abc import Iterable, Mapping
+import time
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -146,6 +147,8 @@ class PatchCoreModel:
         normal_images: Iterable[NormalImage],
         *,
         dataset_provenance: Mapping[str, object] | None = None,
+        total_images: int | None = None,
+        progress_callback: Callable[[str, str], None] | None = None,
     ) -> "PatchCoreModel":
         """Construye el banco de parches a partir de imágenes normales explícitas.
 
@@ -153,6 +156,10 @@ class PatchCoreModel:
         ``dataset_provenance`` se persiste como metadatos trazables cuando el
         llamador lo proporciona.
         """
+
+        def notify(stage: str, message: str) -> None:
+            if progress_callback is not None:
+                progress_callback(stage, message)
 
         provenance: dict[str, object] | None = None
         if dataset_provenance is not None:
@@ -177,6 +184,17 @@ class PatchCoreModel:
         grid_size: tuple[int, int] | None = None
         feature_dim: int | None = None
         sample_count = 0
+
+        extract_start = time.perf_counter()
+        if total_images is not None and total_images > 0:
+            notify(
+                "extract",
+                f"[3/6] Extrayendo características de {total_images:,} imágenes...",
+            )
+            extract_interval = max(1, total_images // 10)
+        else:
+            notify("extract", "[3/6] Extrayendo características de imágenes...")
+            extract_interval = 100
 
         for sample in iterator:
             sample_count += 1
@@ -216,8 +234,37 @@ class PatchCoreModel:
                 source_image["source_path"] = sample.source_path
             source_images.append(source_image)
 
+            if total_images is not None and total_images > 0:
+                if (
+                    sample_count == 1
+                    or sample_count % extract_interval == 0
+                    or sample_count == total_images
+                ):
+                    pct = int(round(min(sample_count, total_images) * 100 / total_images))
+                    elapsed = time.perf_counter() - extract_start
+                    notify(
+                        "extract",
+                        f"[3/6] Extrayendo características: {sample_count:,}/{total_images:,} "
+                        f"({pct}%) [{elapsed:.2f}s]",
+                    )
+            elif sample_count == 1 or sample_count % extract_interval == 0:
+                elapsed = time.perf_counter() - extract_start
+                notify(
+                    "extract",
+                    f"[3/6] Extrayendo características: {sample_count:,} imágenes "
+                    f"[{elapsed:.2f}s]",
+                )
+
         if sample_count == 0:
             raise PatchCoreError("se requiere al menos una imagen normal")
+
+        if total_images is None or total_images <= 0:
+            elapsed = time.perf_counter() - extract_start
+            notify(
+                "extract",
+                f"[3/6] Características extraídas de {sample_count:,} imágenes "
+                f"[{elapsed:.2f}s]",
+            )
 
         assert feature_dim is not None
         assert grid_size is not None
@@ -228,11 +275,22 @@ class PatchCoreModel:
                 f"({declared_dim} != {feature_dim})"
             )
 
+        bank_start = time.perf_counter()
+        notify("memory_bank", "[4/6] Construyendo banco de memoria...")
         all_patches = np.concatenate(feature_batches, axis=0)
         if all_patches.shape[0] == 0:
             raise PatchCoreError("el banco de parches quedó vacío")
+        bank_elapsed = time.perf_counter() - bank_start
+        notify(
+            "memory_bank",
+            f"[4/6] Banco de memoria construido: {all_patches.shape[0]:,} parches "
+            f"[{bank_elapsed:.2f}s]",
+        )
 
-        selected_indices = self._select_coreset(all_patches)
+        selected_indices = self._select_coreset(
+            all_patches,
+            progress_callback=progress_callback,
+        )
         self._memory_bank = np.ascontiguousarray(
             all_patches[selected_indices],
             dtype=np.float32,
@@ -321,39 +379,136 @@ class PatchCoreModel:
             )
         return result
 
-    def _select_coreset(self, features: np.ndarray) -> np.ndarray:
+    def _select_coreset(
+        self,
+        features: np.ndarray,
+        *,
+        progress_callback: Callable[[str, str], None] | None = None,
+    ) -> np.ndarray:
         total = features.shape[0]
         target = min(
             total,
             max(1, int(round(total * float(self.config.coreset_ratio)))),
         )
+        coreset_start = time.perf_counter()
+
+        def notify_coreset(count: int) -> None:
+            if progress_callback is None:
+                return
+            pct = int(round(count * 100 / target))
+            elapsed = time.perf_counter() - coreset_start
+            progress_callback(
+                "coreset",
+                f"[5/6] Seleccionando Coreset: {count:,}/{target:,} ({pct}%) "
+                f"[{elapsed:.2f}s]",
+            )
+
+        if progress_callback is not None:
+            progress_callback(
+                "coreset",
+                f"[5/6] Iniciando selección de Coreset ({target:,} de {total:,} parches)...",
+            )
+
         if target >= total:
+            notify_coreset(total)
             return np.arange(total, dtype=np.int64)
 
         rng = np.random.default_rng(self.config.random_seed)
-        selected = [int(rng.integers(0, total))]
-        available = np.ones(total, dtype=bool)
-        available[selected[0]] = False
-        min_squared_distance = self._squared_distances(features, features[selected[0]])
-        min_squared_distance[~available] = -np.inf
+        first = int(rng.integers(0, total))
 
-        for _ in range(1, target):
-            index = int(np.argmax(min_squared_distance))
-            selected.append(index)
-            available[index] = False
-            new_squared_distance = self._squared_distances(features, features[index])
-            min_squared_distance = np.minimum(
-                min_squared_distance,
-                new_squared_distance,
+        # Deduplicación exacta por bytes conservando el índice original más bajo
+        # por vector único: preserva la selección greedy exacta sin recalcular
+        # parches idénticos en cada iteración.
+        contiguous = np.array(features, dtype=np.float32, copy=True)
+        contiguous[contiguous == 0.0] = 0.0
+        row_view = contiguous.view(
+            np.dtype((np.void, contiguous.dtype.itemsize * contiguous.shape[1]))
+        ).ravel()
+        _, unique_first_idx, inverse = np.unique(
+            row_view,
+            return_index=True,
+            return_inverse=True,
+        )
+        order = np.argsort(unique_first_idx)
+        canon_idx = unique_first_idx[order]
+        inv_remap = np.empty_like(order)
+        inv_remap[order] = np.arange(len(order))
+        first_unique = int(inv_remap[inverse[first]])
+        unique_count = len(canon_idx)
+
+        work_dtype = (
+            np.float64
+            if unique_count * contiguous.shape[1] <= 16_000_000
+            else np.float32
+        )
+        unique_features = np.ascontiguousarray(contiguous[canon_idx], dtype=work_dtype)
+        feature_norms = np.einsum("ij,ij->i", unique_features, unique_features)
+        min_squared_distance = np.empty(unique_count, dtype=work_dtype)
+        distance_buffer = np.empty(unique_count, dtype=work_dtype)
+
+        selected = [first]
+        self._squared_distances(
+            unique_features,
+            unique_features[first_unique],
+            feature_norms=feature_norms,
+            out=min_squared_distance,
+        )
+        min_squared_distance[first_unique] = -np.inf
+
+        report_every = max(1, target // 10)
+        unique_steps = min(target, unique_count)
+        for step in range(1, unique_steps):
+            u_idx = int(np.argmax(min_squared_distance))
+            selected.append(int(canon_idx[u_idx]))
+            self._squared_distances(
+                unique_features,
+                unique_features[u_idx],
+                feature_norms=feature_norms,
+                out=distance_buffer,
             )
-            min_squared_distance[~available] = -np.inf
+            np.minimum(min_squared_distance, distance_buffer, out=min_squared_distance)
+            min_squared_distance[u_idx] = -np.inf
+            count = step + 1
+            if count % report_every == 0 or count == target:
+                notify_coreset(count)
+
+        if len(selected) < target:
+            taken = np.zeros(total, dtype=bool)
+            taken[selected] = True
+            remaining = np.flatnonzero(~taken)[: target - len(selected)]
+            selected.extend(int(idx) for idx in remaining)
+            notify_coreset(len(selected))
+        elif unique_steps == 1:
+            notify_coreset(len(selected))
 
         return np.asarray(selected, dtype=np.int64)
 
     @staticmethod
-    def _squared_distances(features: np.ndarray, vector: np.ndarray) -> np.ndarray:
-        difference = features - vector
-        return np.einsum("ij,ij->i", difference, difference)
+    def _squared_distances(
+        features: np.ndarray,
+        vector: np.ndarray,
+        *,
+        feature_norms: np.ndarray | None = None,
+        out: np.ndarray | None = None,
+    ) -> np.ndarray:
+        if features.shape[0] == 0:
+            return np.empty(0, dtype=features.dtype)
+        norms = (
+            feature_norms
+            if feature_norms is not None
+            else np.einsum("ij,ij->i", features, features)
+        )
+        result = (
+            out
+            if out is not None
+            else np.empty(features.shape[0], dtype=features.dtype)
+        )
+        np.matmul(features, vector, out=result)
+        result *= -2.0
+        result += norms
+        result += float(np.dot(vector, vector))
+        np.maximum(result, 0.0, out=result)
+        return result
 
     def save(self, directory: Path, *, overwrite: bool = False) -> Path:
         """Guarda ``memory_bank.npy`` y ``metadata.json`` de forma atómica.

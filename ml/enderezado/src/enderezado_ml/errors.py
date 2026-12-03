@@ -30,3 +30,23 @@ class ManifestError(EnderezadoMLError):
 
 class DatasetError(EnderezadoMLError):
     """El dataset no cumple el contrato de entrenamiento o es insuficiente."""
+
+
+class MetricsError(EnderezadoMLError):
+    """Las métricas no pueden calcularse con la evidencia disponible."""
+
+
+class CalibrationError(EnderezadoMLError):
+    """No existe evidencia humana suficiente para proponer un umbral."""
+
+
+class RegistryError(EnderezadoMLError):
+    """El registro de modelos o decisiones no es consistente."""
+
+
+class MonitoringError(EnderezadoMLError):
+    """El registro de inferencias o el monitoreo no puede completarse."""
+
+
+class SufficiencyError(EnderezadoMLError):
+    """No puede estimarse la suficiencia de evidencia."""

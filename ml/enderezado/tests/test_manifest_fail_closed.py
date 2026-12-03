@@ -206,3 +206,54 @@ def test_manifest_does_not_require_csv_file(tmp_path):
     assert not (root / "manifest.csv").exists()
     manifest = load_manifest(root)
     assert manifest.dataset_root == root.resolve()
+
+
+def test_manifest_accepts_patchcore_only_prepared_defect_layout(tmp_path):
+    root = make_layout(tmp_path)
+    for opencv_class in (
+        "enconchado_real_m11-4",
+        "ondulacion_real_terceros",
+        "ondulacion_sintetica_otros",
+    ):
+        shutil.rmtree(root / "defectos_PC08" / opencv_class)
+
+    manifest = load_manifest(root)
+
+    assert manifest.summary["defect_classes"] == [
+        "golpes_reales_m11-4",
+        "golpes_sinteticos",
+    ]
+    assert manifest.summary["defect_calibration"] == 2
+    assert not any("OpenCV/perfil" in warning for warning in manifest.warnings)
+
+
+def test_manifest_rejects_partial_patchcore_defect_layout(tmp_path):
+    root = make_layout(tmp_path)
+    for defect_class in (
+        "enconchado_real_m11-4",
+        "ondulacion_real_terceros",
+        "ondulacion_sintetica_otros",
+        "golpes_sinteticos",
+    ):
+        shutil.rmtree(root / "defectos_PC08" / defect_class)
+
+    with pytest.raises(ManifestError) as excinfo:
+        load_manifest(root)
+
+    assert any("falta la entrada obligatoria 'golpes_sinteticos'" in error for error in excinfo.value.errors)
+
+
+def test_manifest_rejects_unexpected_dir_in_patchcore_defect_layout(tmp_path):
+    root = make_layout(tmp_path)
+    for opencv_class in (
+        "enconchado_real_m11-4",
+        "ondulacion_real_terceros",
+        "ondulacion_sintetica_otros",
+    ):
+        shutil.rmtree(root / "defectos_PC08" / opencv_class)
+    write_image(root / "defectos_PC08" / "clase_extra" / "extra.png", (70, 70, 70))
+
+    with pytest.raises(ManifestError) as excinfo:
+        load_manifest(root)
+
+    assert any("carpeta inesperada 'clase_extra'" in error for error in excinfo.value.errors)

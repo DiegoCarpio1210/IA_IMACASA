@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -315,6 +316,10 @@ def _handle_validate_dataset(args: argparse.Namespace) -> int:
     return 0
 
 
+def _emit_progress(message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
+
+
 def _handle_train(args: argparse.Namespace) -> int:
     width, height = args.image_size
     if width % args.patch_size or height % args.patch_size:
@@ -323,24 +328,72 @@ def _handle_train(args: argparse.Namespace) -> int:
             f"--patch-size {args.patch_size}"
         )
 
-    dataset = load_dataset(args.dataset_root, max_images=args.max_images)
-    config = PatchCoreConfig(
-        preprocess=PreprocessConfig(
-            image_size=(width, height),
-            resample="bilinear",
-        ),
-        coreset_ratio=args.coreset_ratio,
-        random_seed=args.random_seed,
-        distance_chunk_size=args.distance_chunk_size,
-    )
-    backbone = DeterministicPatchBackbone(patch_size=args.patch_size)
-    model = train_patchcore(
-        dataset.iter_train_normal_images(),
-        backbone,
-        config,
-        dataset_provenance=dataset.provenance,
-    )
-    artifact = model.save(args.output, overwrite=args.overwrite)
+    total_start = time.perf_counter()
+    stage_ref = {"label": "[1/6] Cargando dataset"}
+    stage_names = {
+        "extract": "[3/6] Extracción de características",
+        "memory_bank": "[4/6] Construcción del banco de memoria",
+        "coreset": "[5/6] Selección de Coreset",
+    }
+
+    def on_progress(stage_key: str, message: str) -> None:
+        if stage_key in stage_names:
+            stage_ref["label"] = stage_names[stage_key]
+        _emit_progress(message)
+
+    try:
+        t0 = time.perf_counter()
+        _emit_progress("[1/6] Cargando dataset...")
+        dataset = load_dataset(args.dataset_root, max_images=args.max_images)
+        _emit_progress(
+            f"[1/6] Dataset cargado: {dataset.train_image_count:,} imágenes "
+            f"[{time.perf_counter() - t0:.2f}s]"
+        )
+
+        stage_ref["label"] = "[2/6] Configurando modelo y preparando entrada"
+        t1 = time.perf_counter()
+        _emit_progress(
+            f"[2/6] Imágenes listas para entrenamiento: "
+            f"{dataset.train_image_count:,}/{dataset.train_image_count:,} (100%)"
+        )
+        config = PatchCoreConfig(
+            preprocess=PreprocessConfig(
+                image_size=(width, height),
+                resample="bilinear",
+            ),
+            coreset_ratio=args.coreset_ratio,
+            random_seed=args.random_seed,
+            distance_chunk_size=args.distance_chunk_size,
+        )
+        backbone = DeterministicPatchBackbone(patch_size=args.patch_size)
+        _emit_progress(
+            f"[2/6] Configuración lista ({backbone.name}) "
+            f"[{time.perf_counter() - t1:.2f}s]"
+        )
+
+        model = train_patchcore(
+            dataset.iter_train_normal_images(),
+            backbone,
+            config,
+            dataset_provenance=dataset.provenance,
+            total_images=dataset.train_image_count,
+            progress_callback=on_progress,
+        )
+
+        stage_ref["label"] = "[6/6] Guardando modelo y artefactos"
+        t6 = time.perf_counter()
+        _emit_progress("[6/6] Guardando modelo y artefactos...")
+        artifact = model.save(args.output, overwrite=args.overwrite)
+        _emit_progress(
+            f"[6/6] Modelo y artefactos guardados en {artifact} "
+            f"[{time.perf_counter() - t6:.2f}s]"
+        )
+        _emit_progress(
+            f"ENTRENAMIENTO COMPLETADO. [Tiempo total: {time.perf_counter() - total_start:.2f}s]"
+        )
+    except (CLIError, EnderezadoMLError, OSError, TypeError, ValueError) as exc:
+        _emit_progress(f"[ERROR en etapa {stage_ref['label']}] {exc}")
+        raise
 
     summary = {
         "status": "artifact_saved",

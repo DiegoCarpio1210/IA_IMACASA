@@ -209,13 +209,20 @@ def _validate_layout(
 
     defect_root = root / DEFECT_ROOT_RELATIVE
     if _require_directory(defect_root, DEFECT_ROOT_RELATIVE, errors):
+        defect_children = {entry.name for entry in defect_root.iterdir()}
+        if defect_children == PATCHCORE_CANDIDATE_DEFECT_CLASSES:
+            expected_defects = PATCHCORE_CANDIDATE_DEFECT_CLASSES
+            active_defect_classes = tuple(sorted(PATCHCORE_CANDIDATE_DEFECT_CLASSES))
+        else:
+            expected_defects = frozenset(DEFECT_CLASSES)
+            active_defect_classes = DEFECT_CLASSES
         _validate_children(
             defect_root,
-            frozenset(DEFECT_CLASSES),
+            expected_defects,
             DEFECT_ROOT_RELATIVE,
             errors,
         )
-        for defect_class in DEFECT_CLASSES:
+        for defect_class in active_defect_classes:
             relative = f"{DEFECT_ROOT_RELATIVE}/{defect_class}"
             files = _collect_image_files(
                 defect_root / defect_class,
@@ -230,7 +237,7 @@ def _validate_layout(
     return train_files, test_files, defect_files
 
 
-def _base_warnings() -> list[str]:
+def _base_warnings(present_classes: list[str]) -> list[str]:
     warnings = [
         "No hay piece_id ni metadato equivalente; no se puede verificar fuga por pieza.",
         (
@@ -238,12 +245,13 @@ def _base_warnings() -> list[str]:
             "para calibrar el umbral."
         ),
     ]
-    for defect_class in sorted(OPENCV_DEFECT_CLASSES):
+    present = set(present_classes)
+    for defect_class in sorted(OPENCV_DEFECT_CLASSES & present):
         warnings.append(
             f"{defect_class}: reservada al método OpenCV/perfil; "
             "no es una clase calibrable/evaluable por PatchCore."
         )
-    for defect_class in sorted(PATCHCORE_CANDIDATE_DEFECT_CLASSES):
+    for defect_class in sorted(PATCHCORE_CANDIDATE_DEFECT_CLASSES & present):
         warnings.append(
             f"{defect_class}: candidata PatchCore sin confirmación explícita; "
             "requiere seleccionarla manualmente para calibración descriptiva."
@@ -486,7 +494,7 @@ def build_manifest(
         ).encode("utf-8")
     ).hexdigest()
 
-    warnings = _base_warnings()
+    warnings = _base_warnings(present_classes)
     warnings.extend(_duplicate_warnings(duplicate_counts))
 
     return Manifest(

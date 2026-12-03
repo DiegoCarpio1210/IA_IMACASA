@@ -189,3 +189,35 @@ def test_cli_infer_rejects_missing_artifact(tmp_path, capsys):
         ]
     ) == 2
     assert "metadata.json" in capsys.readouterr().err
+
+
+def test_cli_train_emits_progress_stages_to_stderr_and_keeps_stdout_json(tmp_path, capsys):
+    root = make_layout(tmp_path / "dataset")
+    artifact = tmp_path / "artifact"
+
+    assert main(train_command(root, artifact)) == 0
+    captured = capsys.readouterr()
+    summary = json.loads(captured.out)
+    assert summary["status"] == "artifact_saved"
+    for marker in (
+        "[1/6] Cargando dataset...",
+        "[2/6] Imágenes listas para entrenamiento:",
+        "[3/6] Extrayendo características:",
+        "[4/6] Construyendo banco de memoria...",
+        "[5/6] Seleccionando Coreset:",
+        "[6/6] Guardando modelo y artefactos...",
+        "ENTRENAMIENTO COMPLETADO.",
+    ):
+        assert marker in captured.err
+
+
+def test_cli_train_reports_stage_on_error(tmp_path, capsys):
+    root = make_layout(tmp_path / "dataset")
+    artifact = tmp_path / "artifact"
+    assert main(train_command(root, artifact)) == 0
+    capsys.readouterr()
+
+    # Re-run without --overwrite fails at stage [6/6]
+    assert main(train_command(root, artifact)) == 2
+    err = capsys.readouterr().err
+    assert "[ERROR en etapa [6/6] Guardando modelo y artefactos]" in err
