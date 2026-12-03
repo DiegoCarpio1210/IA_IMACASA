@@ -61,10 +61,22 @@ assert pedir(args.url, '/info')[0] == 401, 'info sin credenciales debe dar 401'
 assert pedir(args.url, '/info', f'{usuario}:incorrecta')[0] == 401, 'clave incorrecta debe dar 401'
 code, info = pedir(args.url, '/info', cred)
 assert code == 200, f'info con credenciales: {code}'
+assert 'PatchCore' in info.get('model', ''), 'Entrega requiere PatchCore real'
+assert info.get('mode') == 'b'
 print('INFO:', json.dumps(info, ensure_ascii=False))
 for img in sorted(Path('muestras').glob('*/*.jpg')):
     code, body = pedir(args.url, '/predict', cred, img)
     assert code == 200, f'{img}: {code} {body}'
+    assert body['verdict'] == ('OK' if img.parent.name == 'ok' else 'DEFECTO'), str(img)
+    assert body['mode'] == 'b' and 0 <= body['confidence'] <= 1
+    assert body['inference_ms'] >= 0
+    w, h = body['image_size']
+    assert w > 0 and h > 0
+    for det in body['detections']:
+        assert 'label' not in det and 0 <= det['score'] <= 1
+        x, y, bw, bh = det['bbox']
+        assert 0 <= x < w and 0 <= y < h and bw > 0 and bh > 0
+        assert x + bw <= w and y + bh <= h
     print(f'{img}: {body["verdict"]} confianza={body["confidence"]} cajas={len(body.get("detections", []))} '
           f'{body["inference_ms"]} ms')
 basura = Path(os.environ.get('TEMP', '/tmp')) / 'no_es_imagen.jpg'

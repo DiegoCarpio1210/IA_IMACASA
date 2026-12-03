@@ -1,40 +1,29 @@
-# PIMIENTERO AI — CHECKPOINT 01
+# Pimientero AI — Entrega 2
 
-KEY Institute · Ingeniería de la Inteligencia Artificial · IMACASA · Pimientero G2 · PC08 Enderezado. Número de equipo pendiente.
+KEY Institute · IMACASA · G2 · PC08 Enderezado.
 
-**Integrantes:** Diego Roberto Carpio Flamenco, Julio Roberto Guardado Quijano, Iván Daniel Salguero Esperanza y Alfredo Enmanuel Cortez Martínez.
+Diego Roberto Carpio Flamenco, Julio Roberto Guardado Quijano, Iván Daniel Salguero Esperanza y Alfredo Enmanuel Cortez Martínez.
 
-Proponemos inspección previa a Enderezado para ondulaciones, enconchaduras y golpes/abolladuras. La banda, cámaras e inferencia son una propuesta futura. El demo web funcional usa datos e imágenes sintéticos; conserva PC08, PC10 y PC12 y las ocho categorías académicas PC08. No reemplaza la prueba mecánica.
+Inspección visual de anomalías superficiales y golpes mediante API PatchCore. Modo b entrega veredicto y localización. Modo a omite localización y modo c exige etiquetas de defecto que el detector de anomalías no garantiza. Ondulación y enconchado geométricos siguen PENDIENTES en la API.
 
-## INFORME DEFINITIVO — CHECKPOINT 01
+## Estado de entrega
 
-[PDF definitivo sanitizado](docs/informe/CP1_PC08_definitivo_20261114_sanitizado.pdf) · [Word editable](docs/informe/CP1_PC08_definitivo_20261114_sanitizado.docx) · [Alcance corregido](docs/ALCANCE_VIGENTE.md). Los [documentos anteriores](docs/informe/README.md) permanecen como históricos.
+IMPLEMENTADO el servicio, autenticación, preprocesamiento, contrato, UI y workflows. PENDIENTE validar la entrega ResNet18 real. El artefacto configurado `enderezado-patchcore-v0.6.1-resnet18` no está en los archivos rastreados. El artefacto disponible `enderezado-patchcore-preparado-v1` usa características deterministas y no sustituye silenciosamente al modelo ResNet18. Docker selecciona PatchCore y falla si falta el artefacto.
 
-## Navegación académica
+## Instalación y demostración
 
-- [Auditoría y límites actuales](docs/AUDITORIA_CIERRE_20261114.md)
-- [Inventario completo](docs/INDICE_REPOSITORIO.md)
-- [Rúbrica de 100 puntos](docs/MATRIZ_RUBRICA.md)
-- [Evidencias](docs/INDICE_EVIDENCIAS.md)
-- [Arquitectura y servicios](docs/ARQUITECTURA.md)
-- [Modelos y fuentes](docs/IA_MODELOS.md)
-- [Backend, API y despliegue — aporte de Alfredo](docs/INFORME_BACKEND_API_DESPLIEGUE.md)
-- [Pruebas](docs/PRUEBAS.md) · [Seguridad](docs/SEGURIDAD.md)
-- [Presentación](docs/PRESENTACION_PC08.md)
+Clonar el repositorio e instalar Docker Desktop. Ejecutar `powershell -ExecutionPolicy Bypass -File preparar.ps1`, configurar localmente `ENGINE=patchcore` y obtener del responsable el artefacto ResNet18 completo con su SHA-256 y calibración. No existe una descarga verificada en esta entrega. Conservar credenciales fuera de Git.
 
-## Ejecución
+Ejecutar `docker compose up -d --build api ui` y `python verificar.py http://localhost:8080`. La API escucha en 8000 y la UI en 8080. El verificador exige modelo real, veredictos de las muestras, cajas, autenticación e imagen inválida. Para pruebas aisladas se conserva `ENGINE=stub`, que no acredita la demo.
 
-Con Docker Desktop iniciado, desde esta carpeta:
+[Contrato y pipeline](docs/API_INFERENCIA.md) · [Arquitectura](docs/ARQUITECTURA.md) · [Muestras OK](muestras/ok) · [Muestras DEFECTO](muestras/defecto) · [Evidencias históricas](docs/INDICE_EVIDENCIAS.md).
 
-```powershell
-docker compose up -d --build
-docker compose ps
-python verificar.py http://localhost:8080
-docker compose --profile publico up -d tunnel
-```
+`GET /health` es público y devuelve 200 con `{"status":"ok"}`. `/info` requiere Basic o Bearer y devuelve equipo, estación, versión, modo, modelo y timestamp. `/predict` requiere autenticación y multipart `file`. Devuelve `verdict`, `confidence`, `mode`, `detections`, `image_size`, `inference_ms`. Cada caja usa `[x,y,w,h]` en píxeles originales y `score`, sin `label` en modo b.
 
-Abrir http://localhost:8080. Conservar .env y las cuentas existentes. En una instalación nueva ejecutar preparar.ps1 y seguir [cuentas](docs/CUENTAS.md). Nunca eliminar el volumen historial. El túnel es temporal y debe verificarse de nuevo antes de compartirlo; no publicar tokens. Para ejecución sin Docker consultar [guía local](LEEME.md).
+## Evaluación y operación
 
-## Límites
+[Matriz de los ocho criterios](docs/MATRIZ_RUBRICA_ENTREGA_FINAL.md) · [Complemento técnico, plan y limitaciones](docs/ENTREGA_2.md) · [Blue/green y rollback](docs/DESPLIEGUE_SIN_CORTES.md).
 
-No hay cámara industrial conectada ni IA entrenada. No se conocen tolerancias visuales oficiales ni horas efectivas de producción. El repositorio es privado: el docente necesita acceso autorizado, explicado en la auditoría. La copia privada de evaluación no se publica.
+[Informe y plan históricos](docs/informe/CP1_PC08_definitivo_20261114_sanitizado.md) · [Documentos originales](docs/informe/README.md) · [README anterior íntegro](historico/pre-cierre/README.md).
+
+La confianza expresa distancia al umbral, no probabilidad calibrada. Las métricas históricas no equivalen a validación industrial ni a una ejecución actual. No se declara cumplimiento del 100 %.

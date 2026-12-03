@@ -4,7 +4,7 @@
 line-length = 120
 target-version = "py312"
 # ml/enderezado tiene su propio CI (.github/workflows/enderezado-ml.yml)
-extend-exclude = ["ml"]
+extend-exclude = ["ml", "historico"]
 
 [lint]
 select = ["F", "E9", "E4", "E7", "W6"]

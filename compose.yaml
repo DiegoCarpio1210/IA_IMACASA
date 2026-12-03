@@ -7,7 +7,7 @@ services:
       API_TOKEN: ${API_TOKEN:?Ejecuta primero preparar.ps1}
       API_USER: ${API_USER:?Ejecuta preparar.ps1 para crear API_USER y API_PASSWORD}
       API_PASSWORD: ${API_PASSWORD:?Ejecuta preparar.ps1 para crear API_USER y API_PASSWORD}
-      ENGINE: ${ENGINE:-stub}
+      ENGINE: ${ENGINE:-patchcore}
       MODE: ${MODE:-b}
       THRESHOLD: ${THRESHOLD:-0.5}
       MODEL_PATH: /app/ml/enderezado/artifacts/${ARTEFACTO:-enderezado-patchcore-v0.6.1-resnet18}

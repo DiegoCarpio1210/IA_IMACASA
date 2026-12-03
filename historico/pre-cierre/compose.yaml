@@ -1,0 +1,62 @@
+services:
+  api:
+    build:
+      context: .
+      target: ml
+    environment:
+      API_TOKEN: ${API_TOKEN:?Ejecuta primero preparar.ps1}
+      API_USER: ${API_USER:?Ejecuta preparar.ps1 para crear API_USER y API_PASSWORD}
+      API_PASSWORD: ${API_PASSWORD:?Ejecuta preparar.ps1 para crear API_USER y API_PASSWORD}
+      ENGINE: ${ENGINE:-stub}
+      MODE: ${MODE:-b}
+      THRESHOLD: ${THRESHOLD:-0.5}
+      MODEL_PATH: /app/ml/enderezado/artifacts/${ARTEFACTO:-enderezado-patchcore-v0.6.1-resnet18}
+      UMBRALES: ${UMBRALES:-M11-4=1.697,A09-9=1.807,A09-9p2=2.392}
+      MODELO_DEFECTO: ${MODELO_DEFECTO:-M11-4}
+    volumes:
+      - ./ml/enderezado/artifacts:/app/ml/enderezado/artifacts:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  ui:
+    build: .
+    command: ["uvicorn", "app.ui:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      UI_USER: ${UI_USER:-pimientero}
+      UI_PASSWORD: ${UI_PASSWORD:-}
+      API_URL: http://api:8000
+      DB_PATH: /data/events.sqlite3
+      API_USER: ${API_USER}
+      API_PASSWORD: ${API_PASSWORD}
+    volumes:
+      - historial:/data
+    ports:
+      - "127.0.0.1:8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "--url", "http://ui:8000"]
+    profiles: ["publico"]
+    depends_on:
+      - ui
+    restart: "no"
+  tunel-fijo:
+    image: ngrok/ngrok:latest
+    command: ["http", "api:8000"]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?Falta NGROK_AUTHTOKEN en .env}
+    profiles: ["fijo"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  historial:
