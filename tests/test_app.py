@@ -68,3 +68,48 @@ def test_proxy_preserves_authorization(monkeypatch):
         assert client.get('/info').status_code==401
         assert client.get('/info',headers={'Authorization':'Bearer test-only-token'}).status_code==200
     assert captured==['','Bearer test-only-token']
+
+def test_inspeccion_con_modelo_desde_la_ui(monkeypatch):
+    """La UI reenvía la foto a /predict con las credenciales del servidor y guarda un evento «MODELO»."""
+    from app import rbac
+    monkeypatch.setenv('API_USER', 'ui-servidor')
+    monkeypatch.setenv('API_PASSWORD', 'clave-del-servidor')
+    enviado = {}
+
+    class Respuesta:
+        status_code = 200
+        def json(self):
+            return {'verdict': 'DEFECTO', 'confidence': 0.61, 'mode': 'b', 'image_size': [800, 600],
+                    'inference_ms': 512.0, 'detections': [{'bbox': [100, 200, 50, 40], 'score': 0.9}]}
+
+    class MockClient:
+        def __init__(self, **kwargs): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): pass
+        async def post(self, url, files, data, headers):
+            enviado.update(url=url, files=files, data=data, auth=headers['Authorization'])
+            return Respuesta()
+
+    monkeypatch.setattr(rbac.httpx, 'AsyncClient', MockClient)
+    foto = b'\xff\xd8\xff\xe0' + b'0' * 100
+    h = {'X-Demo-Request': '1'}
+    with TestClient(ui) as client:
+        assert client.post('/ui/inspect', files={'file': ('a.jpg', foto, 'image/jpeg')}, headers=h).status_code == 401
+        login(client)
+        assert client.post('/ui/inspect', files={'file': ('a.jpg', foto, 'image/jpeg')}).status_code == 403
+        assert client.post('/ui/inspect', files={'file': ('a.txt', b'x', 'text/plain')}, headers=h).status_code == 415
+        assert client.post('/ui/inspect', files={'file': ('a.jpg', foto, 'image/jpeg')},
+                           data={'modelo': 'X'}, headers=h).status_code == 422
+        r = client.post('/ui/inspect', files={'file': ('a.jpg', foto, 'image/jpeg')},
+                        data={'modelo': 'A09-9'}, headers=h)
+        assert r.status_code == 200, r.text
+        ev = r.json()
+        assert ev['origin'] == 'MODELO' and ev['verdict'] == 'Defecto' and ev['defect'] == 'Golpes'
+        assert ev['confidence'] == 61.0 and ev['image_id'].startswith('IMG-') and ev['blade_model'] == 'A09-9'
+        assert enviado['url'].endswith('/predict') and enviado['data'] == {'modelo': 'A09-9'}
+        assert enviado['auth'].startswith('Basic ')   # credenciales del servidor, no del navegador
+        img = client.get(f"/ui/images/{ev['id']}")
+        assert img.status_code == 200 and img.content == foto
+        assert any(x['id'] == ev['id'] for x in client.get('/ui/events?station=PC08').json()['events'])
+    with TestClient(ui) as anonimo:
+        assert anonimo.get(f"/ui/images/{ev['id']}").status_code == 401

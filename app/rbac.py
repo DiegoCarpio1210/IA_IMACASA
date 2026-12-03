@@ -1,7 +1,8 @@
-import csv,io,json,random,secrets,time,sqlite3
+import base64,csv,io,json,os,random,secrets,time,sqlite3
+import httpx
 from datetime import datetime,timezone,timedelta,date
 from urllib.parse import urlparse
-from fastapi import APIRouter,Request,HTTPException
+from fastapi import APIRouter,Request,HTTPException,UploadFile,File,Form
 from fastapi.responses import JSONResponse,Response,FileResponse
 from pydantic import BaseModel,Field
 from pathlib import Path
@@ -214,3 +215,54 @@ def set_settings(data:Settings,request:Request):
  user=auth(request,'settings')
  with store.connect() as db:db.execute("UPDATE settings SET value=? WHERE key='demo_enabled'",('true' if data.demo_enabled else 'false',));store.audit(db,user['id'],'settings.demo_enabled')
  return {'ok':True}
+
+# ---------- Inspección con el modelo real (Entrega 2) ----------
+# La UI reenvía la foto a la API de inferencia con las credenciales Basic del SERVIDOR (API_USER/API_PASSWORD
+# del entorno del contenedor ui). El navegador nunca las ve: solo necesita su sesión de la UI.
+API_URL=os.environ.get('API_URL','http://127.0.0.1:8000')
+MAX_FOTO=15*1024*1024
+TIPOS_FOTO={'image/jpeg':'.jpg','image/jpg':'.jpg','image/png':'.png'}
+MODELOS_MACHETE=('M11-4','A09-9','A09-9p2')
+def carpeta_imagenes():
+ d=store.DB.parent/'imagenes';d.mkdir(parents=True,exist_ok=True);return d
+async def llamar_modelo(datos,nombre,tipo,modelo):
+ usuario,clave=os.environ.get('API_USER',''),os.environ.get('API_PASSWORD','')
+ if not (usuario and clave):raise HTTPException(503,'La interfaz no tiene credenciales de la API (API_USER y API_PASSWORD)')
+ cred='Basic '+base64.b64encode(f'{usuario}:{clave}'.encode()).decode()
+ try:
+  async with httpx.AsyncClient(timeout=90) as client:
+   r=await client.post(API_URL+'/predict',files={'file':(nombre,datos,tipo)},data={'modelo':modelo} if modelo else {},headers={'Authorization':cred})
+ except httpx.HTTPError:raise HTTPException(502,'La API de inferencia no responde. Revisa que el servicio api esté en marcha')
+ if r.status_code!=200:
+  try:detalle=r.json().get('detail')
+  except ValueError:detalle=None
+  raise HTTPException(502 if r.status_code in (401,403) or r.status_code>=500 else r.status_code,detalle if isinstance(detalle,str) else f'La API respondió {r.status_code}')
+ return r.json()
+@router.post('/ui/inspect')
+async def inspect(request:Request,file:UploadFile=File(...),modelo:str=Form('')):
+ user=auth(request,'simulate')
+ if modelo and modelo not in MODELOS_MACHETE:raise HTTPException(422,'Modelo de machete desconocido')
+ ext=TIPOS_FOTO.get(file.content_type or '')
+ if not ext:raise HTTPException(415,'Sube una foto JPG o PNG')
+ datos=await file.read(MAX_FOTO+1)
+ if len(datos)>MAX_FOTO:raise HTTPException(413,'La foto supera 15 MB')
+ res=await llamar_modelo(datos,file.filename or 'foto'+ext,file.content_type,modelo)
+ defecto=res.get('verdict')=='DEFECTO'
+ with store.connect() as db:
+  c=db.execute('INSERT INTO events(station,defect,verdict,confidence,stamp,owner_id,origin,review_status,legacy,detections,image_size,blade_model) VALUES(?,?,?,?,?,?,?,?,0,?,?,?)',
+   ('PC08','Golpes' if defecto else 'Sin defecto','Defecto' if defecto else 'OK',round(100*float(res.get('confidence',0)),1),datetime.now(TZ).isoformat(timespec='seconds'),user['id'],'MODELO','pending',
+    json.dumps(res.get('detections',[])),json.dumps(res.get('image_size')),modelo or None))
+  eid=c.lastrowid;(carpeta_imagenes()/f'{eid}{ext}').write_bytes(datos)
+  db.execute('UPDATE events SET image_id=? WHERE id=?',(f'IMG-{eid:04d}',eid));store.audit(db,user['id'],'event.inspect',eid)
+  ev=dict(db.execute('SELECT * FROM events WHERE id=?',(eid,)).fetchone())
+ ev['inference_ms']=res.get('inference_ms');return ev
+@router.get('/ui/images/{event_id}')
+def event_image(event_id:int,request:Request):
+ user=auth(request)
+ with store.connect() as db:row=db.execute('SELECT station,owner_id,origin FROM events WHERE id=?',(event_id,)).fetchone()
+ if not row or row['origin']!='MODELO':raise HTTPException(404,'Sin foto para este evento')
+ if row['owner_id']!=user['id'] and not ('read_pc08' in user['permissions'] and row['station']=='PC08'):raise HTTPException(403,'No puedes ver esta foto')
+ for ext in ('.jpg','.png'):
+  f=carpeta_imagenes()/f'{event_id}{ext}'
+  if f.exists():return FileResponse(f,media_type='image/png' if ext=='.png' else 'image/jpeg')
+ raise HTTPException(404,'La foto ya no está disponible')

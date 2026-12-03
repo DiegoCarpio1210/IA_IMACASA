@@ -31,6 +31,8 @@ services:
       UI_PASSWORD: ${UI_PASSWORD:-}
       API_URL: http://api:8000
       DB_PATH: /data/events.sqlite3
+      API_USER: ${API_USER}
+      API_PASSWORD: ${API_PASSWORD}
     volumes:
       - historial:/data
     ports:
