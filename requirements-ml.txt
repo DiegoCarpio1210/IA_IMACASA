@@ -1,0 +1,6 @@
+# Solo para ENGINE=patchcore (entrenar y servir el modelo). Pesa ~2 GB: no se instala en el CI.
+# CPU: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch==2.5.1
+torchvision==0.20.1
+anomalib==1.2.0

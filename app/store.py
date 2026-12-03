@@ -1,5 +1,5 @@
 """SQLite migration, password hashes and configurable demo roles."""
-import os, json, sqlite3, hashlib, secrets, time
+import os, json, sqlite3, hashlib, secrets
 from pathlib import Path
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -57,7 +57,7 @@ def migrate():
    db.execute(sql)
   for role,(name,permissions) in ROLES.items():db.execute('INSERT OR IGNORE INTO roles VALUES(?,?,?)',(role,name,json.dumps(permissions)))
   cols={r['name'] for r in db.execute('PRAGMA table_info(events)')}
-  for name,kind in [('owner_id','INTEGER REFERENCES users(id)'),('image_id','TEXT'),('origin',"TEXT NOT NULL DEFAULT 'SIMULADO'"),('review_status',"TEXT NOT NULL DEFAULT 'pending'"),('legacy','INTEGER NOT NULL DEFAULT 0')]:
+  for name,kind in [('owner_id','INTEGER REFERENCES users(id)'),('image_id','TEXT'),('origin',"TEXT NOT NULL DEFAULT 'SIMULADO'"),('review_status',"TEXT NOT NULL DEFAULT 'pending'"),('legacy','INTEGER NOT NULL DEFAULT 0'),('detections','TEXT'),('image_size','TEXT'),('blade_model','TEXT')]:
    if name not in cols:db.execute(f'ALTER TABLE events ADD COLUMN {name} {kind}')
   db.execute("UPDATE events SET image_id=printf('SIM-%04d',id) WHERE image_id IS NULL")
   if 'owner_id' not in cols:db.execute("UPDATE events SET legacy=1 WHERE station IN ('PC10','PC12')")

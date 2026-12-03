@@ -1,0 +1,53 @@
+{
+  "artifact": "ml\\enderezado\\artifacts\\enderezado-patchcore-preparado-v1",
+  "blocked_reason": null,
+  "classes": {
+    "golpes_reales_m11-4": {
+      "available_count": 45,
+      "excluded_test_overlap_count": 0,
+      "excluded_test_overlap_images": [],
+      "method": "patchcore_candidate_unconfirmed",
+      "score_summary": {
+        "count": 45,
+        "max": 0.15620021522045135,
+        "mean": 0.04813482372297181,
+        "min": 0.02450666017830372,
+        "p50": 0.0374164916574955,
+        "p95": 0.11797391772270202
+      },
+      "usable_count": 45
+    },
+    "golpes_sinteticos": {
+      "available_count": 110,
+      "excluded_test_overlap_count": 0,
+      "excluded_test_overlap_images": [],
+      "method": "patchcore_candidate_unconfirmed",
+      "score_summary": {
+        "count": 110,
+        "max": 0.08619651198387146,
+        "mean": 0.036174942942505534,
+        "min": 0.0242965929210186,
+        "p50": 0.031855084002017975,
+        "p95": 0.07023544609546661
+      },
+      "usable_count": 110
+    }
+  },
+  "dataset_manifest_sha256": "056af40506a714c6fc318de6d641b375205b3798f1051446cb12f95b14b33e5d",
+  "dataset_root": "C:\\Users\\alfre\\Documents\\GitHub\\IA_IMACASA\\datos-locales\\dataset_patchcore",
+  "defect_classes": [
+    "golpes_reales_m11-4",
+    "golpes_sinteticos"
+  ],
+  "duplicate_counts": {
+    "calibration_internal": 0,
+    "test_internal": 0,
+    "total_groups": 0,
+    "train_overlaps": 0,
+    "validation_test_overlaps": 0
+  },
+  "excluded_defect_classes": [],
+  "module_version": "0.5.0",
+  "note": "Distribuciones descriptivas de calibración; no hay umbral calibrado ni decisión OK/DEFECTO. Las imágenes duplicadas en good/test se excluyeron por SHA-256.",
+  "status": "ok"
+}

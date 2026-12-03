@@ -1,0 +1,5 @@
+extend = "../../ruff.toml"
+
+[lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+ignore = ["UP035", "UP006", "UP007"]
