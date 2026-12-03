@@ -196,6 +196,10 @@ def describe_backbone(
     if not isinstance(name, str) or not name.strip():
         raise PatchCoreError("el backbone debe exponer un name no vacío")
 
+    describe = getattr(backbone, "describe", None)
+    if callable(describe):  # p. ej. TorchvisionBackbone: guarda arch, proj_dim y seed
+        return dict(describe())
+
     if isinstance(backbone, DeterministicPatchBackbone):
         return {
             "type": "deterministic-patch",
@@ -234,6 +238,19 @@ def build_backbone_from_metadata(
 
     backbone_type = metadata.get("type")
     name = metadata.get("name")
+    if backbone_type == "torchvision":
+        from .torchvision_backbone import TorchvisionBackbone  # import perezoso: torch es opcional
+
+        backbone = TorchvisionBackbone(
+            str(metadata.get("arch")),
+            proj_dim=int(metadata.get("proj_dim")),
+            seed=int(metadata.get("seed")),
+        )
+        if backbone.name != name:
+            raise PatchCoreError(
+                f"nombre de backbone inconsistente: {name!r} != {backbone.name!r}"
+            )
+        return backbone
     match = _DETERMINISTIC_NAME_PATTERN.fullmatch(name) if isinstance(name, str) else None
     if backbone_type not in (None, "deterministic-patch"):
         raise PatchCoreError(

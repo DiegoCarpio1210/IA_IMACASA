@@ -152,7 +152,7 @@ def stats(request:Request):
  return {'origin':'SIMULADO','scope':'PC08 global' if 'stats_pc08' in user['permissions'] else 'PC08 propio','total':len(rows),'ok':len(rows)-bad,'defects':bad,'rejection_pct':round(100*bad/len(rows),1) if rows else None,'pending':sum(r['review_status']=='pending' for r in rows),'today':days.get(today,{'date':today,'total':0,'defects':0}),'by_defect':[{'defect':k,'count':v} for k,v in sorted(defects.items(),key=lambda x:(-x[1],x[0]))],'daily':[days[k] for k in sorted(days)],'by_owner':list(owners.values()) if 'stats_pc08' in user['permissions'] and len(owners)>=2 else [],'comparison_note':'Comparación de registros sintéticos asignados; no mide productividad. Requiere al menos dos usuarios con datos.'}
 @router.get('/ui/operators')
 def operators(request:Request):
- user=auth(request,'read_pc08')
+ auth(request,'read_pc08')  # solo autoriza; el usuario no se usa
  with store.connect() as db:return [dict(r) for r in db.execute('SELECT id,display_name,role FROM users WHERE active=1 ORDER BY display_name')]
 @router.post('/ui/events/{event_id}/review')
 def review(event_id:int,data:Review,request:Request):

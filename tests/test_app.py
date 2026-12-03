@@ -10,16 +10,18 @@ from app.ui import app as ui
 
 def test_api_contract():
     client=TestClient(api)
-    assert {r.path for r in api.routes} == {'/health','/info'}
+    # Entrega 2: el mock evolucionó a servicio de inferencia (/predict) con autenticación Basic.
+    assert {r.path for r in api.routes} == {'/health','/info','/predict'}
     assert client.get('/health').json() == {'status':'ok'}
     for headers in ({},{'Authorization':'Bearer wrong'},{'Authorization':'Basic test-only-token'}):
         r=client.get('/info',headers=headers)
         assert r.status_code == 401
-        assert r.headers['www-authenticate']=='Bearer'
-    r=client.get('/info',headers={'Authorization':'Bearer test-only-token'})
+        assert r.headers['www-authenticate'].startswith('Basic')
+    with TestClient(api) as c:
+        r=c.get('/info',headers={'Authorization':'Bearer test-only-token'})
     assert r.status_code==200
-    assert set(r.json()) == {'equipo','estacion','version','timestamp'}
-    assert r.json()['estacion']=='PC08'
+    assert {'team','station','version','mode','model','timestamp'} <= set(r.json())
+    assert 'PC08' in r.json()['station']
     assert client.get('/docs').status_code==404
 
 def login(client):
@@ -51,7 +53,6 @@ def test_ui_access_filters_and_persistence():
         assert any(x['id']==event['id'] for x in client.get('/ui/events?station=PC08').json()['events'])
 
 def test_proxy_preserves_authorization(monkeypatch):
-    import httpx
     from app import ui as module
     captured=[]
     class MockClient:
@@ -60,7 +61,7 @@ def test_proxy_preserves_authorization(monkeypatch):
         async def __aexit__(self,*args):pass
         async def get(self,url,headers):
             captured.append(headers['Authorization'])
-            with TestClient(api) as backend:
+            with TestClient(api) as backend:   # `with` ejecuta el lifespan (carga el motor)
                 return backend.get('/info',headers=headers)
     monkeypatch.setattr(module.httpx,'AsyncClient',MockClient)
     with TestClient(ui) as client:

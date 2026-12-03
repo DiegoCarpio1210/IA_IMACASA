@@ -1,4 +1,4 @@
-import secrets, sqlite3, json
+import secrets, sqlite3
 import pytest
 from fastapi.testclient import TestClient
 from app import store,rbac

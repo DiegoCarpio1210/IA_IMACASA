@@ -38,3 +38,20 @@ async def proxy(request: Request):
         return Response(response.content, status_code=response.status_code, media_type="application/json", headers=h)
     except httpx.HTTPError:
         return JSONResponse({"detail": "API no disponible"}, status_code=502)
+
+@app.post("/predict")
+async def proxy_predict(request: Request):
+    # Reenvía la imagen y las credenciales tal cual: el túnel público apunta a la UI y así
+    # /health, /info y /predict quedan en la misma URL. La API valida la autenticación.
+    cuerpo = await request.body()
+    if len(cuerpo) > 16 * 1024 * 1024:
+        return JSONResponse({"detail": "Imagen demasiado grande"}, status_code=413)
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            response = await client.post(API + "/predict", content=cuerpo, headers={
+                "Authorization": request.headers.get("authorization", ""),
+                "Content-Type": request.headers.get("content-type", "")})
+        h = {k: response.headers[k] for k in ("www-authenticate", "x-segmentacion") if k in response.headers}
+        return Response(response.content, status_code=response.status_code, media_type="application/json", headers=h)
+    except httpx.HTTPError:
+        return JSONResponse({"detail": "API no disponible"}, status_code=502)

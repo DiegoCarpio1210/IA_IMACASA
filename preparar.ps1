@@ -1,14 +1,21 @@
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-if (Test-Path -LiteralPath '.env') {
-    Write-Host 'Ya existe .env. Se conservaron las credenciales existentes.'
-    exit 0
+function Nuevo-Secreto([int]$n) {
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    $b = New-Object byte[] $n; $rng.GetBytes($b); $rng.Dispose()
+    return [BitConverter]::ToString($b).Replace('-', '').ToLower()
 }
-$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
-$apiBytes = New-Object byte[] 20
-$rng.GetBytes($apiBytes)
-$demoApi = [BitConverter]::ToString($apiBytes).Replace('-', '').ToLower()
-$rng.Dispose()
-@("API_TOKEN=$demoApi", 'UI_USER=pimientero', 'UI_PASSWORD=') | Set-Content -LiteralPath '.env' -Encoding ascii
-Write-Host 'Token API creado en .env. Crea la primera cuenta con python -m app.manage create-user (ver README).'
-Write-Host 'No publiques .env. El token de la API y la clave de la interfaz son diferentes.'
+if (-not (Test-Path -LiteralPath '.env')) {
+    @("API_TOKEN=$(Nuevo-Secreto 20)", 'UI_USER=pimientero', 'UI_PASSWORD=') | Set-Content -LiteralPath '.env' -Encoding ascii
+    Write-Host 'Se creo .env con el token de la API.'
+} else {
+    Write-Host 'Ya existe .env. Se conservaron las credenciales existentes.'
+}
+# Entrega 2: credenciales HTTP Basic de la API de inferencia (las que van en la portada del informe).
+$actual = Get-Content -LiteralPath '.env'
+if (-not ($actual -match '^API_USER=')) {
+    Add-Content -LiteralPath '.env' -Value 'API_USER=pimientero' -Encoding ascii
+    Add-Content -LiteralPath '.env' -Value "API_PASSWORD=$(Nuevo-Secreto 12)" -Encoding ascii
+    Write-Host 'Se agregaron API_USER y API_PASSWORD a .env (credenciales Basic de /info y /predict).'
+}
+Write-Host 'No publiques .env. Las cuentas de la interfaz se crean con python -m app.manage create-user (ver README).'

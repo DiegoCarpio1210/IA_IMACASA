@@ -1,8 +1,20 @@
 services:
   api:
-    build: .
+    build:
+      context: .
+      target: ml
     environment:
       API_TOKEN: ${API_TOKEN:?Ejecuta primero preparar.ps1}
+      API_USER: ${API_USER:?Ejecuta preparar.ps1 para crear API_USER y API_PASSWORD}
+      API_PASSWORD: ${API_PASSWORD:?Ejecuta preparar.ps1 para crear API_USER y API_PASSWORD}
+      ENGINE: ${ENGINE:-stub}
+      MODE: ${MODE:-b}
+      THRESHOLD: ${THRESHOLD:-0.5}
+      MODEL_PATH: /app/ml/enderezado/artifacts/${ARTEFACTO:-enderezado-patchcore-v0.6.1-resnet18}
+      UMBRALES: ${UMBRALES:-M11-4=1.697,A09-9=1.807,A09-9p2=2.392}
+      MODELO_DEFECTO: ${MODELO_DEFECTO:-M11-4}
+    volumes:
+      - ./ml/enderezado/artifacts:/app/ml/enderezado/artifacts:ro
     ports:
       - "127.0.0.1:8000:8000"
     restart: unless-stopped

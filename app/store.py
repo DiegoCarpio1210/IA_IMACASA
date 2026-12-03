@@ -1,5 +1,5 @@
 """SQLite migration, password hashes and configurable demo roles."""
-import os, json, sqlite3, hashlib, secrets, time
+import os, json, sqlite3, hashlib, secrets
 from pathlib import Path
 from contextlib import contextmanager
 from datetime import datetime, timezone

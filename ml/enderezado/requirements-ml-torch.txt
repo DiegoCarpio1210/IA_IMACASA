@@ -1,0 +1,6 @@
+# Solo para entrenar/inferir con backbone preentrenado (--backbone resnet18 / wide_resnet50_2).
+# No lo instala el CI: las pruebas usan el backbone determinista.
+# Con GPU NVIDIA: instalar torch desde https://pytorch.org/get-started/locally/ con la versión CUDA de la máquina.
+-r requirements-ml.txt
+torch==2.5.1
+torchvision==0.20.1

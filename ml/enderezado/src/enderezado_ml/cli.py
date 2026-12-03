@@ -11,6 +11,8 @@ from pathlib import Path
 
 from . import __version__
 from .backbones import DeterministicPatchBackbone, build_backbone_from_metadata
+
+BACKBONES = ("deterministic", "resnet18", "wide_resnet50_2")
 from .config import PatchCoreConfig, PreprocessConfig
 from .dataset import load_dataset
 from .errors import EnderezadoMLError
@@ -107,7 +109,26 @@ def build_parser() -> argparse.ArgumentParser:
         nargs=2,
         metavar=("WIDTH", "HEIGHT"),
         default=(256, 256),
-        help="tamaño de preprocesamiento (por defecto: 256 256)",
+        help=(
+            "tamaño de preprocesamiento (por defecto: 256 256). Para el modelo "
+            "real usar 512 160: misma proporción que la hoja alineada de 1024 x 320"
+        ),
+    )
+    train_parser.add_argument(
+        "--backbone",
+        choices=BACKBONES,
+        default="deterministic",
+        help=(
+            "extractor de características: deterministic (por defecto, solo pruebas "
+            "y CI) o resnet18 / wide_resnet50_2 (preentrenados en ImageNet, para el "
+            "modelo real)"
+        ),
+    )
+    train_parser.add_argument(
+        "--proj-dim",
+        type=_positive_int,
+        default=128,
+        help="dimensión de la proyección aleatoria del backbone torchvision (por defecto: 128)",
     )
     train_parser.add_argument(
         "--patch-size",
@@ -322,10 +343,11 @@ def _emit_progress(message: str) -> None:
 
 def _handle_train(args: argparse.Namespace) -> int:
     width, height = args.image_size
-    if width % args.patch_size or height % args.patch_size:
+    # resnet: layer2 reduce 8 veces; el determinista usa --patch-size
+    divisor = args.patch_size if args.backbone == "deterministic" else 8
+    if width % divisor or height % divisor:
         raise CLIError(
-            f"--image-size {width}x{height} debe ser divisible por "
-            f"--patch-size {args.patch_size}"
+            f"--image-size {width}x{height} debe ser divisible por {divisor}"
         )
 
     total_start = time.perf_counter()
@@ -365,7 +387,16 @@ def _handle_train(args: argparse.Namespace) -> int:
             random_seed=args.random_seed,
             distance_chunk_size=args.distance_chunk_size,
         )
-        backbone = DeterministicPatchBackbone(patch_size=args.patch_size)
+        if args.backbone == "deterministic":
+            backbone = DeterministicPatchBackbone(patch_size=args.patch_size)
+        else:
+            from .torchvision_backbone import TorchvisionBackbone
+
+            backbone = TorchvisionBackbone(
+                args.backbone,
+                proj_dim=args.proj_dim,
+                seed=args.random_seed,
+            )
         _emit_progress(
             f"[2/6] Configuración lista ({backbone.name}) "
             f"[{time.perf_counter() - t1:.2f}s]"
