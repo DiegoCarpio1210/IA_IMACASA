@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+artifacts/
+tests/
+ci/
+.git/
+.gitignore
+Dockerfile
+.dockerignore
+requirements-ml-dev.txt
