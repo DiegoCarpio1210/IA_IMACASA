@@ -25,3 +25,17 @@ Modelo de entrega PENDIENTE por ausencia de `enderezado-patchcore-v0.6.1-resnet1
 [Responsables, integración del artefacto, persistencia, respaldos y operación](INTEGRACION_MODELO_Y_OPERACION.md). Modelo real PENDIENTE DEL RESPONSABLE DEL MODELO. Docker, túnel y aceptación industrial PENDIENTES DE VALIDACIÓN EXTERNA. Las pruebas stub solo acreditan infraestructura y contrato.
 
 Verificación posterior a 29f45bd realizada el 2026-12-03. Aprobadas 23 pruebas de contrato, autenticación, validación, UI y persistencia SQLite temporal, con stub explícito. Linter aprobado. Compose validado con `docker compose --env-file .env.example config --quiet`, sin consultar secretos reales. Verificador compilado sin errores, pendiente de ejecución contra servicio real. Sin enlaces relativos rotos en README y docs/*.md. No se verificaron anclas ni URLs externas. Sin cambios a modelo, datos, dependencias ML, Word o PDF. Sin archivos eliminados frente a a456d26. Todas las ramas conservadas. [Salida de pruebas](evidencias/cierre-20261203/infra-tests.txt).
+
+## Verificaciones finales de infraestructura desde 13d98ff
+
+Docker Desktop está instalado en `%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe`. No se encontraron procesos Docker Desktop/backend activos. `docker version` fuera del aislamiento falla porque no existe el pipe `dockerDesktopLinuxEngine`. Construcción, arranque API/UI stub, endpoints mediante contenedor y persistencia tras reinicio quedan PENDIENTES por motor apagado. No se crearon ni modificaron bases o volúmenes. Las pruebas locales anteriores no sustituyen estas verificaciones.
+
+No existe `.env` en esta copia. Túnel público PENDIENTE, sin URL activa ni credenciales locales comprobables. Cloudflare rápido no exige token, pero requiere UI operativa y conectividad. No se publicaron secretos.
+
+Comprobados 251 enlaces locales en README y docs/*.md, todos con destino existente. En este conjunto hay cero enlaces con fragmento `#`, por lo que no hay anclas enlazadas que validar. No se afirma validación de URLs externas ni de otros documentos históricos.
+
+Revisión estática de ambos workflows completada. CI API usa Python 3.12, instala requirements-dev, ejecuta ruff y pytest, construye target test y runtime, y prueba runtime con ENGINE=stub. CI ML usa Python 3.11 y filtros limitados a ml/enderezado y su workflow. Ninguno demuestra despliegue industrial ni validación ResNet18 de la entrega. La prueba de humo usa curl sin -f en predict y no valida su JSON, y el bucle health no exige éxito explícito al agotarse. La suite pytest proporciona comprobación adicional de contrato. Hallazgos registrados sin modificar workflows ni modelo. No se ejecutó GitHub Actions.
+
+Comparación previa a esta anotación contra 13d98ff sin cambios. Sin eliminaciones contra a456d26 ni diferencias Word/PDF. Modelo, datasets, configuración ML e historial intactos. Sin push.
+
+Acción manual necesaria para desbloquear Docker: abrir Docker Desktop desde Inicio, aceptar/completar su inicialización si lo solicita, seleccionar contenedores Linux y esperar a que indique que el motor está en ejecución. En PowerShell ejecutar `docker version` y confirmar que aparece la sección Server. Si Docker informa que falta WSL 2 o virtualización, completar el requisito que muestre Docker y reiniciar Windows cuando lo solicite. Después se podrán ejecutar las pruebas con proyecto Compose y volumen exclusivos de prueba, sin usar el historial existente ni cambiar producción.
