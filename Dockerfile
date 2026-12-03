@@ -19,6 +19,7 @@ COPY requirements-dev.txt ruff.toml ./
 RUN pip install --no-cache-dir -r requirements-dev.txt
 COPY tests ./tests
 COPY muestras ./muestras
+COPY dataset/inventory_enderezado.py ./dataset/ 
 USER demo
 CMD ["python", "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"]
 
