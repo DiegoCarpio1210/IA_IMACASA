@@ -46,5 +46,15 @@ services:
     depends_on:
       - ui
     restart: "no"
+  tunel-fijo:
+    image: ngrok/ngrok:latest
+    command: ["http", "api:8000"]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?Falta NGROK_AUTHTOKEN en .env}
+    profiles: ["fijo"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
 volumes:
   historial:
