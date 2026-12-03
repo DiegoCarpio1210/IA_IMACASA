@@ -19,3 +19,9 @@ Estados usados según evidencia real. Los puntos indican ponderación oficial, n
 API ejecutada con `python -m pytest tests -q -p no:cacheprovider`. ML con `python -m pytest ml/enderezado/tests -q -p no:cacheprovider`. Linter con `ruff check .`. Entorno local Python 3.13, diferente de CI 3.12/3.11. Las dependencias de API son las fijadas en requirements-dev.txt. ML se probó con NumPy 2.2.6/Pillow 11 del entorno API, sin afirmar reproducción exacta del entorno ML fijado.
 
 Modelo de entrega PENDIENTE por ausencia de `enderezado-patchcore-v0.6.1-resnet18`. Docker intentado mediante `docker info`, sin daemon disponible. No se ejecutó entrenamiento. No se hizo push ni se lanzaron workflows remotos. Las pruebas existentes permanecen intactas.
+
+## Cierre de infraestructura
+
+[Responsables, integración del artefacto, persistencia, respaldos y operación](INTEGRACION_MODELO_Y_OPERACION.md). Modelo real PENDIENTE DEL RESPONSABLE DEL MODELO. Docker, túnel y aceptación industrial PENDIENTES DE VALIDACIÓN EXTERNA. Las pruebas stub solo acreditan infraestructura y contrato.
+
+Verificación posterior a 29f45bd realizada el 2026-12-03. Aprobadas 23 pruebas de contrato, autenticación, validación, UI y persistencia SQLite temporal, con stub explícito. Linter aprobado. Compose validado con `docker compose --env-file .env.example config --quiet`, sin consultar secretos reales. Verificador compilado sin errores, pendiente de ejecución contra servicio real. Sin enlaces relativos rotos en README y docs/*.md. No se verificaron anclas ni URLs externas. Sin cambios a modelo, datos, dependencias ML, Word o PDF. Sin archivos eliminados frente a a456d26. Todas las ramas conservadas. [Salida de pruebas](evidencias/cierre-20261203/infra-tests.txt).

@@ -27,3 +27,7 @@ Ejecutar `docker compose up -d --build api ui` y `python verificar.py http://loc
 [Informe y plan históricos](docs/informe/CP1_PC08_definitivo_20261114_sanitizado.md) · [Documentos originales](docs/informe/README.md) · [README anterior íntegro](historico/pre-cierre/README.md).
 
 La confianza expresa distancia al umbral, no probabilidad calibrada. Las métricas históricas no equivalen a validación industrial ni a una ejecución actual. No se declara cumplimiento del 100 %.
+
+## Cierre de infraestructura
+
+[Responsables, integración del artefacto, persistencia, respaldos y operación](docs/INTEGRACION_MODELO_Y_OPERACION.md). Modelo real PENDIENTE DEL RESPONSABLE DEL MODELO. Docker, túnel y aceptación industrial PENDIENTES DE VALIDACIÓN EXTERNA. Las pruebas stub solo acreditan infraestructura y contrato.

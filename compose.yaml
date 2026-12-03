@@ -52,7 +52,7 @@ services:
     image: ngrok/ngrok:latest
     command: ["http", "api:8000"]
     environment:
-      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?Falta NGROK_AUTHTOKEN en .env}
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
     profiles: ["fijo"]
     depends_on:
       api:
