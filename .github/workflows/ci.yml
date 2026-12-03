@@ -36,7 +36,7 @@ jobs:
         run: |
           docker build --target test -t pc08-api:test .
           docker run --rm pc08-api:test
-      - name: Construir la imagen de producción
+      - name: Construir la imagen de producciÃ³n
         run: docker build -t pc08-api:${{ github.sha }} .
       - name: Prueba de humo del contenedor
         run: |
@@ -46,4 +46,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/info)" = "401"
           test "$(curl -s -o /dev/null -w '%{http_code}' -u ci:clave-solo-ci http://localhost:8000/info)" = "200"
           curl -fs -u ci:clave-solo-ci -F "file=@muestras/ok/m11-4_caraA_ok_01.jpg" http://localhost:8000/predict
+          code=$(curl -sS -o /tmp/predict.json -w "%{http_code}" -u ci:clave-solo-ci -F "file=@muestras/ok/m11-4_caraA_ok_01.jpg" http://localhost:8000/predict)
+          test "$code" = "200"
+          python tests/check_smoke_json.py /tmp/predict.json
           docker rm -f api

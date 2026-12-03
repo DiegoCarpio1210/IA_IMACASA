@@ -1,0 +1,24 @@
+{
+  "engine": "stub",
+  "scope": "infrastructure only",
+  "health": 200,
+  "info_auth": 200,
+  "info_anonymous": 401,
+  "predict": 200,
+  "invalid_image": 422,
+  "ui_static": 200,
+  "session_after_restart": 200,
+  "events_unchanged": true,
+  "events_sha256": "66954e6d25b840d420c4314fc9b389fa09240e78199d14090766c2f66ab5188d",
+  "prediction": {
+    "verdict": "OK",
+    "confidence": 0.0,
+    "mode": "b",
+    "detections": [],
+    "image_size": [
+      2000,
+      1500
+    ],
+    "inference_ms": 1189.7
+  }
+}

@@ -39,3 +39,15 @@ Revisión estática de ambos workflows completada. CI API usa Python 3.12, insta
 Comparación previa a esta anotación contra 13d98ff sin cambios. Sin eliminaciones contra a456d26 ni diferencias Word/PDF. Modelo, datasets, configuración ML e historial intactos. Sin push.
 
 Acción manual necesaria para desbloquear Docker: abrir Docker Desktop desde Inicio, aceptar/completar su inicialización si lo solicita, seleccionar contenedores Linux y esperar a que indique que el motor está en ejecución. En PowerShell ejecutar `docker version` y confirmar que aparece la sección Server. Si Docker informa que falta WSL 2 o virtualización, completar el requisito que muestre Docker y reiniciar Windows cuando lo solicite. Después se podrán ejecutar las pruebas con proyecto Compose y volumen exclusivos de prueba, sin usar el historial existente ni cambiar producción.
+
+## Docker aislado verificado después de 67019c2
+
+Motor Linux Docker 29.9.3 operativo. Construida imagen runtime `imacasa-infra:67019c2`, sin target ML. API/UI ejecutadas en proyecto exclusivo `imacasa-infra-67019c2`, puertos locales 18000/18080 y volumen `imacasa-infra-67019c2_test-history`, con ENGINE=stub explícito y credenciales aleatorias temporales fuera del repositorio. Producción PatchCore intacta.
+
+[Resultado real Docker stub](evidencias/cierre-20261203/docker-stub.json). Health 200, info anónimo y clave incorrecta 401, info autenticado 200 con stub declarado, predict anónimo 401, predict autenticado 200 y contrato modo b aprobado, imagen inválida 422, interfaz estática 200. Login y creación de evento de prueba aprobados. Reiniciados API/UI y comprobados sesión vigente y respuesta completa de eventos idéntica, con SHA-256 registrado. Ninguna base existente fue utilizada.
+
+CI complementado para exigir HTTP 200 y validar estructura JSON de predict con `tests/check_smoke_json.py`, usado también contra la respuesta Docker real. Versión anterior del workflow conservada en `historico/pre-docker-67019c2/ci.yml`. Linter del validador aprobado. GitHub Actions remoto no ejecutado, sin push.
+
+Servicio Docker queda IMPLEMENTADO Y VERIFICADO para infraestructura stub; demo ResNet18 sigue PENDIENTE DEL RESPONSABLE DEL MODELO. MLOps incorpora comprobación de contrato en humo y mantiene pendiente ejecución remota. Túnel sigue pendiente porque no hay .env ni configuración pública autorizada disponible en esta copia. Los otros criterios conservan sus estados anteriores.
+
+Sin cambios al modelo, datasets, umbrales, algoritmos, dependencias ML, Word ni PDF. Sin archivos eliminados contra a456d26. Contenedores y volumen de pruebas se conservan, sin borrados. La configuración temporal contiene únicamente credenciales de prueba y no se incorpora a Git.
