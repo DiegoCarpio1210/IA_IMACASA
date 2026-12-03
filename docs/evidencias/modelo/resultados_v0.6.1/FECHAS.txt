@@ -1,0 +1,12 @@
+﻿2026-12-03T09:19:00  calibracion.json
+2026-12-03T10:03:54  calibracion_resnet18.json
+2026-12-03T09:19:00  evaluacion_final.json
+2026-12-03T10:03:28  evaluacion_resnet18.json
+2026-12-03T10:18:15  scores_calibracion_enderezado-patchcore-v0.6.0-resnet18.csv
+2026-12-03T11:01:54  scores_calibracion_enderezado-patchcore-v0.6.1-resnet18.csv
+2026-12-03T10:18:15  scores_prueba_final_enderezado-patchcore-v0.6.0-resnet18.csv
+2026-12-03T11:01:54  scores_prueba_final_enderezado-patchcore-v0.6.1-resnet18.csv
+2026-12-03T10:18:15  umbral_y_metricas_enderezado-patchcore-v0.6.0-resnet18.json
+2026-12-03T11:01:54  umbral_y_metricas_enderezado-patchcore-v0.6.1-resnet18.json
+
+# Definitivos (v0.6.1): los archivos *v0.6.1* de esta carpeta. anteriores/ conserva v0.6.0 y el modelo determinista preparado-v1, sin cambios.

@@ -1,0 +1,126 @@
+{
+  "dataset_root": "datos-locales/dataset_patchcore",
+  "defect_class_status": [
+    {
+      "method": "patchcore_candidate_unconfirmed",
+      "name": "golpes_reales_m11-4",
+      "patchcore_evaluable": true
+    },
+    {
+      "method": "patchcore_candidate_unconfirmed",
+      "name": "golpes_sinteticos",
+      "patchcore_evaluable": true
+    }
+  ],
+  "duplicate_counts": {
+    "calibration_internal": 0,
+    "test_internal": 0,
+    "total_groups": 0,
+    "train_overlaps": 0,
+    "validation_test_overlaps": 0
+  },
+  "duplicates": [],
+  "layout_version": "enderezado-layout-v3",
+  "provenance": {
+    "dataset_root": "datos-locales/dataset_patchcore",
+    "defect_calibration_images": 140,
+    "defect_classes": [
+      "golpes_reales_m11-4",
+      "golpes_sinteticos"
+    ],
+    "defect_methods": {
+      "golpes_reales_m11-4": "patchcore_candidate_unconfirmed",
+      "golpes_sinteticos": "patchcore_candidate_unconfirmed"
+    },
+    "frame_index": 0,
+    "layout_version": "enderezado-layout-v3",
+    "loader_version": "enderezado-layout-dataset-v3",
+    "manifest_sha256": "5fd23b8c5e2edd8de024c57e8d24b356ec6e85e94427237c889dcb889e5997c2",
+    "manifest_summary": {
+      "by_defect_class": {
+        "golpes_reales_m11-4": 40,
+        "golpes_sinteticos": 100
+      },
+      "by_format": {
+        "JPEG": 1370
+      },
+      "by_label": {
+        "defect": 140,
+        "normal": 1080,
+        "unlabeled": 150
+      },
+      "by_role": {
+        "defect_calibration": 140,
+        "test_final": 250,
+        "train_normal": 980
+      },
+      "by_test_group": {
+        "golpe": 100,
+        "golpe_real_m11-4": 50,
+        "good": 100
+      },
+      "defect_calibration": 140,
+      "defect_classes": [
+        "golpes_reales_m11-4",
+        "golpes_sinteticos"
+      ],
+      "defect_methods": {
+        "golpes_reales_m11-4": "patchcore_candidate_unconfirmed",
+        "golpes_sinteticos": "patchcore_candidate_unconfirmed"
+      },
+      "duplicate_counts": {
+        "calibration_internal": 0,
+        "test_internal": 0,
+        "total_groups": 0,
+        "train_overlaps": 0,
+        "validation_test_overlaps": 0
+      },
+      "max_images_per_group": null,
+      "test_final": 250,
+      "test_groups": [
+        "golpe",
+        "golpe_real_m11-4",
+        "good"
+      ],
+      "total": 1370,
+      "train_normal": 980,
+      "unique_sha256": 1370
+    },
+    "max_images_per_group": null,
+    "normal_only": true,
+    "selected_images": 980,
+    "selected_label": "normal",
+    "selected_role": "train_normal",
+    "selected_split": "train",
+    "test_final_images": 250,
+    "test_groups": [
+      "golpe",
+      "golpe_real_m11-4",
+      "good"
+    ],
+    "warnings": [
+      "No hay piece_id ni metadato equivalente; no se puede verificar fuga por pieza.",
+      "Todo good/test es prueba final: no debe usarse para entrenar ni para calibrar el umbral.",
+      "golpes_reales_m11-4: candidata PatchCore sin confirmación explícita; requiere seleccionarla manualmente para calibración descriptiva.",
+      "golpes_sinteticos: candidata PatchCore sin confirmación explícita; requiere seleccionarla manualmente para calibración descriptiva."
+    ]
+  },
+  "status": "ok",
+  "test_group_status": [
+    {
+      "images": 100,
+      "known_label": null,
+      "name": "golpe"
+    },
+    {
+      "images": 50,
+      "known_label": null,
+      "name": "golpe_real_m11-4"
+    },
+    {
+      "images": 100,
+      "known_label": "normal",
+      "name": "good"
+    }
+  ]
+}

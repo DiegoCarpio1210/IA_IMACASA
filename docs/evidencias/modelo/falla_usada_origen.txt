@@ -1,0 +1,1 @@
+﻿foto del caso que falla: dataset/good/test/usada_imacasa/usada_0001.jpg

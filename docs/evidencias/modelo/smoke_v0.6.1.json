@@ -1,0 +1,141 @@
+{
+  "artefacto": "enderezado-patchcore-v0.6.1-resnet18",
+  "backbone": "torchvision-resnet18-l2l3-proj128-s0",
+  "resultados": {
+    "muestras/defecto/m11-4_caraA_golpe_01.jpg": {
+      "verdict": "DEFECTO",
+      "confidence": 0.61,
+      "mode": "b",
+      "detections": [
+        {
+          "bbox": [
+            154,
+            754,
+            389,
+            194
+          ],
+          "score": 0.609
+        },
+        {
+          "bbox": [
+            1007,
+            741,
+            211,
+            181
+          ],
+          "score": 0.597
+        },
+        {
+          "bbox": [
+            920,
+            864,
+            98,
+            95
+          ],
+          "score": 0.53
+        },
+        {
+          "bbox": [
+            1390,
+            933,
+            100,
+            20
+          ],
+          "score": 0.518
+        },
+        {
+          "bbox": [
+            759,
+            923,
+            48,
+            42
+          ],
+          "score": 0.513
+        }
+      ],
+      "image_size": [
+        2000,
+        1500
+      ],
+      "inference_ms": 1274.6,
+      "anomaly_score_normalizado": 0.6098,
+      "segmentacion": "ok"
+    },
+    "muestras/defecto/m11-4_caraA_golpe_02.jpg": {
+      "verdict": "DEFECTO",
+      "confidence": 0.614,
+      "mode": "b",
+      "detections": [
+        {
+          "bbox": [
+            183,
+            709,
+            299,
+            180
+          ],
+          "score": 0.613
+        },
+        {
+          "bbox": [
+            902,
+            692,
+            340,
+            216
+          ],
+          "score": 0.597
+        },
+        {
+          "bbox": [
+            1377,
+            830,
+            113,
+            66
+          ],
+          "score": 0.529
+        },
+        {
+          "bbox": [
+            551,
+            768,
+            39,
+            44
+          ],
+          "score": 0.513
+        }
+      ],
+      "image_size": [
+        2000,
+        1500
+      ],
+      "inference_ms": 854.0,
+      "anomaly_score_normalizado": 0.6138,
+      "segmentacion": "ok"
+    },
+    "muestras/ok/m11-4_caraA_ok_01.jpg": {
+      "verdict": "OK",
+      "confidence": 0.562,
+      "mode": "b",
+      "detections": [],
+      "image_size": [
+        2000,
+        1500
+      ],
+      "inference_ms": 776.5,
+      "anomaly_score_normalizado": 0.438,
+      "segmentacion": "ok"
+    },
+    "muestras/ok/m11-4_caraA_ok_02.jpg": {
+      "verdict": "OK",
+      "confidence": 0.522,
+      "mode": "b",
+      "detections": [],
+      "image_size": [
+        2000,
+        1500
+      ],
+      "inference_ms": 746.1,
+      "anomaly_score_normalizado": 0.4782,
+      "segmentacion": "ok"
+    }
+  }
+}
