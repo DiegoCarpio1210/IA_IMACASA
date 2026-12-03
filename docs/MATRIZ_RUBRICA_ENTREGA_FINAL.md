@@ -51,3 +51,21 @@ CI complementado para exigir HTTP 200 y validar estructura JSON de predict con `
 Servicio Docker queda IMPLEMENTADO Y VERIFICADO para infraestructura stub; demo ResNet18 sigue PENDIENTE DEL RESPONSABLE DEL MODELO. MLOps incorpora comprobación de contrato en humo y mantiene pendiente ejecución remota. Túnel sigue pendiente porque no hay .env ni configuración pública autorizada disponible en esta copia. Los otros criterios conservan sus estados anteriores.
 
 Sin cambios al modelo, datasets, umbrales, algoritmos, dependencias ML, Word ni PDF. Sin archivos eliminados contra a456d26. Contenedores y volumen de pruebas se conservan, sin borrados. La configuración temporal contiene únicamente credenciales de prueba y no se incorpora a Git.
+
+## Estado vigente después de integrar la rama del modelo
+
+| Criterio | Puntos | Estado y evidencia nueva | Pendiente |
+|---|---:|---|---|
+| Servicio Docker | 20 | Infraestructura stub VERIFICADA, implementación PatchCore conservada | Reproducción Docker real al publicarse artefacto |
+| Demo visión | 15 | Evidencias reales del responsable incorporadas, JSON OK/DEFECTO/fallo validados estructuralmente | Reproducción local ResNet18 |
+| MLOps | 20 | Workflows y verificador conservados, 90 pruebas oficiales y smoke aportados por responsable | Releases, hashes del ZIP/banco y correspondencia manifiesto del cargador |
+| Plan desarrollo | 15 | PROPUESTO Y DOCUMENTADO, seis meses PC08 | Cotizaciones y aceptación IMACASA |
+| Implementación planta | 10 | PROPUESTO Y DOCUMENTADO | Piloto y validación industrial |
+| Estimación datos | 10 | PROPUESTA DOCUMENTADA, limitaciones de aumentos aclaradas | Datos independientes por pieza |
+| Integración estaciones | 5 | PROPUESTA DOCUMENTADA PC08/PC10/PC12 | Integración física |
+| Calidad reporte/repositorio | 5 | Integración sin conflictos, índice y README complementados, linter y enlaces locales aprobados | Reproducción final, túnel y revisión antes del push |
+| Total | 100 | Ponderación oficial, sin atribuir calificación | Evaluación académica |
+
+[Detalle vigente y reproducción](CIERRE_MODELO_V061.md). GitHub Releases devolvió `[]`; modelo-v0.6.1 y dataset-v0.6.1 no estaban disponibles durante esta comprobación. No se inventaron ejecuciones locales del modelo. Las 80 imágenes aumentadas no son 80 observaciones independientes y el 3,8 % no garantiza desempeño industrial.
+
+Integración aditiva de 46 archivos. Sin modificaciones ni eliminaciones de archivos previamente rastreados durante el merge. Las únicas modificaciones posteriores son complementos de documentación. Ramas originales y respaldo preintegración conservados. Sin cambios a Word/PDF, modelo, datos, umbrales o dependencias, sin entrenamientos ni push.

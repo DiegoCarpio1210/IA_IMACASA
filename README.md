@@ -1,3 +1,7 @@
+## Integración vigente del modelo v0.6.1
+
+La rama del responsable `feature/modelo-v061-evidencias` está integrada localmente. [Ficha del modelo](docs/MODELO_V0.6.1.md), [evidencias reales aportadas](docs/evidencias/modelo), [reproducción y límites](docs/CIERRE_MODELO_V061.md). Estas evidencias sustituyen el estado previo de ausencia de documentación. La reproducción local ResNet18 sigue pendiente porque GitHub no devuelve releases publicados modelo-v0.6.1 ni dataset-v0.6.1. Los párrafos anteriores sobre faltantes se conservan como registro histórico.
+
 # Pimientero AI — Entrega 2
 
 KEY Institute · IMACASA · G2 · PC08 Enderezado.
