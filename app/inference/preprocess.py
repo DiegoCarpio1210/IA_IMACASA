@@ -7,6 +7,10 @@ sin mango -> recorte del borde -> lienzo 1024 x 320 con fondo gris 128.
 Se guarda la transformación (matriz 3x3 foto -> lienzo) para devolver las cajas en píxeles de la
 foto ORIGINAL, que es lo que pide el contrato. Si la segmentación falla, se usa la foto completa
 redimensionada (y se informa con `segmentada=False`).
+
+Si la imagen YA es un lienzo (1024 x 320 o 512 x 160, como las del dataset del repo), no se vuelve a
+segmentar ni a rotar: se usa tal cual. Re-alinear un lienzo lo deforma (lo voltea, estira y recorta)
+y el modelo lo marca como DEFECTO aunque la pieza esté buena.
 """
 from dataclasses import dataclass
 
@@ -190,7 +194,32 @@ def _recortar_borde(lienzo, mask):
     return (lienzo * a + FONDO * (1 - a)).astype(np.uint8), s
 
 
+def _es_lienzo(img: np.ndarray) -> bool:
+    return img.shape[:2] in {(CH, CW), (CH // 2, CW // 2)}
+
+
+def _mascara_de_lienzo(lienzo: np.ndarray) -> np.ndarray:
+    """Hoja = lo que se separa del color del fondo (mediana del marco del lienzo), componente mayor."""
+    lab = cv2.cvtColor(lienzo, cv2.COLOR_BGR2LAB).astype(np.float32)
+    b = 8
+    marco = np.concatenate([lab[:b].reshape(-1, 3), lab[-b:].reshape(-1, 3),
+                            lab[:, :b].reshape(-1, 3), lab[:, -b:].reshape(-1, 3)])
+    d = np.linalg.norm(lab - np.median(marco, axis=0), axis=2)
+    m = (d > 18).astype(np.uint8)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
+    m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, k), cv2.MORPH_CLOSE, k)
+    n, etiquetas, st, _ = cv2.connectedComponentsWithStats(m)
+    if n < 2:
+        return np.ones(lienzo.shape[:2], bool)
+    return etiquetas == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+
+
 def preprocesar(img: np.ndarray) -> Preprocesada:
+    if _es_lienzo(img):
+        s = CW / img.shape[1]
+        lienzo = img if s == 1 else cv2.resize(img, (CW, CH), interpolation=cv2.INTER_LINEAR)
+        T = np.array([[s, 0, 0], [0, s, 0], [0, 0, 1]], float)
+        return Preprocesada(lienzo, _mascara_de_lienzo(lienzo), T, True)
     try:
         lienzo, mask, T = _alinear(img, _silueta(img))
         lienzo, mask = _recortar_borde(lienzo, mask)

@@ -58,3 +58,16 @@ def test_motor_patchcore_normaliza_por_umbral_del_modelo():
     assert abs(s - 0.5) < 1e-6 and mp.shape == (CH, CW) and mp.max() > 0
     s, _ = m.predecir(lienzo, "A09-9")         # umbral 4.0 -> mismo puntaje queda por debajo
     assert abs(s - 0.25) < 1e-6
+
+
+def test_lienzo_del_dataset_se_usa_tal_cual():
+    """Una imagen que ya es lienzo 1024 x 320 no se re-alinea (re-alinearla la voltea y deforma)."""
+    img = np.full((CH, CW, 3), 120, np.uint8)
+    img[110:210, 80:900] = 200                       # hoja
+    pre = preprocesar(img)
+    assert pre.segmentada and np.array_equal(pre.lienzo, img)
+    assert pre.mascara[160, 500] and not pre.mascara[20, 20]
+    assert caja_a_original([100, 120, 50, 40], pre.T, (CW, CH)) == [100, 120, 50, 40]
+    chico = preprocesar(img[::2, ::2].copy())         # 512 x 160 -> se escala al lienzo
+    assert chico.lienzo.shape[:2] == (CH, CW)
+    assert caja_a_original([100, 120, 50, 40], chico.T, (CW // 2, CH // 2)) == [50, 60, 25, 20]
