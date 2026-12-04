@@ -75,3 +75,11 @@ Integración aditiva de 46 archivos. Sin modificaciones ni eliminaciones de arch
 Servicio Docker IMPLEMENTADO Y VERIFICADO localmente con PatchCore ResNet18, salvo túnel pendiente. Demo VERIFICADA sobre muestras OK/DEFECTO y fallo conocido, sin garantía industrial. MLOps con releases, hashes, loader y smoke verificados, CI remoto y automatización de despliegue pendientes. Plan (15), planta (10), datos (10) e integración de estaciones (5) conservan estado PROPUESTO Y DOCUMENTADO. Calidad (5) actualizada con evidencia local reproducible. Pesos oficiales de servicio (20), demo (15) y MLOps (20) se mantienen, sin atribuir calificación.
 
 [Detalle de pruebas y límites](CIERRE_MODELO_V061.md#validación-local-real-de-los-releases-publicados). Sin pruebas ejecutadas fallidas. Trazabilidad parcial porque los eventos no persisten versión de modelo/dataset ni tiempo de inferencia. Sin cambios al modelo ni Word/PDF, sin eliminaciones ni push.
+
+## Actualización de trazabilidad persistente
+
+Implementadas tres columnas anulables mediante migración aditiva e idempotente. La respuesta de la misma inferencia proporciona identidad del modelo cargado, SHA-256 del manifiesto del dataset y tiempo de inferencia. Se persisten en eventos nuevos sin completar artificialmente registros antiguos. Los clientes con servicio anterior pueden conservar valores nulos de identidad sin perder el evento.
+
+[Prueba real](evidencias/cierre-20261203/trazabilidad-real.json) aprobada con ResNet18 y volumen aislado existente. Un registro previo conserva todos sus campos. Una nueva inspección del dashboard conserva los tres campos tras reiniciar API/UI. [Pruebas afectadas](evidencias/cierre-20261203/trazabilidad-tests.txt), 25 aprobadas, y linter aprobado. Se corrigió una referencia obsoleta en la nueva prueba unitaria causada por recarga del módulo API durante la suite. No se modificaron pruebas anteriores ni modelo.
+
+El proyecto de prueba actualizado es imacasa-trace-v061, puertos 38000/38080. Reutiliza únicamente el volumen aislado imacasa-real-v061_test-history. Los contenedores anteriores quedaron detenidos y conservados. No se borraron volúmenes ni bases. Identidad del modelo usa la identificación entregada por el motor, sin versión inventada; el dataset usa su hash verificable. Monitoreo industrial, champion/challenger y rollback automatizado siguen propuestos.

@@ -39,3 +39,9 @@ La confianza expresa distancia al umbral, no probabilidad calibrada. Las métric
 ## Validación real posterior a publicación de releases
 
 [Resultados vigentes y reproducción](docs/CIERRE_MODELO_V061.md#validación-local-real-de-los-releases-publicados). Releases y hashes verificados, smoke ResNet18 APROBADO, Docker PatchCore, endpoints, dashboard y persistencia comprobados localmente. Las notas anteriores de releases ausentes quedan como históricas. Trazabilidad completa por versión de modelo/dataset y túnel continúan pendientes.
+
+## Trazabilidad persistente verificada
+
+Las inspecciones nuevas del dashboard guardan `model_version` (identidad del artefacto cargado), `dataset_manifest_sha256` (metadata del modelo cargado) e `inference_ms` (respuesta de esa misma inferencia). La API incluye los dos identificadores en /info y /predict, evitando consultar otra versión entre predicción y registro. La migración SQLite añade columnas anulables y conserva registros anteriores sin inventar metadatos retrospectivos. [Evidencia real tras reinicio](docs/evidencias/cierre-20261203/trazabilidad-real.json).
+
+Versionado mediante releases y SHA-256 verificados. La [política de reentrenamiento, champion/challenger y monitoreo](docs/ENTREGA_2.md#monitoreo-y-reentrenamiento-propuestos) y el [rollback](docs/DESPLIEGUE_SIN_CORTES.md) son procedimientos propuestos y documentados, sin automatización industrial acreditada. Se mantienen las limitaciones del modo b y de independencia por pieza descritas arriba.

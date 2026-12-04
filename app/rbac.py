@@ -252,6 +252,8 @@ async def inspect(request:Request,file:UploadFile=File(...),modelo:str=Form(''))
   c=db.execute('INSERT INTO events(station,defect,verdict,confidence,stamp,owner_id,origin,review_status,legacy,detections,image_size,blade_model) VALUES(?,?,?,?,?,?,?,?,0,?,?,?)',
    ('PC08','Golpes' if defecto else 'Sin defecto','Defecto' if defecto else 'OK',round(100*float(res.get('confidence',0)),1),datetime.now(TZ).isoformat(timespec='seconds'),user['id'],'MODELO','pending',
     json.dumps(res.get('detections',[])),json.dumps(res.get('image_size')),modelo or None))
+  db.execute('UPDATE events SET model_version=?,dataset_manifest_sha256=?,inference_ms=? WHERE id=?',
+   (res.get('model_version'),res.get('dataset_manifest_sha256'),res.get('inference_ms'),c.lastrowid))
   eid=c.lastrowid;(carpeta_imagenes()/f'{eid}{ext}').write_bytes(datos)
   db.execute('UPDATE events SET image_id=? WHERE id=?',(f'IMG-{eid:04d}',eid));store.audit(db,user['id'],'event.inspect',eid)
   ev=dict(db.execute('SELECT * FROM events WHERE id=?',(eid,)).fetchone())

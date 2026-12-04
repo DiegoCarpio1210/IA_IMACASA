@@ -44,9 +44,19 @@ def health():
     return {"status": "ok"}
 
 
+def trazabilidad():
+    motor = ESTADO["motor"]
+    metadata = getattr(getattr(motor, "_modelo", None), "metadata", {})
+    return {
+        "model_version": motor.nombre if metadata else None,
+        "dataset_manifest_sha256": metadata.get("dataset", {}).get("manifest_sha256"),
+    }
+
+
 @app.get("/info")
 def info(_: str = Depends(usuario)):
     return {
+        **trazabilidad(),
         "team": CFG.team,
         "station": CFG.station,
         "version": CFG.version,
@@ -89,4 +99,4 @@ async def predict(file: UploadFile = File(...), modelo: str | None = Form(None),
     conf = 0.0 if isinstance(motor, motores.StubEngine) else postprocess.confianza(score, CFG.threshold)
     pred = Prediction(verdict="DEFECTO" if defecto else "OK", confidence=conf, mode=CFG.mode,
                       detections=dets, image_size=[int(img.shape[1]), int(img.shape[0])], inference_ms=ms)
-    return JSONResponse(pred.para_modo(), headers={"X-Segmentacion": "ok" if pre.segmentada else "fallback"})
+    return JSONResponse({**pred.para_modo(), **trazabilidad()}, headers={"X-Segmentacion": "ok" if pre.segmentada else "fallback"})
