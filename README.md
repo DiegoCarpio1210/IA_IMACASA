@@ -1,3 +1,20 @@
+## Estado vigente (3 dic. 2026) — leer primero
+
+Esta sección resume el estado actual. Los párrafos posteriores se conservan como registro histórico; donde digan que el modelo ResNet18 o los releases están pendientes, ya quedaron superados.
+
+| Tema | Estado | Evidencia |
+|---|---|---|
+| API Docker con modelo real PatchCore ResNet18 v0.6.1 (modo b) | Implementado y verificado localmente; túnel público APROBADO el 3 dic. (commit f13ae27) | [cierre del modelo](docs/CIERRE_MODELO_V061.md), [JSON reales](docs/evidencias/modelo) |
+| Releases versionados del modelo y del dataset con SHA-256 | Publicados y verificados | releases `modelo-v0.6.1` y `dataset-v0.6.1`, [integridad](docs/evidencias/cierre-20261203/release-integrity.json) |
+| Trazabilidad por inspección (modelo, manifiesto del dataset, tiempo) | Implementada y verificada | [trazabilidad](docs/evidencias/cierre-20261203/trazabilidad-real.json) |
+| CI (ruff, pytest, imagen Docker, humo con validación JSON) | Implementado y aprobado en emulación local (ruff, 36 + 90 pruebas). Ejecución remota en GitHub Actions: PENDIENTE de confirmar | [ci.yml](.github/workflows/ci.yml), [ML](.github/workflows/enderezado-ml.yml) |
+| Champion/challenger, monitoreo, rollback, despliegue sin cortes, DVC/MLflow | Propuesto y documentado | [operación](docs/ENTREGA_2.md#monitoreo-y-reentrenamiento-propuestos), [despliegue](docs/DESPLIEGUE_SIN_CORTES.md) |
+| Plan de 6 meses (+ meses 7–9 para PC10/PC12), planta, datos y presupuesto | Propuesto y documentado | [reporte ejecutivo](docs/informe_final/REPORTE_EJECUTIVO.md), [plan y presupuesto detallado](docs/informe_final/PLAN_DESARROLLO.md#86-presupuesto-detallado) |
+
+Presupuesto vigente (PDF definitivo, plan sección 8.6): F1 US$20 321,40; F2 US$48 734,40; PC08 completo US$69 056; expansión opcional PC10/PC12 ≈ US$21 300; programa ≈ US$90 356; operación anual US$18 200 (mantenimiento 5 000 + especialista a medio tiempo 13 200); recuperación simple 10,2 años a US$1/pieza y 0,65 años a US$5/pieza; ≈ US$1,65/pieza para recuperar en 3 años. Incluye el desglose original de equipo (cabina US$6 374, banda US$24 504) más almacenamiento, volteo, seguridad, cómputo y adaptación de banda, antes de contingencias. *Histórico, reemplazado:* US$52 900 (PC08) y US$74 200 (9 meses).
+
+Limitaciones que se mantienen: 5 machetes IMACASA físicos; las 90 imágenes de golpes reales son aumentos de 9 fotografías originales de un solo machete (M11-4), sin independencia estadística; separación por foto original, no por machete físico (la separación por pieza es requisito de producción); la confianza no es probabilidad.
+
 ## Integración vigente del modelo v0.6.1
 
 La rama del responsable `feature/modelo-v061-evidencias` está integrada localmente. [Ficha del modelo](docs/MODELO_V0.6.1.md), [evidencias reales aportadas](docs/evidencias/modelo), [reproducción y límites](docs/CIERRE_MODELO_V061.md). Estas evidencias sustituyen el estado previo de ausencia de documentación. La reproducción local ResNet18 sigue pendiente porque GitHub no devuelve releases publicados modelo-v0.6.1 ni dataset-v0.6.1. Los párrafos anteriores sobre faltantes se conservan como registro histórico.
