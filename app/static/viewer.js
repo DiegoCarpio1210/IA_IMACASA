@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
- const el=id=>document.getElementById(id),svg=el('inspectionSvg'),object=el('inspectionObject'),marker=el('defectMarker');
+ const el=id=>document.getElementById(id),svg=el('inspectionSvg'),object=el('inspectionObject'),marker=el('defectMarker'),boxes=el('modelBoxes');
+ const NS='http://www.w3.org/2000/svg';
  const guides={
  'Golpes': [449,161,94,65,'Superficie de la hoja','Explorar la irregularidad superficial. La profundidad y el límite de rechazo requieren validación instrumental o captura apropiada.'],
  'Huellas': [340,163,110,55,'Marca superficial por definir','El significado industrial de «huellas» está pendiente. Esta zona es únicamente un ejemplo de navegación.'],
@@ -43,7 +44,7 @@
   if(zoom===1&&factor>1&&zone&&visible&&angle===0)[cx,cy]=zone;
   zoom=clamp(zoom*factor,1,5);if(zoom===1){cx=380;cy=165;}draw();
  }
- function applyMarker(){marker.toggleAttribute('hidden',!zone||!visible);el('toggleMarker').textContent=visible?'Ocultar zona':'Mostrar zona';el('toggleMarker').setAttribute('aria-pressed',String(visible));}
+ function applyMarker(){const real=!!(event&&event.origin==='MODELO');marker.toggleAttribute('hidden',real||!zone||!visible);boxes.toggleAttribute('hidden',!real||!visible);el('toggleMarker').textContent=visible?'Ocultar zona':'Mostrar zona';el('toggleMarker').setAttribute('aria-pressed',String(visible));}
  function focus(){if(!zone)return;angle=0;[cx,cy]=zone;zoom=clamp(Math.min(600/(zone[2]+80),250/(zone[3]+50)),1,5);visible=true;applyMarker();draw();}
  el('zoomIn').onclick=()=>changeZoom(1.3);el('zoomOut').onclick=()=>changeZoom(1/1.3);el('resetView').onclick=reset;el('focusDefect').onclick=focus;
  el('rotateView').onclick=()=>{angle=(angle+90)%360;[cx,cy]=shape().c;draw();};
@@ -68,17 +69,38 @@
   tag.setAttribute('x',tagX);tag.setAttribute('y',tagY);tag.setAttribute('width',tagWidth);
   text.setAttribute('x',tagX+8);text.setAttribute('y',tagY+12.5);
  }
+ // Cajas del modelo: vienen en píxeles de la foto original; la foto se dibuja ajustada (meet) en 760 x 330.
+ function modelBoxes(next){
+  boxes.replaceChildren();
+  let dets=[],size=null;
+  try{dets=JSON.parse(next.detections||'[]')||[];size=JSON.parse(next.image_size||'null');}catch{dets=[];}
+  if(!dets.length||!size)return null;
+  const [W,H]=size,s=Math.min(760/W,330/H),ox=(760-W*s)/2,oy=(330-H*s)/2;
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  for(const d of dets){
+   const [bx,by,bw,bh]=d.bbox,x=ox+bx*s,y=oy+by*s,w=Math.max(bw*s,4),h=Math.max(bh*s,4);
+   const r=document.createElementNS(NS,'rect');
+   for(const [k,v] of Object.entries({x,y,width:w,height:h,rx:3,fill:'rgba(251,173,101,.15)',stroke:'#fbad65','stroke-width':2}))r.setAttribute(k,v);
+   const t=document.createElementNS(NS,'title');t.textContent='Anomalía '+(d.score*100).toFixed(0)+' %';r.append(t);boxes.append(r);
+   x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+w);y1=Math.max(y1,y+h);
+  }
+  return [(x0+x1)/2,(y0+y1)/2,x1-x0,y1-y0,'Zonas detectadas por el modelo','PatchCore marcó estas zonas como las más distintas de las piezas buenas que aprendió. Confírmalo con la pieza física.'];
+ }
  window.inspector={applyMarker,update(next){
   if(event!==undefined&&event?.id===next?.id)return;
-  event=next;zone=next&&next.defect!=='Sin defecto'?guides[next.defect]:null;reset();visible=true;
-  const image=window.syntheticInspectionImage(next);const frame=el('eventImage');
+  event=next;const real=!!(next&&next.origin==='MODELO');
+  zone=real?modelBoxes(next):(next&&next.defect!=='Sin defecto'?guides[next.defect]:null);if(!real)boxes.replaceChildren();reset();visible=true;
+  const image=real?{id:next.image_id,source:'MODELO',url:'/ui/images/'+next.id}:window.syntheticInspectionImage(next);const frame=el('eventImage');
+  el('schemeScale').toggleAttribute('hidden',real);
+  el('frameSource').textContent=real?'FOTO REAL':'IMAGEN SIMULADA';el('frameFoot').textContent=real?'MODELO PATCHCORE':'FUENTE SINTÉTICA';
+  el('zoneNote').textContent=real?'Zonas marcadas por el modelo PatchCore; requieren confirmación del supervisor.':'Zona orientativa para la demostración; no la detectó un modelo de IA.';
   frame.toggleAttribute('hidden',!image);el('imageEmpty').toggleAttribute('hidden',!!image);
-  if(image){frame.setAttribute('href',image.url);frame.dataset.eventId=String(next.id);frame.dataset.imageId=image.id;frame.dataset.source=image.source;svg.setAttribute('aria-label',`Imagen simulada ${image.id}; no es una captura real de IMACASA`);}
+  if(image){frame.setAttribute('href',image.url);frame.dataset.eventId=String(next.id);frame.dataset.imageId=image.id;frame.dataset.source=image.source;svg.setAttribute('aria-label',real?`Foto ${image.id} analizada por el modelo`:`Imagen simulada ${image.id}; no es una captura real de IMACASA`);}
   else{frame.removeAttribute('href');delete frame.dataset.eventId;delete frame.dataset.imageId;delete frame.dataset.source;}
   el('focusDefect').disabled=!zone;el('toggleMarker').disabled=!zone;
   el('zoneTitle').textContent=zone?zone[4]:(next?'Pieza sin defecto':'Sin inspección');
-  el('zoneGuide').textContent=zone?zone[5]:(next?'No hay una zona señalada. Puedes acercar y desplazar la pieza para explorarla.':'Genera un caso para ver la pieza y su zona de atención.');
-  if(zone)placeMarker(next.defect);
+  el('zoneGuide').textContent=zone?zone[5]:(real?'El modelo no marcó zonas: la pieza se parece a las buenas que aprendió.':next?'No hay una zona señalada. Puedes acercar y desplazar la pieza para explorarla.':'Genera un caso para ver la pieza y su zona de atención.');
+  if(zone&&!real)placeMarker(next.defect);
   applyMarker();
  }};
  draw();

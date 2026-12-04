@@ -1,0 +1,4958 @@
+{
+  "artifact_format_version": "1",
+  "backbone": {
+    "feature_dim": 8,
+    "name": "deterministic-patch-v1-p8",
+    "patch_size": 8,
+    "type": "deterministic-patch"
+  },
+  "created_at_utc": "2026-12-03T09:23:27.256659+00:00",
+  "dataset": {
+    "dataset_root": "C:\\Users\\alfre\\Documents\\GitHub\\IA_IMACASA\\datos-locales\\dataset_patchcore",
+    "defect_calibration_images": 155,
+    "defect_classes": [
+      "golpes_reales_m11-4",
+      "golpes_sinteticos"
+    ],
+    "defect_methods": {
+      "golpes_reales_m11-4": "patchcore_candidate_unconfirmed",
+      "golpes_sinteticos": "patchcore_candidate_unconfirmed"
+    },
+    "frame_index": 0,
+    "layout_version": "enderezado-layout-v3",
+    "loader_version": "enderezado-layout-dataset-v3",
+    "manifest_sha256": "056af40506a714c6fc318de6d641b375205b3798f1051446cb12f95b14b33e5d",
+    "manifest_summary": {
+      "by_defect_class": {
+        "golpes_reales_m11-4": 45,
+        "golpes_sinteticos": 110
+      },
+      "by_format": {
+        "JPEG": 1490
+      },
+      "by_label": {
+        "defect": 155,
+        "normal": 1180,
+        "unlabeled": 155
+      },
+      "by_role": {
+        "defect_calibration": 155,
+        "test_final": 375,
+        "train_normal": 960
+      },
+      "by_test_group": {
+        "golpe": 110,
+        "golpe_real_m11-4": 45,
+        "good": 220
+      },
+      "defect_calibration": 155,
+      "defect_classes": [
+        "golpes_reales_m11-4",
+        "golpes_sinteticos"
+      ],
+      "defect_methods": {
+        "golpes_reales_m11-4": "patchcore_candidate_unconfirmed",
+        "golpes_sinteticos": "patchcore_candidate_unconfirmed"
+      },
+      "duplicate_counts": {
+        "calibration_internal": 0,
+        "test_internal": 0,
+        "total_groups": 0,
+        "train_overlaps": 0,
+        "validation_test_overlaps": 0
+      },
+      "max_images_per_group": null,
+      "test_final": 375,
+      "test_groups": [
+        "golpe",
+        "golpe_real_m11-4",
+        "good"
+      ],
+      "total": 1490,
+      "train_normal": 960,
+      "unique_sha256": 1490
+    },
+    "max_images_per_group": null,
+    "normal_only": true,
+    "selected_images": 960,
+    "selected_label": "normal",
+    "selected_role": "train_normal",
+    "selected_split": "train",
+    "test_final_images": 375,
+    "test_groups": [
+      "golpe",
+      "golpe_real_m11-4",
+      "good"
+    ],
+    "warnings": [
+      "No hay piece_id ni metadato equivalente; no se puede verificar fuga por pieza.",
+      "Todo good/test es prueba final: no debe usarse para entrenar ni para calibrar el umbral.",
+      "golpes_reales_m11-4: candidata PatchCore sin confirmación explícita; requiere seleccionarla manualmente para calibración descriptiva.",
+      "golpes_sinteticos: candidata PatchCore sin confirmación explícita; requiere seleccionarla manualmente para calibración descriptiva."
+    ]
+  },
+  "feature_grid_size": [
+    32,
+    32
+  ],
+  "memory_bank": {
+    "dtype": "float32",
+    "shape": [
+      9830,
+      8
+    ]
+  },
+  "model_version": "enderezado-patchcore-v1",
+  "module_version": "0.5.0",
+  "patchcore_config": {
+    "coreset_ratio": 0.01,
+    "distance_chunk_size": 4096,
+    "preprocess": {
+      "color_mode": "RGB",
+      "image_size": [
+        256,
+        256
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "resample": "bilinear",
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "version": "enderezado-preprocess-v1"
+    },
+    "preprocess_config_hash": "fa7967a92b9ab4f376dc8a5f418c891a5e86a3d9f433d66ac9e3ee9ef12a3153",
+    "random_seed": 0,
+    "version": "enderezado-patchcore-v1"
+  },
+  "patchcore_config_hash": "d94e115bce77674784a2c09dd42cf20808bb202fc9b9ebe4e0c3919bc44f15ff",
+  "preprocess_config": {
+    "color_mode": "RGB",
+    "image_size": [
+      256,
+      256
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "resample": "bilinear",
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "version": "enderezado-preprocess-v1"
+  },
+  "preprocess_config_hash": "fa7967a92b9ab4f376dc8a5f418c891a5e86a3d9f433d66ac9e3ee9ef12a3153",
+  "selected_patch_count": 9830,
+  "source_images": [
+    {
+      "image_id": "good/train/good/ok_0001.jpg",
+      "sha256": "807302c9d5cf15b7b4b092e08a7992ad9b63694bd3e6cde3b81ab1805972fab7",
+      "source_path": "good/train/good/ok_0001.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0002.jpg",
+      "sha256": "44504c184b619ff45ddd1be41bbf8b8b22653f02d894d6ca4cda6d3151892816",
+      "source_path": "good/train/good/ok_0002.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0003.jpg",
+      "sha256": "5aa69dacb850eff0aa08b4ee3af29940fb75fa04c2442abad1ed53da4f76a1c0",
+      "source_path": "good/train/good/ok_0003.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0004.jpg",
+      "sha256": "3e46191767c25e9dba8e9ee79056e06f6d8461724de574620f9c882bb7b458f4",
+      "source_path": "good/train/good/ok_0004.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0005.jpg",
+      "sha256": "5f0aeae48c47a4ce921f7b409dc2e50a667511161266510ed81da43ca64a47aa",
+      "source_path": "good/train/good/ok_0005.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0006.jpg",
+      "sha256": "e3c339f696a43dee4bb1ffc9be733a648ba94a010b6a87152ef70dd0bbe978e3",
+      "source_path": "good/train/good/ok_0006.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0007.jpg",
+      "sha256": "26fc13ffe480a5679ab42c9bc3738d557d6f947507b48212a9f4a47f669ea4ba",
+      "source_path": "good/train/good/ok_0007.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0008.jpg",
+      "sha256": "4e06025d01da21e92e2c46acdf7aa999a27c2392c1582b7cae221931f5bbb9da",
+      "source_path": "good/train/good/ok_0008.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0009.jpg",
+      "sha256": "6cf7aaf540e24efb46dc92941af7f39c21014e984b9d89f091087aeaa8157e8f",
+      "source_path": "good/train/good/ok_0009.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0010.jpg",
+      "sha256": "7f1aa7afb1ebecfa52782d6cc8478e71fe3577694cc50eff68c24c32213f3ad1",
+      "source_path": "good/train/good/ok_0010.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0011.jpg",
+      "sha256": "a253a41172b1a4499e6b73bc157bdfc724b1164fabc15820005420e57d709d9c",
+      "source_path": "good/train/good/ok_0011.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0012.jpg",
+      "sha256": "259fd862df2beb78fa90d269f7b741236a74972b584d3373de7d48cde56a06e6",
+      "source_path": "good/train/good/ok_0012.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0013.jpg",
+      "sha256": "b0821e0c11448a1c4fc0e62598780b23df1535b0c3ee5f12ab7acc4fdd8ac152",
+      "source_path": "good/train/good/ok_0013.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0014.jpg",
+      "sha256": "b6dfe7cb9b15fe41f1fd3c2d1fcd1f0d649881e02d07837f413d983e270c662f",
+      "source_path": "good/train/good/ok_0014.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0015.jpg",
+      "sha256": "b260b12dd21d754ee551fa84c0d1bc173692c538159d4318cc626cc6fa152a8a",
+      "source_path": "good/train/good/ok_0015.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0016.jpg",
+      "sha256": "58eed5c0ed2067ad0866719394bb17c27d96df6895d17fce1f133d52523ea6ac",
+      "source_path": "good/train/good/ok_0016.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0017.jpg",
+      "sha256": "542892c278e5648cbc97fbec4185a14fad94c3ee01bd9b0b7f048c19d17d07a1",
+      "source_path": "good/train/good/ok_0017.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0018.jpg",
+      "sha256": "8ed830d6733aa06f03122b87ce6bb5e53cc947e3816020a89dcc789d0500b0c6",
+      "source_path": "good/train/good/ok_0018.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0019.jpg",
+      "sha256": "ce7922e35ab42b58131dad54e3822de5694a2e26faf700ad2b5f883f78b67f0f",
+      "source_path": "good/train/good/ok_0019.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0020.jpg",
+      "sha256": "f5c014158b644b8dac7ed547f7073d815e61ab82be80e51623671846b37cd9fd",
+      "source_path": "good/train/good/ok_0020.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0021.jpg",
+      "sha256": "9bc9da030f203b7d86bb98219d43ae6f3e9682076998a69cc232b0a80ddc23b2",
+      "source_path": "good/train/good/ok_0021.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0022.jpg",
+      "sha256": "e9a1c900c479df65a039c6daa3582f5c236ba83b32e8dac5b94cb4d030b858b8",
+      "source_path": "good/train/good/ok_0022.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0023.jpg",
+      "sha256": "9a34176f067750eaa91b3b79627118bd7bccda42a25cbca5893e72f4348749b7",
+      "source_path": "good/train/good/ok_0023.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0024.jpg",
+      "sha256": "24990ac6a102c1b69bbf5b142d04a33547d53c082452cd1812580c6550cb3ff1",
+      "source_path": "good/train/good/ok_0024.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0025.jpg",
+      "sha256": "dc26221a01059d705962e2b25a6f3eee507f2155bfc633d3a99adfb2f11470e4",
+      "source_path": "good/train/good/ok_0025.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0026.jpg",
+      "sha256": "cd94f4f2307575e0beb9aa878cf17f65b8ba78d0be009bee8459522905a098fd",
+      "source_path": "good/train/good/ok_0026.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0027.jpg",
+      "sha256": "348bdde656c6a87d2c7f77e1f19eecbddc7a7ca1b0a1c70dd3b6790004836d42",
+      "source_path": "good/train/good/ok_0027.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0028.jpg",
+      "sha256": "01521a9ed61871b95d545306400dd54d6d5fca30e8dd4eb0aa246c77e6a35d66",
+      "source_path": "good/train/good/ok_0028.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0029.jpg",
+      "sha256": "4439e976579332dafc26414ea2d4ef1f299c564af578518d41cba49aee6b8421",
+      "source_path": "good/train/good/ok_0029.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0030.jpg",
+      "sha256": "68996fa69829898e8ae2e20aa4b8b8a673a2db48f8e0d1a8d3a9fbff83d2051c",
+      "source_path": "good/train/good/ok_0030.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0031.jpg",
+      "sha256": "aca5bcfd6be28166ccbf9be56ce25168fe3f9681e0082aa87f4cf6a250872bdd",
+      "source_path": "good/train/good/ok_0031.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0032.jpg",
+      "sha256": "de7e23da8855b1a662f26ae8b4d6157666b8c4c55da719dacc0ca0532c0992b8",
+      "source_path": "good/train/good/ok_0032.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0033.jpg",
+      "sha256": "748702cc6ed94b55c3390c3ed31b5de2d800a33bdcebcd3952a7ed15b336d580",
+      "source_path": "good/train/good/ok_0033.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0034.jpg",
+      "sha256": "42e5648747e4beb268004367fb837cd6483dc3c86f68e0fd52d472473c39f9a7",
+      "source_path": "good/train/good/ok_0034.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0035.jpg",
+      "sha256": "dc4c9932bbc8f2d12425a72e940e8738a4b37c4702f8033b6d1d70711b4ccbf5",
+      "source_path": "good/train/good/ok_0035.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0036.jpg",
+      "sha256": "633cc69054aefc769afe98fd999f977f79eef7e239339de4f9630db9e64bdc07",
+      "source_path": "good/train/good/ok_0036.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0037.jpg",
+      "sha256": "1e17e7a36521856b279a01a14cb2d6b2ae10361b548be72316fd68220697a338",
+      "source_path": "good/train/good/ok_0037.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0038.jpg",
+      "sha256": "7c324b35b8ddaffbc2fb60e803af6dade01c608e676ea409b008888d079e2040",
+      "source_path": "good/train/good/ok_0038.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0039.jpg",
+      "sha256": "39d087955f15360d3316c6e61d8f302a5310e2897228537e3ccd4699598a8f92",
+      "source_path": "good/train/good/ok_0039.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0040.jpg",
+      "sha256": "63320a4bf7e2b986a4d747aa2f7dac47fe11dbf7e504cd0bc25f30e0c7e855b2",
+      "source_path": "good/train/good/ok_0040.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0041.jpg",
+      "sha256": "4df87fc37e3c883aeb9416c8a0de4bb597381a422033f5807983dc309504445d",
+      "source_path": "good/train/good/ok_0041.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0042.jpg",
+      "sha256": "f8886e3a1d69d37307ca538c0e57be3441ab59aa58d30d47e049bd9b8ee0afb7",
+      "source_path": "good/train/good/ok_0042.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0043.jpg",
+      "sha256": "114673f0572982cc9d3f778549409bb130e3216111ea7376dcc7d67a094e9a87",
+      "source_path": "good/train/good/ok_0043.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0044.jpg",
+      "sha256": "fb92991e0c162b64ed8658ce3ee442a964b4651e7a6fcd910facdc67023fd0c1",
+      "source_path": "good/train/good/ok_0044.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0045.jpg",
+      "sha256": "575a50bd3d9df85b88a188cdd6f1b0f412ff7bf3614d12bb3da8116548d8928c",
+      "source_path": "good/train/good/ok_0045.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0046.jpg",
+      "sha256": "2a27a5988c6000f8d09f8c4d1449daf38447ef810ab5d89954d7e4c45888d89f",
+      "source_path": "good/train/good/ok_0046.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0047.jpg",
+      "sha256": "c891e34f7e036a9b9b9246124e2fccce0eb081a8152bf81822a46988f8c2f487",
+      "source_path": "good/train/good/ok_0047.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0048.jpg",
+      "sha256": "42a5f0a5ed34f76ed60876bf7e2d95783331bc43a7818c2a4674b4571df3233f",
+      "source_path": "good/train/good/ok_0048.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0049.jpg",
+      "sha256": "7ec4c8f733a16253146baf0ab834b4068e79ab02f2e91ec98bd8442cea2bfb6f",
+      "source_path": "good/train/good/ok_0049.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0050.jpg",
+      "sha256": "32a8a648e9e807db860eca926a5f14a71439c5ecd09b96a2491d95f7e37ce389",
+      "source_path": "good/train/good/ok_0050.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0051.jpg",
+      "sha256": "dff39d8fb22e1098f2ff4924a25d4f680422bc5da3a75b5e96e93a9a796c49b1",
+      "source_path": "good/train/good/ok_0051.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0052.jpg",
+      "sha256": "b70c3fe115379f757de5cb565da0a044bb80fc7f24603db2f1376f659ab42c76",
+      "source_path": "good/train/good/ok_0052.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0053.jpg",
+      "sha256": "60e819a5b0667ae6322dee54d31e01d4cc777a97478854c87296d6d91dd6c8fc",
+      "source_path": "good/train/good/ok_0053.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0054.jpg",
+      "sha256": "d2339da225229e874f2cc15da1fe5d8649bd75035ea6ae3371c696b6ebd8485a",
+      "source_path": "good/train/good/ok_0054.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0055.jpg",
+      "sha256": "c13eaaf38ea825440f765300df67c2da3bde42b1be432ce213eebbc42685fa84",
+      "source_path": "good/train/good/ok_0055.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0056.jpg",
+      "sha256": "b09f6db4ac62ef616890711b0aca6f596cb3dd95f8e17a1902ad00e12bff5f6a",
+      "source_path": "good/train/good/ok_0056.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0057.jpg",
+      "sha256": "a27a731fb0f093ffb45d1b13ad78117fcba9849bdf0d9829d7055dda4ed1fc6f",
+      "source_path": "good/train/good/ok_0057.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0058.jpg",
+      "sha256": "d6cf745adf9b0bb2d7675bdee569e649b3d2a84953f89d626256ba97b271a8a5",
+      "source_path": "good/train/good/ok_0058.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0059.jpg",
+      "sha256": "77488db832cbbf2055f036239eb984ac23656d7f857ece126bb5b4cc24924538",
+      "source_path": "good/train/good/ok_0059.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0060.jpg",
+      "sha256": "54bb310769f6352454aef1971b8037e8a1e987c9459b7eb67289ac6ffa2364ec",
+      "source_path": "good/train/good/ok_0060.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0061.jpg",
+      "sha256": "78c88c03f1e5caba2cb24f4324823b566af681d84213ed838417031c4f5bfa0c",
+      "source_path": "good/train/good/ok_0061.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0062.jpg",
+      "sha256": "6d7412a4f0ac85abef8a243a1c537da5f62fa0528def8fae1c3b6090388d898b",
+      "source_path": "good/train/good/ok_0062.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0063.jpg",
+      "sha256": "f15369272159c5051358e89d1dbaf455beb477de8490a4c61676c835580f2ce8",
+      "source_path": "good/train/good/ok_0063.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0064.jpg",
+      "sha256": "30739e2566fe5f36a16841260b4c6d651fda7824ed42c307fce714fab795c024",
+      "source_path": "good/train/good/ok_0064.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0065.jpg",
+      "sha256": "9637c7eff37ee9420d29b1a96b448589e46edded64e87f7a3e80455646c479f1",
+      "source_path": "good/train/good/ok_0065.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0066.jpg",
+      "sha256": "7598dff75ffe9837768baa72764340494e74330ff37abcb8460ff56156695ab7",
+      "source_path": "good/train/good/ok_0066.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0067.jpg",
+      "sha256": "7a240c7ab6ea04431e1e4c2fca26bf66b45c25382fde8764c6699feaae4e99cf",
+      "source_path": "good/train/good/ok_0067.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0068.jpg",
+      "sha256": "6dee3359792f4aeab5a6c76ca6036e7c21cee8f65f7c441bb5ac64c256592484",
+      "source_path": "good/train/good/ok_0068.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0069.jpg",
+      "sha256": "e218eca917a817fd58a23f90c973ef2470330b9d4047c41b099ced0f7d34d439",
+      "source_path": "good/train/good/ok_0069.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0070.jpg",
+      "sha256": "d02696a9d6ce1ace3969f87a65040dfc1d7fee5555e3f8674c108316080e8d71",
+      "source_path": "good/train/good/ok_0070.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0071.jpg",
+      "sha256": "c77938131d660e03f1d4e2b8d321f0befef681d3bb92dfd023d0d585266f466e",
+      "source_path": "good/train/good/ok_0071.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0072.jpg",
+      "sha256": "13e46e354c08f8f6ed52c8994baba484459f58d639ed519453d828554e3d7218",
+      "source_path": "good/train/good/ok_0072.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0073.jpg",
+      "sha256": "f3e0392e2ff584ae9f910b5178898386a1cacbbcd6aa9f4c791c62702a098b61",
+      "source_path": "good/train/good/ok_0073.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0074.jpg",
+      "sha256": "d47d335c994dde1021704bf833292caa555f3d75c7672ada6ea298e6642bb845",
+      "source_path": "good/train/good/ok_0074.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0075.jpg",
+      "sha256": "da17a3fa954670d0e1dc06ed6bd1e914426453550695c51ef9feaada9954726e",
+      "source_path": "good/train/good/ok_0075.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0076.jpg",
+      "sha256": "03ac6c125bbed2e22aed68944f6f37afc23d90dc60e3e952fa2ddda1974a7f8a",
+      "source_path": "good/train/good/ok_0076.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0077.jpg",
+      "sha256": "2133a07235ad2e4c1b992a5cb8607692a0a71906fab89ee8297a4d914ef04767",
+      "source_path": "good/train/good/ok_0077.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0078.jpg",
+      "sha256": "469069680de544c905bcbdb06bd640f1cb2cb96fa101a43b313489ae1265ff99",
+      "source_path": "good/train/good/ok_0078.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0079.jpg",
+      "sha256": "74b90c7c42d6a9bcb2092aa23795c3949044bcec17253f83cdfb0fdda06ecb3b",
+      "source_path": "good/train/good/ok_0079.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0080.jpg",
+      "sha256": "fca077249f82b7c71ff8f035e6f8e47580859f549c223fa529886106a99c4c67",
+      "source_path": "good/train/good/ok_0080.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0081.jpg",
+      "sha256": "c3cb619c8d1aca8647e2bfde54fa2b493248a9ab242a25690e962667b14da36a",
+      "source_path": "good/train/good/ok_0081.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0082.jpg",
+      "sha256": "ab9816ca116002427f0e333270fb069b2ed5cd02c2c7fe3f1cf0001d67ea9cad",
+      "source_path": "good/train/good/ok_0082.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0083.jpg",
+      "sha256": "71d25acf9c089dc8ec9713ae52df333f77ba1dc52ffc0aeb1f93433ec00620f4",
+      "source_path": "good/train/good/ok_0083.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0084.jpg",
+      "sha256": "7b3d42f736191d9bc537defddc5778d3d26604693de8dd821d56f7ac1fc617da",
+      "source_path": "good/train/good/ok_0084.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0085.jpg",
+      "sha256": "02f00e720e3b01fb58224e23ee4b442c4707a50ed05982452914fcfe7a2b4aff",
+      "source_path": "good/train/good/ok_0085.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0086.jpg",
+      "sha256": "2d0de7b4dce4c86559af4599d669714b86da00950da08ecabf3084c9b3367eaa",
+      "source_path": "good/train/good/ok_0086.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0087.jpg",
+      "sha256": "fd7bf94fc63dece141acbc8877fc2e383f2216ada6d4ee9f450857dcffaf7ccd",
+      "source_path": "good/train/good/ok_0087.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0088.jpg",
+      "sha256": "51e9ee63b4f67f222b0f4bd0633db8351dd1e5fa53d8c096354c0470ee5fa608",
+      "source_path": "good/train/good/ok_0088.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0089.jpg",
+      "sha256": "2329835daab91273356a42406b7986edd581da66beeb717ecdc8ff57cdcec3b9",
+      "source_path": "good/train/good/ok_0089.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0090.jpg",
+      "sha256": "0e264ea3a067d6766fec1f7f904fed6c8a2f60208c6ed28566733bf0e8ef2462",
+      "source_path": "good/train/good/ok_0090.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0091.jpg",
+      "sha256": "4086329a4ce105197a87272acca6ad2e9473456bd01c1a9688855d8faa5563a9",
+      "source_path": "good/train/good/ok_0091.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0092.jpg",
+      "sha256": "57361832b808fc7a3e6081e9be9d902c2b7d542ecbed03d2a9c88d72faf797ba",
+      "source_path": "good/train/good/ok_0092.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0093.jpg",
+      "sha256": "09e4023bdc97eb796fddbbe1aed7a2828965921fbaf76db143ef9802d071b667",
+      "source_path": "good/train/good/ok_0093.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0094.jpg",
+      "sha256": "e3c0dc06680bef731110fdcda6437fcfc53b338e5930a502b655a022db2aa901",
+      "source_path": "good/train/good/ok_0094.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0095.jpg",
+      "sha256": "f97bd8234664b3bf52f77447d660d7ff43f37ea2d3c6458ea4afc7e46b3b553d",
+      "source_path": "good/train/good/ok_0095.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0096.jpg",
+      "sha256": "a0f086e5d8e212fe02f37380a6c0d3741d0f88bc6c1b19e53d9df905a23a097e",
+      "source_path": "good/train/good/ok_0096.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0097.jpg",
+      "sha256": "033468e04af38d75a226c302f83d5d77dd62cbbe456f9b3e37e1d07b40991d69",
+      "source_path": "good/train/good/ok_0097.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0098.jpg",
+      "sha256": "05f4fdc068cc953970170a63f13ebbf79120d0924f148c736c1e5f1ca9e65b38",
+      "source_path": "good/train/good/ok_0098.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0099.jpg",
+      "sha256": "b58ccbc847b4d59d0fece5affdb92e9daeae31ae44a2e7dddb4dbc9086d28083",
+      "source_path": "good/train/good/ok_0099.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0100.jpg",
+      "sha256": "fef38bff0976e25c8dc0a140fdbaa49da63e888d34618e0c20f227fa416b1d05",
+      "source_path": "good/train/good/ok_0100.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0101.jpg",
+      "sha256": "932e96ccb2115ccd60468cf5dc744a72703e62f1ad85f77f5d2de2ee2f405a87",
+      "source_path": "good/train/good/ok_0101.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0102.jpg",
+      "sha256": "5df0dbab69738886711f3f01376e56899a7b2a5b57f59a0895d6418a5cde6e94",
+      "source_path": "good/train/good/ok_0102.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0103.jpg",
+      "sha256": "20d77d1231217552ea1b6f19aa85f10161cd943f55fe0a67707918cff1df7d7d",
+      "source_path": "good/train/good/ok_0103.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0104.jpg",
+      "sha256": "d21b2ba883069bfb4163d88594d0246fcee8b235dd15bff77da4e1b27e0e6eae",
+      "source_path": "good/train/good/ok_0104.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0105.jpg",
+      "sha256": "d9536731584bc1a7f66ac57a00bccbce815e9611e4deee4b2dc1e8e0c94e9067",
+      "source_path": "good/train/good/ok_0105.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0106.jpg",
+      "sha256": "703dcda795918d27b9760463a1ebc271c76232a6120f50811ebb5d18d84a23dd",
+      "source_path": "good/train/good/ok_0106.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0107.jpg",
+      "sha256": "fe603612acc1174b4c1d9d7e578b41b64e497810c0adc9e106a5cdd971456e10",
+      "source_path": "good/train/good/ok_0107.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0108.jpg",
+      "sha256": "fbfd5b4bc9ddd099e305b5a2412dbf0ff210356f47745f61c4c070b361a990c3",
+      "source_path": "good/train/good/ok_0108.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0109.jpg",
+      "sha256": "0ad3807f4e0f10b379ba84d37eedbbc24eb3b07d8055c76de7b6f0dd0e6429f8",
+      "source_path": "good/train/good/ok_0109.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0110.jpg",
+      "sha256": "e1c60ad1d8faf8f8d8f4bd9e81228a0fdc3dc3cf2beff557334f81e1c0bd956a",
+      "source_path": "good/train/good/ok_0110.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0111.jpg",
+      "sha256": "8800c7291a23ae9ad50de6741b4a8cb3268d14c4f6207d5145e60bef7c19a870",
+      "source_path": "good/train/good/ok_0111.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0112.jpg",
+      "sha256": "ba83f942806b1c28fd7ddabb69db30b370c372a7ea8f91784e10507e48206126",
+      "source_path": "good/train/good/ok_0112.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0113.jpg",
+      "sha256": "4d7482e5886d30f09345510f5654e79840736d7cbd1ecc3f55a07f71db3aa3af",
+      "source_path": "good/train/good/ok_0113.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0114.jpg",
+      "sha256": "5defeff07a64e9e8ad624e9e1d8ef1cd89e88eb19a3fb13f8ed519d7b085da4e",
+      "source_path": "good/train/good/ok_0114.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0115.jpg",
+      "sha256": "7e74deb4ac7dd67f1bbf64234e81150bca846872b2a3f4a23ce69e27038a21df",
+      "source_path": "good/train/good/ok_0115.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0116.jpg",
+      "sha256": "4886e084f5912d17156f96c21f1beffff63bf939dfff8b4c4598c8a86a5cd966",
+      "source_path": "good/train/good/ok_0116.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0117.jpg",
+      "sha256": "2972f5e7d309b6bd84ab70e4afb23d738949d911045d1385c9146b6fc209936a",
+      "source_path": "good/train/good/ok_0117.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0118.jpg",
+      "sha256": "c1f26c937e0154b86e31c50560f0a9d8570f992257cedd4466ec4dd8bb4e2e28",
+      "source_path": "good/train/good/ok_0118.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0119.jpg",
+      "sha256": "34fd4cfa8a8ab1f15fa67807a05ef23369c2ef743d50145bbd9b933e71e50722",
+      "source_path": "good/train/good/ok_0119.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0120.jpg",
+      "sha256": "7e8da63eabb80817d1706290edd9475a79bff775850ac6a06ec25f199c8a5784",
+      "source_path": "good/train/good/ok_0120.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0121.jpg",
+      "sha256": "31a32b601a3989b28b34ec1d3eb6b905b8dcf6f82385f4feab70dc6289ee22a5",
+      "source_path": "good/train/good/ok_0121.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0122.jpg",
+      "sha256": "5da7a0b01c55a9bf86a46def339c623c7d2d866a5b5a1d986bbb1d2cbaaa7ab0",
+      "source_path": "good/train/good/ok_0122.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0123.jpg",
+      "sha256": "da4f6df61b1cbfa85edabc86123b1ae8726a0fcf7dac0a5e28f19c9cb2ecf88a",
+      "source_path": "good/train/good/ok_0123.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0124.jpg",
+      "sha256": "ab811208fe8ce435e267d4fded856d505f7c25ade851bdc2d3786dcb20d5050c",
+      "source_path": "good/train/good/ok_0124.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0125.jpg",
+      "sha256": "261dfd2c4b65b0bad1f4c114f9763b1a865c35b14169dcb50bab7b5e8650a34c",
+      "source_path": "good/train/good/ok_0125.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0126.jpg",
+      "sha256": "7252e016f73043360a8fc4fb0400c2bb297f7c830c815d102cdb629c7bcfa453",
+      "source_path": "good/train/good/ok_0126.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0127.jpg",
+      "sha256": "772b69b50f13f2afcebc59fd5b284242c4d22f676fdace370365797132a6d32d",
+      "source_path": "good/train/good/ok_0127.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0128.jpg",
+      "sha256": "ac88770e125c44da53d2c5f5e97ad59b2aaab81526b153dcf26aed4786f14446",
+      "source_path": "good/train/good/ok_0128.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0129.jpg",
+      "sha256": "fbde4117a7f479d3649e3363e7af1282b1fe30858bb2a59111147918350c301f",
+      "source_path": "good/train/good/ok_0129.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0130.jpg",
+      "sha256": "f14bbd6589610c7804132f2b8303d15e3f431e8c16994e2ad956f66ddd1a5e49",
+      "source_path": "good/train/good/ok_0130.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0131.jpg",
+      "sha256": "0addb87e441ee10343cd30af6ffe1dfe8c5bbafdf9b94fa96d6df0467eae220f",
+      "source_path": "good/train/good/ok_0131.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0132.jpg",
+      "sha256": "bd9be77a07fcd71dcfdf7687ec47bba4375bb9482dc58638f1f68ea98f79ac75",
+      "source_path": "good/train/good/ok_0132.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0133.jpg",
+      "sha256": "e2d40c72df29455632a059d64c2bd77c83da8a2efb0833713441b05534bc9ee8",
+      "source_path": "good/train/good/ok_0133.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0134.jpg",
+      "sha256": "16bf0245509bc608744c0bd9d63fbc56744774b81208448ed7b1e24ed8def220",
+      "source_path": "good/train/good/ok_0134.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0135.jpg",
+      "sha256": "f03574cb4a51ad5ca6e01e26067ab7eaab407afd3e51e01f8f2f4bcce000a9c6",
+      "source_path": "good/train/good/ok_0135.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0136.jpg",
+      "sha256": "484cafcf5c978b9eef32615ca756daa94ca5b128ff00a393206680bbddc495e7",
+      "source_path": "good/train/good/ok_0136.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0137.jpg",
+      "sha256": "62da55764a23a19ed900016608fe0df30bcc3629df6e3258cc1761901204f40d",
+      "source_path": "good/train/good/ok_0137.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0138.jpg",
+      "sha256": "b69e0f0886ac3dd02d657351e5baab53c6e0ecac76c7c4247e2e602188110904",
+      "source_path": "good/train/good/ok_0138.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0139.jpg",
+      "sha256": "7b49329c4de21dd22bb2c5e3f7df4f83a935929338689ee0bf97cd59076e640f",
+      "source_path": "good/train/good/ok_0139.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0140.jpg",
+      "sha256": "69952085e2dba78b5451957ee5ff355722f35950cca16ec13547fe929aed2913",
+      "source_path": "good/train/good/ok_0140.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0141.jpg",
+      "sha256": "7cb97d18cff0040dd576c9f4656291dacc557e365e0fdb89c281d01a8738429c",
+      "source_path": "good/train/good/ok_0141.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0142.jpg",
+      "sha256": "43e3e75479348e42f10fe9579049ebac68f85d9a23b1f3acacf70f93c632934c",
+      "source_path": "good/train/good/ok_0142.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0143.jpg",
+      "sha256": "1c5781ba0530dd6ad6a19cf91fb8747aae02f4d51edfcf617d2031787ab56c65",
+      "source_path": "good/train/good/ok_0143.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0144.jpg",
+      "sha256": "965888980e9adc1146f9bae963d72d33d63e71d594c3823006aa741c102248ed",
+      "source_path": "good/train/good/ok_0144.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0145.jpg",
+      "sha256": "66daceaf6511f82b4db2a67718b149d8b9086c34ef93d5a86bdead6ef563883d",
+      "source_path": "good/train/good/ok_0145.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0146.jpg",
+      "sha256": "165d6c2a5377cefc03a9b3286ad5bcd44b6139513e34c3d66f1891d57e171a2c",
+      "source_path": "good/train/good/ok_0146.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0147.jpg",
+      "sha256": "7f70d1fcf58397a8e46f531e1f6c2276d44d555a6384c1defd7cc6c1e20e0ca6",
+      "source_path": "good/train/good/ok_0147.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0148.jpg",
+      "sha256": "f2cf2a1af442b836007ed5d223dff931ce2698a9ac72f9a015d17809d02ebe8d",
+      "source_path": "good/train/good/ok_0148.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0149.jpg",
+      "sha256": "3445e7cca80f6f7eb1414e2ecc13ca4e829b5888279f32a0289366a0d1a3e2ef",
+      "source_path": "good/train/good/ok_0149.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0150.jpg",
+      "sha256": "59135c927073ca735873333d45935d498b7fe31c0ea3a7687e69e92c4beebbdc",
+      "source_path": "good/train/good/ok_0150.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0151.jpg",
+      "sha256": "7f9911460990dbf585c47c96cd8eea7e204f42d9a079fc6ceea7ac9d8a9a9011",
+      "source_path": "good/train/good/ok_0151.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0152.jpg",
+      "sha256": "387c30c38776b2145db069c141383c9f67c84e5a2ed555f78b328b349d7e8618",
+      "source_path": "good/train/good/ok_0152.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0153.jpg",
+      "sha256": "0d70b8185c0f7476f232e4433b662a2dd33c13b3230cab5c302b28aabff790b2",
+      "source_path": "good/train/good/ok_0153.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0154.jpg",
+      "sha256": "72b58ac0219a7abf425e7841a735deac2dc3ef860ceb7997743b3d6c71ba78c6",
+      "source_path": "good/train/good/ok_0154.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0155.jpg",
+      "sha256": "b66281b32ccc52e05d8b1c7556544ef1dfebc14ab1e6660049253dd470f02f73",
+      "source_path": "good/train/good/ok_0155.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0156.jpg",
+      "sha256": "5e9e30ab110bdc9034810de25dbe65b54bc65f1f1d5a9e6d526ca40394cdbe1b",
+      "source_path": "good/train/good/ok_0156.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0157.jpg",
+      "sha256": "e571400bdc5f2ffcdc7cb233d5213c03849a186621fda3b155d99dbb37fa9ed3",
+      "source_path": "good/train/good/ok_0157.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0158.jpg",
+      "sha256": "dd3e5cd5240eab639788252a7626c757edccbb64eca660266321a383b50b212d",
+      "source_path": "good/train/good/ok_0158.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0159.jpg",
+      "sha256": "d3dff04d89a77741745285d8832ad1498c200a9785d61675109292bb23369bf0",
+      "source_path": "good/train/good/ok_0159.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0160.jpg",
+      "sha256": "cc28f30e1117f7b3b9864232045fb9b5c768287834bac2c38623474d030b9526",
+      "source_path": "good/train/good/ok_0160.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0161.jpg",
+      "sha256": "a8048df3eedafb51d6f287a4e2c69e1b43dea6e064933c3dbb8e8a0c0616b0a5",
+      "source_path": "good/train/good/ok_0161.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0162.jpg",
+      "sha256": "d7fac9fe800fde65a9b5c75959a5475c348d6c3d4c511f1fe8d02107237ab803",
+      "source_path": "good/train/good/ok_0162.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0163.jpg",
+      "sha256": "6ddf35e5ee3f41b0fdc2a16cd3487104f113331a279bd42f4fb5ead60680c296",
+      "source_path": "good/train/good/ok_0163.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0164.jpg",
+      "sha256": "182a51ce3ae983c300c555818f1161439cb2bf597f6b491f5dbb35690fa68f7c",
+      "source_path": "good/train/good/ok_0164.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0165.jpg",
+      "sha256": "0570546945194d4edd40659d2c37a11a86d47f89da43c9323b80b6b5ef3762a3",
+      "source_path": "good/train/good/ok_0165.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0166.jpg",
+      "sha256": "446faa3e09bfebaa6118ec9018bb896745d202314703a676f64d192bfb5f4fcb",
+      "source_path": "good/train/good/ok_0166.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0167.jpg",
+      "sha256": "7436f8204163cb45388a24471d3718707f4bfaa415540c882dfa48e2501f3d89",
+      "source_path": "good/train/good/ok_0167.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0168.jpg",
+      "sha256": "ab2cef735a5bda3609b09e8f843bea0386fc35c73eab9c9f378e63f370f028e5",
+      "source_path": "good/train/good/ok_0168.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0169.jpg",
+      "sha256": "54b66a54e545f38b28f113a43ec48d7851be189958d49dc626e9d04cac5cce2b",
+      "source_path": "good/train/good/ok_0169.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0170.jpg",
+      "sha256": "462bbde0654aa9d9e96b2822d4186205ac31905f668ce09249f30bc6ca65736f",
+      "source_path": "good/train/good/ok_0170.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0171.jpg",
+      "sha256": "2e244af85dd419f2d76b99137d04f4f669f7839f460a0ea2238de461bfc48c69",
+      "source_path": "good/train/good/ok_0171.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0172.jpg",
+      "sha256": "4f3f9a30c22b5e41e80f62d3f62e8080dbfb327a815e47b92499cf99289684d0",
+      "source_path": "good/train/good/ok_0172.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0173.jpg",
+      "sha256": "b2034cd47f20fa3e382902c48a993227da4cc0800614bad24880494ebd26cecc",
+      "source_path": "good/train/good/ok_0173.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0174.jpg",
+      "sha256": "88fceeaa6051848d7e7f6c9299921501d3b4f519d1183f6aed10b6311a75a6e6",
+      "source_path": "good/train/good/ok_0174.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0175.jpg",
+      "sha256": "7448273fdcd39e7aab3d17cac2aec5e85062cceaa08f0ac8a725b9b1f39ef1f9",
+      "source_path": "good/train/good/ok_0175.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0176.jpg",
+      "sha256": "b82dcf72b0505ae217b0a1715a8ecf67ffc47a21d664c04848968a736980c458",
+      "source_path": "good/train/good/ok_0176.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0177.jpg",
+      "sha256": "48029c4a4ca53ab05ca6f44017b798a128cb4f09248840c39c1ec192e636c4c9",
+      "source_path": "good/train/good/ok_0177.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0178.jpg",
+      "sha256": "33b0fbb1cdaa1cb76accf98ac77f2b708eace51e0e3e50d1a758bf1ec99571cd",
+      "source_path": "good/train/good/ok_0178.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0179.jpg",
+      "sha256": "9f3f28637da99898e9974e9fbe87ab2e39cf9de4ebfb7b4bb343c18c84f16504",
+      "source_path": "good/train/good/ok_0179.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0180.jpg",
+      "sha256": "ee13c98f231055e2728ccfe8fce8e0f348ca29dcaf7f5251560239a499662f2a",
+      "source_path": "good/train/good/ok_0180.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0181.jpg",
+      "sha256": "6339bbd36aae34bb5509e6502d85b4798b258c92fbb4a7a8a282dff0a4ba416c",
+      "source_path": "good/train/good/ok_0181.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0182.jpg",
+      "sha256": "15d0464ba42e6c1bc504125b227a8228d0b942e38062d34b277527d67e7965ae",
+      "source_path": "good/train/good/ok_0182.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0183.jpg",
+      "sha256": "17ddfe9eb96b33a5db5f09e8e7aced4fd1e2677bdd93e9a46b98ff40f2e600a9",
+      "source_path": "good/train/good/ok_0183.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0184.jpg",
+      "sha256": "ae826033a85e224c80fdc451a9384e2351a930fa74388597304131678d28055e",
+      "source_path": "good/train/good/ok_0184.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0185.jpg",
+      "sha256": "9936a9d56b43c8be321a5858cd74a5cf6b080751a251ab5b3717911e4d6219f3",
+      "source_path": "good/train/good/ok_0185.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0186.jpg",
+      "sha256": "0126b7ef3fcfd43d63070889ee56ee1f5666836f9f5756f238d3d0930bd22331",
+      "source_path": "good/train/good/ok_0186.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0187.jpg",
+      "sha256": "a1ffebed8868bdb72398081de9dedebfea75d9dc0cfda361f6537e25900cca01",
+      "source_path": "good/train/good/ok_0187.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0188.jpg",
+      "sha256": "e8faeffcd195551d69650c6f1d1067a6b33759712d29a84161460b47861353ba",
+      "source_path": "good/train/good/ok_0188.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0189.jpg",
+      "sha256": "9ffe632535805159bca5fed3c384ce5b6f7eacd3cf50266fde6c526fd63b3e39",
+      "source_path": "good/train/good/ok_0189.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0190.jpg",
+      "sha256": "e7740ef59f47b212fce2a7df393e7c774ce9af26934e64b9988ea17c6362d48f",
+      "source_path": "good/train/good/ok_0190.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0191.jpg",
+      "sha256": "789a94554043a5e839b2f1b36a3563a31af601e6ee7eb29e72621efd67d1e246",
+      "source_path": "good/train/good/ok_0191.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0192.jpg",
+      "sha256": "818bb1522c576cee121b6275133b6813cf0975218a050399b13c3a0e21356709",
+      "source_path": "good/train/good/ok_0192.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0193.jpg",
+      "sha256": "7921b7ef7dd50e045db8cfb0f741c6311cdae6a53246e2db911bb571015e01ce",
+      "source_path": "good/train/good/ok_0193.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0194.jpg",
+      "sha256": "3cc88186299250db313dab3bf23b9fd259c2beed036cd9bf65481f91e083244d",
+      "source_path": "good/train/good/ok_0194.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0195.jpg",
+      "sha256": "62b1369b5280790c2bc40df66122a43f5bfb986782f936086972d3069f0ca132",
+      "source_path": "good/train/good/ok_0195.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0196.jpg",
+      "sha256": "792857f3d27201ff4725ee40c4c436148e79abad4d1083253e0a1f6bc522d5cf",
+      "source_path": "good/train/good/ok_0196.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0197.jpg",
+      "sha256": "9ea949762409f4a0af0048731d7c555119dfca538425e1f535e5d7c76e248ba9",
+      "source_path": "good/train/good/ok_0197.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0198.jpg",
+      "sha256": "660a134cbc93b38ac161f3190c2b49d001dd58ac92862c97d7f62ab0023826e0",
+      "source_path": "good/train/good/ok_0198.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0199.jpg",
+      "sha256": "362b9cc9b27cad84a6c685dfa015859ada480271e03dec1bb5d17667c66d9527",
+      "source_path": "good/train/good/ok_0199.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0200.jpg",
+      "sha256": "7b2b984fafaf17a1c3c8c32751551071ae0c1eace0aeb393f3688789d03c512b",
+      "source_path": "good/train/good/ok_0200.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0201.jpg",
+      "sha256": "0c1f3419ac34fadd504fe430bb00d14185989e449cbec3968bfbe8d5ef72f7b0",
+      "source_path": "good/train/good/ok_0201.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0202.jpg",
+      "sha256": "e354d667c2049ecd782661176a9229404ac9ac33bfd5e579c22cfe6be320da5e",
+      "source_path": "good/train/good/ok_0202.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0203.jpg",
+      "sha256": "88b3b092dbf016b4633b84142e8a5938016506891850a3c42444d277dd118065",
+      "source_path": "good/train/good/ok_0203.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0204.jpg",
+      "sha256": "bebab30afe3d9fa7a2c1761d6e431f6961e8e990427d43303c7a286a7705892a",
+      "source_path": "good/train/good/ok_0204.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0205.jpg",
+      "sha256": "df622cbfa8e458f45685beb0f9ab1bcdba8b42f200edd45aa3bfa121fbcac9ca",
+      "source_path": "good/train/good/ok_0205.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0206.jpg",
+      "sha256": "0db04150cd551b402540cdb0104c8d41f4321e488cbc4182dd647bfefeda3e5a",
+      "source_path": "good/train/good/ok_0206.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0207.jpg",
+      "sha256": "1f2df924e3255733effcf8e09324643d95684e1a6f5457e678949cb81c444d26",
+      "source_path": "good/train/good/ok_0207.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0208.jpg",
+      "sha256": "35f15fbc1fd6c6587f4a4b4ec56031888f763dcd8674bed9c42061a3b5448101",
+      "source_path": "good/train/good/ok_0208.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0209.jpg",
+      "sha256": "fc27cfdba2d5607fcc2f7ce9f443dfeb189928c622f6e2395230acdcd68c7285",
+      "source_path": "good/train/good/ok_0209.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0210.jpg",
+      "sha256": "a353b67810a8a9a763f25a24a0f8291ac1f012012622518826b729898d4bcbd1",
+      "source_path": "good/train/good/ok_0210.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0211.jpg",
+      "sha256": "9482180cb19299f3d01328c8cb1ed2b1d7b93d01cff975f8c53a4e091654b873",
+      "source_path": "good/train/good/ok_0211.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0212.jpg",
+      "sha256": "7ba01c263307696b917e439fd60c499f709265855e70b363359355ac05e962d6",
+      "source_path": "good/train/good/ok_0212.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0213.jpg",
+      "sha256": "ba5d2017ae5b0bcb3c14daf8e2c578187e3e65f1bf2435bbbad5d31bbcd1a877",
+      "source_path": "good/train/good/ok_0213.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0214.jpg",
+      "sha256": "72befccb2d894c960a78631302686525223ba1740ff571635d68f232e3f81c9c",
+      "source_path": "good/train/good/ok_0214.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0215.jpg",
+      "sha256": "f64cbaa77ddaa2d79fb483c1d398a86e5f178d838b43c3e7c115471ca953c08b",
+      "source_path": "good/train/good/ok_0215.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0216.jpg",
+      "sha256": "44b8299398fa618f99c18b397b24528351ba3a576d2cb2bd796e0d087d0fae76",
+      "source_path": "good/train/good/ok_0216.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0217.jpg",
+      "sha256": "90daa851d65e55d5f3e730284e5dc127820151882e08ea35fdde9a3e970d0011",
+      "source_path": "good/train/good/ok_0217.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0218.jpg",
+      "sha256": "db7fc4b9ee727846e0df285093337255680e1c33678a362603f4e4e833d1f836",
+      "source_path": "good/train/good/ok_0218.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0219.jpg",
+      "sha256": "14a4fb46a81758693055492ccd4d930ce2ea6871daa0f3c5903497fa933965af",
+      "source_path": "good/train/good/ok_0219.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0220.jpg",
+      "sha256": "f1a5e8bf623c6bc852f22c47f5658369c25237aaf453c5c60518c693fa28b114",
+      "source_path": "good/train/good/ok_0220.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0221.jpg",
+      "sha256": "25c4274eebd9b0b353ace27fa4f1daaae66501fb9d3f3c1732df05bb52769682",
+      "source_path": "good/train/good/ok_0221.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0222.jpg",
+      "sha256": "e66520676b6ef2f9fce0bb568295aac5317ec3a66fc854cedcc3f0e3899e8b14",
+      "source_path": "good/train/good/ok_0222.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0223.jpg",
+      "sha256": "d04c6b4cb82b22abb438c143db904d9faabc54329c8a284da0492ce63481ca72",
+      "source_path": "good/train/good/ok_0223.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0224.jpg",
+      "sha256": "0baddbe8238ab9a01a11a804fa6df90a54480c936ea72bbee7e2d7528c1607a2",
+      "source_path": "good/train/good/ok_0224.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0225.jpg",
+      "sha256": "1e9676d377f6ad42dd8885efd935eb3c6748e21a1bc003e98ffe667ec2869548",
+      "source_path": "good/train/good/ok_0225.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0226.jpg",
+      "sha256": "026a2cd11c1fa3847d8da4e65adbf724cf8a073823751119506017bd760781cb",
+      "source_path": "good/train/good/ok_0226.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0227.jpg",
+      "sha256": "a5ea5ab79ffaad751f06ada42b8cfe8cfe61d1c183794dc54008f13755bf1cc1",
+      "source_path": "good/train/good/ok_0227.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0228.jpg",
+      "sha256": "afbf5a4c6d5a77dabfafd485ac8861767fd3a6ca51f0fca19de7a1bd1ba5f55a",
+      "source_path": "good/train/good/ok_0228.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0229.jpg",
+      "sha256": "fb0e0a79ffb0b3f74dd82872f1bba34696d398c65ee564663e2092067cd2c344",
+      "source_path": "good/train/good/ok_0229.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0230.jpg",
+      "sha256": "ce21c1a9d039ba3b8c14d1ddbda2d40d5e8a10ef02fb5f414ba814fd4209d2b5",
+      "source_path": "good/train/good/ok_0230.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0231.jpg",
+      "sha256": "63dbacfd4e28cf39f9c99bed274ee0ff3474319230a78778a999e768ff0fefb8",
+      "source_path": "good/train/good/ok_0231.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0232.jpg",
+      "sha256": "73b6173c20b9c1695e7143f2680f25b213f24d829c876f6fa75f7d9e0c9be8eb",
+      "source_path": "good/train/good/ok_0232.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0233.jpg",
+      "sha256": "c7da70246c4afaf00b33fff5db592976d36ef285cd8fde297c84ebe967f8c820",
+      "source_path": "good/train/good/ok_0233.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0234.jpg",
+      "sha256": "f5ae9d312c802fc7b5d1ab89d5f00736e5af8c4e4683a49a59f7ae81c1a0f01b",
+      "source_path": "good/train/good/ok_0234.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0235.jpg",
+      "sha256": "dc048e4209f21dcd3ba76886db68117923b12828bd997e3e282f326b6c3b778b",
+      "source_path": "good/train/good/ok_0235.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0236.jpg",
+      "sha256": "453bc6cba5a6fa421ec225bca4e86f9b29acef7f71ae953c9c579076a0d3278d",
+      "source_path": "good/train/good/ok_0236.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0237.jpg",
+      "sha256": "d068b0c1835a0c81d845779fc1c296c35446324d74b0fe8f0cfbdcf9b53b59bb",
+      "source_path": "good/train/good/ok_0237.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0238.jpg",
+      "sha256": "7013ccbe07605ce34fd63d1f87f52247bd4949d64fd3f180cbfc7fe45785df86",
+      "source_path": "good/train/good/ok_0238.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0239.jpg",
+      "sha256": "b42a4caa0a1b6cc394742cc396731147a963f20e5767e49ed4b90a717986ba88",
+      "source_path": "good/train/good/ok_0239.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0240.jpg",
+      "sha256": "b9d93f913e8ad3bbaebdc5c6855c41d1189a9c55f9cda5d8ba997313fac320e7",
+      "source_path": "good/train/good/ok_0240.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0241.jpg",
+      "sha256": "4d7547338587c5b0fd0ec8ae35d3a341036c1a2c32549180524aa673e4a7939d",
+      "source_path": "good/train/good/ok_0241.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0242.jpg",
+      "sha256": "a9a41f98095afa4d459e690e8d77f6361a4c73eccee676749a0801d55901b6c6",
+      "source_path": "good/train/good/ok_0242.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0243.jpg",
+      "sha256": "0f3494323e044a2d175168d44c97fdd534afbc24861680f3fff8a0fc4b70e499",
+      "source_path": "good/train/good/ok_0243.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0244.jpg",
+      "sha256": "19a9a886b08170690b6b61ecad16ac3e5342917b68907888c5a4752f73878001",
+      "source_path": "good/train/good/ok_0244.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0245.jpg",
+      "sha256": "e9861b79658235c3e6afd31913bb4eb0e8476cd4d8431b4ec1c2d7b914e7d8d0",
+      "source_path": "good/train/good/ok_0245.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0246.jpg",
+      "sha256": "65b7bdcd89f1573862af900cf41ae2f4a1770e6755d319b8e12a75b21b4b8369",
+      "source_path": "good/train/good/ok_0246.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0247.jpg",
+      "sha256": "d2df437829a3aa53e031bcf45dfff07a100f2966e3dca68153aafcbf3e247f86",
+      "source_path": "good/train/good/ok_0247.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0248.jpg",
+      "sha256": "9c701aed33d9b6c907f6c95ae83f8af2bf3f6267d453c7029934bf0508f56591",
+      "source_path": "good/train/good/ok_0248.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0249.jpg",
+      "sha256": "b1ede2249b57a3fde825910028546f0266d2500ba31eb9317f4bd07c57610609",
+      "source_path": "good/train/good/ok_0249.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0250.jpg",
+      "sha256": "93aafc773db6f81ba91c61ab74954d2e42bc5eea4cfe94b99589136decdb6944",
+      "source_path": "good/train/good/ok_0250.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0251.jpg",
+      "sha256": "34107de89573385888f55f87d1d2933a49d7c80dcc0f3063bb2b88e08453318b",
+      "source_path": "good/train/good/ok_0251.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0252.jpg",
+      "sha256": "3bf0e29ccbedd2086a699528a80f27d44fab6c96b78de04de6eae52766137866",
+      "source_path": "good/train/good/ok_0252.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0253.jpg",
+      "sha256": "f686577554ab67acb8998a5e6a9a1ba2a2b1bd3435a797e701e230ae5c11ccae",
+      "source_path": "good/train/good/ok_0253.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0254.jpg",
+      "sha256": "d12931a48cacf99eb29ecbf1da2dd3719515a3925ef4a62754607ec54e64a489",
+      "source_path": "good/train/good/ok_0254.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0255.jpg",
+      "sha256": "5ad3b63a1e1b5ff862223c64db4ce43773ac2a836f71e1868d6e007bb99f673e",
+      "source_path": "good/train/good/ok_0255.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0256.jpg",
+      "sha256": "8d825a0546932631dcf0469ee2889f7991de0b2d666dab8bc7253338c19d98f2",
+      "source_path": "good/train/good/ok_0256.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0257.jpg",
+      "sha256": "e4e91ed3e59aa28c27caaf56ded76d87fd16cd89fc788e284acecc735fdea422",
+      "source_path": "good/train/good/ok_0257.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0258.jpg",
+      "sha256": "ee9b42b7008694c0b23af4dddda66f1b760407fd17f89f5616d29882e2bf6e36",
+      "source_path": "good/train/good/ok_0258.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0259.jpg",
+      "sha256": "2f23b8c96db4e3ed37e0c7e45eec62912a3b7905d8b07933c0750677b93c63b4",
+      "source_path": "good/train/good/ok_0259.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0260.jpg",
+      "sha256": "40f26f22abc50d14772c54df8de902b7eff3246463cc6496ae7d768d96dff531",
+      "source_path": "good/train/good/ok_0260.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0261.jpg",
+      "sha256": "554998a8770cde82cb7cca5bf9283376dde1f9d929e6acfefa6a0733279eef25",
+      "source_path": "good/train/good/ok_0261.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0262.jpg",
+      "sha256": "9de028243684e457a1acfddf6c1f3b93350efe632137752d700ab41c81f842e9",
+      "source_path": "good/train/good/ok_0262.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0263.jpg",
+      "sha256": "676af24366cef33593d374823b1101f5ac997a67081201f05a49972378403add",
+      "source_path": "good/train/good/ok_0263.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0264.jpg",
+      "sha256": "2647fc8dd1c0d0d88fe2d73ba45282bc7a10a73a2d40458d5d5ae8098c2405ce",
+      "source_path": "good/train/good/ok_0264.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0265.jpg",
+      "sha256": "8e71d24b5e96cfee6fc2576d1d49e93cf1da1b74ce293b8c039ea7e3ce398bb8",
+      "source_path": "good/train/good/ok_0265.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0266.jpg",
+      "sha256": "8beffc584a04c67054e6347db071c0c78bd87f0cff8464b237232d609fd9a68a",
+      "source_path": "good/train/good/ok_0266.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0267.jpg",
+      "sha256": "c0ef92928d41880822607c2331bd7fb134f50c8835b59f75c4be378f84c63bea",
+      "source_path": "good/train/good/ok_0267.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0268.jpg",
+      "sha256": "680fdbeea19ebb7c26a4ceedb345865ffdd7ed528627b380aecc782aae28ac18",
+      "source_path": "good/train/good/ok_0268.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0269.jpg",
+      "sha256": "b6c148047e6c1e16f5c77aad03a382f3dc59c8a208b79761907caf858de32ede",
+      "source_path": "good/train/good/ok_0269.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0270.jpg",
+      "sha256": "43d22a6a58d38c45c2d1879dae9df1b597bb2d8b81f010a59e58f22bf387c835",
+      "source_path": "good/train/good/ok_0270.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0271.jpg",
+      "sha256": "83a2dcd2251ba9e8a560897e8931455e8b6e9193d5d002c5dd517b09f743ebda",
+      "source_path": "good/train/good/ok_0271.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0272.jpg",
+      "sha256": "c8ff281be7c021c901e3ba13d353777d4a8fff39d1b83f055c53367f41e3a8e0",
+      "source_path": "good/train/good/ok_0272.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0273.jpg",
+      "sha256": "29ae4a391f0b634e9ecea07cbccaac1b46656e083e728eb96fe971a8c8755fa4",
+      "source_path": "good/train/good/ok_0273.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0274.jpg",
+      "sha256": "d06e3cc494507864c6e76dab4aee1216997f34dd4d8173193d28d44c89629a5e",
+      "source_path": "good/train/good/ok_0274.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0275.jpg",
+      "sha256": "e6c7c67c15e0d88068519e3b40978fac0960725c8cdc832c02ff69be49b67511",
+      "source_path": "good/train/good/ok_0275.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0276.jpg",
+      "sha256": "6017aee806480dfb406141ebc91a3c56e647474a38bf91f623d5c1c7fe4becc9",
+      "source_path": "good/train/good/ok_0276.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0277.jpg",
+      "sha256": "5fa22a22915c834df336e6153eb4b45110464b592e9bf73e9a96328ff31aa1c1",
+      "source_path": "good/train/good/ok_0277.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0278.jpg",
+      "sha256": "65b5b622725d96fc06d276091ce7488e7eab9c029e3404068b984617cb91885e",
+      "source_path": "good/train/good/ok_0278.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0279.jpg",
+      "sha256": "343f01ee3a0580ce3f580c6acfbbdf9748aae1a6aef23af8330f68a877e9a00d",
+      "source_path": "good/train/good/ok_0279.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0280.jpg",
+      "sha256": "46f3d8d1fed2a92da97d56d3a643e20b2be32c194a2269317d507c22c9a40ed5",
+      "source_path": "good/train/good/ok_0280.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0281.jpg",
+      "sha256": "4c4bb1ac5e52a39a03365cdea57e4fa13ccffe06a3151334b626164c9cef708a",
+      "source_path": "good/train/good/ok_0281.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0282.jpg",
+      "sha256": "cbef6a7cf09e099b65bedf37777a6e238f9f90de373da4d96b9f4130d6eef24e",
+      "source_path": "good/train/good/ok_0282.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0283.jpg",
+      "sha256": "7cfc5e401bd299cec3f9b97009d286b62584ed1bf87e3f160ae6ece34834bebc",
+      "source_path": "good/train/good/ok_0283.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0284.jpg",
+      "sha256": "52e8e5eda7268f283412ca28cda5032b8592a88ede50d6abe32ad6ce04da9b24",
+      "source_path": "good/train/good/ok_0284.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0285.jpg",
+      "sha256": "6741fc5894721152ab1af2bde2af7e991122b94ec870a3733ea5f0394c131636",
+      "source_path": "good/train/good/ok_0285.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0286.jpg",
+      "sha256": "92c3bf4b6b96e3f4a4d05e6b94479ec95dbb14813037b9509ed99dd4867d5935",
+      "source_path": "good/train/good/ok_0286.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0287.jpg",
+      "sha256": "3b9deaf27cc12a212237167d83209f36d9cf4f03c374357adf9cde3516e16f2e",
+      "source_path": "good/train/good/ok_0287.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0288.jpg",
+      "sha256": "507956db86ca807db83db2597fcec8a0b7e03bc1415e0f4ea850239b8096e992",
+      "source_path": "good/train/good/ok_0288.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0289.jpg",
+      "sha256": "5561b9372aa48f1593a596eb16bfc72a2faa3082b3fb385752e1c96e944c8b31",
+      "source_path": "good/train/good/ok_0289.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0290.jpg",
+      "sha256": "17faa4c91f7c617a51b921550af18c22d8fbfdee692a97bebd4e42883765621c",
+      "source_path": "good/train/good/ok_0290.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0291.jpg",
+      "sha256": "e4bf4f1ed531caf969152279e99d3b7514e3ad053cd0ad5e4b1f67dfb57ab8de",
+      "source_path": "good/train/good/ok_0291.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0292.jpg",
+      "sha256": "77a2ba6d8f1b32eed7daa2b361d8661c3e75e742b7a63557c5d2eb4febed65c0",
+      "source_path": "good/train/good/ok_0292.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0293.jpg",
+      "sha256": "bba7faca724cc742c596a2aae517861b1688c45c6099b0d2bee699229c78f4db",
+      "source_path": "good/train/good/ok_0293.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0294.jpg",
+      "sha256": "48848c32492846fffdc5823a426d0db3ba5361c3b2c859fd5ebcf42c077d75bd",
+      "source_path": "good/train/good/ok_0294.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0295.jpg",
+      "sha256": "58638c96bbd1c1e75f37a58b94eb7cd65b03f49ba44e106324dfa37dab2de738",
+      "source_path": "good/train/good/ok_0295.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0296.jpg",
+      "sha256": "22b64ce84c6ef2de439d62e0d45270f4c04956bcb1c23fc407ae767d5a498d70",
+      "source_path": "good/train/good/ok_0296.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0297.jpg",
+      "sha256": "f5664c42d6e6319195296faa93cb6e90fb6e2978f5aab5db1370657680d52656",
+      "source_path": "good/train/good/ok_0297.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0298.jpg",
+      "sha256": "ef9b590233256ee96a9ead62488cebf535eb0499c8fd257a644ec826e321b7e8",
+      "source_path": "good/train/good/ok_0298.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0299.jpg",
+      "sha256": "c00a638cd59b772cca3c1ccf23ef697c6c156d0719f9e762425f580bab82c8d3",
+      "source_path": "good/train/good/ok_0299.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0300.jpg",
+      "sha256": "463c347c569eac90a16977bab5dee730865747897843165174debd3cad22dc12",
+      "source_path": "good/train/good/ok_0300.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0301.jpg",
+      "sha256": "5ab8d68298f0e6ddef27c1e6f84b4c27cb5d39948b411887ef3589c1630726ab",
+      "source_path": "good/train/good/ok_0301.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0302.jpg",
+      "sha256": "19cec8892082b01cc8816f6fd0a379c085c713e8002cac783b8f661c5ea64f4c",
+      "source_path": "good/train/good/ok_0302.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0303.jpg",
+      "sha256": "107bff9db3277b30042a1d524091722a079078341673b2f0397497780eb2831f",
+      "source_path": "good/train/good/ok_0303.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0304.jpg",
+      "sha256": "d74bea1f95acedbc24643181597689d6f5c30aa62e3e25073846dd50a58273d5",
+      "source_path": "good/train/good/ok_0304.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0305.jpg",
+      "sha256": "a15ecca4df407e9d10a8bc334e840c48a7cd6a843b99efd91bd9cf8416acef43",
+      "source_path": "good/train/good/ok_0305.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0306.jpg",
+      "sha256": "f4e41731dca832ab0f0ab094978f102ad21d00937d3fe66ea4e4366a085b5f72",
+      "source_path": "good/train/good/ok_0306.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0307.jpg",
+      "sha256": "eb4cbd82bd424571fa46a86e0b586f627514a93664e8fa047d7afe30ad54bb69",
+      "source_path": "good/train/good/ok_0307.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0308.jpg",
+      "sha256": "5110bd2add72e97a23ab178650a469435c2dfd47bac8f6dd6763301055f6818a",
+      "source_path": "good/train/good/ok_0308.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0309.jpg",
+      "sha256": "45b589f28132a3f2c01be187aabdc109a4d476fe5e5a08c5c3d02f75f67181f6",
+      "source_path": "good/train/good/ok_0309.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0310.jpg",
+      "sha256": "96522523f36924c71ca488d85b01194f74b770adc3497a92e8e3f6e3aade1a91",
+      "source_path": "good/train/good/ok_0310.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0311.jpg",
+      "sha256": "5bad46525c52742c4845894987d3fc949ed6aeac1a47d648e12b6e0eb3ae10d4",
+      "source_path": "good/train/good/ok_0311.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0312.jpg",
+      "sha256": "c97f3294f3576ba56b36ae6bbd44efc4e9dddf88d539797c01121dfefb1a89a3",
+      "source_path": "good/train/good/ok_0312.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0313.jpg",
+      "sha256": "9117c5052a43d8c17540b813d1816c4338132fff06c3fd546e4ee4a55e144df1",
+      "source_path": "good/train/good/ok_0313.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0314.jpg",
+      "sha256": "eaf3caafc5131a1ec130a934ddd60f89661b312b47665d71909f0463bb438987",
+      "source_path": "good/train/good/ok_0314.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0315.jpg",
+      "sha256": "c06833711c4cf61226b9c6e709d28e825273fcf2e300a46e902653fbb58f5a6b",
+      "source_path": "good/train/good/ok_0315.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0316.jpg",
+      "sha256": "07e708e05b2885e63ca1a0582d9245d460e7cc63970c4df9ce5b1d908e61fa33",
+      "source_path": "good/train/good/ok_0316.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0317.jpg",
+      "sha256": "23f226afb9fcb14cd6cb86a9361ade2862dc5a152d3a12f4a0beba24424ea3a9",
+      "source_path": "good/train/good/ok_0317.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0318.jpg",
+      "sha256": "77959ce3e5f51bc2d12eb02483388f435d2072600c40517a5e01e101dd581199",
+      "source_path": "good/train/good/ok_0318.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0319.jpg",
+      "sha256": "82f38f7f1ac4e476df48d4b6bf27ade852f1b4bed601c3f94181aca83c181805",
+      "source_path": "good/train/good/ok_0319.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0320.jpg",
+      "sha256": "f697aa44386ada95d4789ec1a621561ffa1419d0558da549c4918ff98bc5441d",
+      "source_path": "good/train/good/ok_0320.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0321.jpg",
+      "sha256": "0ca6b37a5243be3dd83a5d3f7d9daf6d58cf866c12bf9b40129e33fd5a814caa",
+      "source_path": "good/train/good/ok_0321.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0322.jpg",
+      "sha256": "24bc6f90f806e79f2f2c7cc6def5f2638cd94ed03f1024d3c649107c5a370655",
+      "source_path": "good/train/good/ok_0322.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0323.jpg",
+      "sha256": "10fc85342345415d90d59ef865966d8ce384bf06df58e9673919e1a87c667182",
+      "source_path": "good/train/good/ok_0323.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0324.jpg",
+      "sha256": "253cf9cb4ae24706efcff0c931399f5d90e97769e9d156ffc58417297f98f0c6",
+      "source_path": "good/train/good/ok_0324.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0325.jpg",
+      "sha256": "2202c6907855ed2df3893f00374d931e72310a7b4921637aec7153fb3e25b45e",
+      "source_path": "good/train/good/ok_0325.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0326.jpg",
+      "sha256": "b1a2215ed38947431fac61b21876649b3031a9e2a0a7a2e5692c40927f521907",
+      "source_path": "good/train/good/ok_0326.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0327.jpg",
+      "sha256": "4fdafa65580a4a68e2ae381a52c6cedc3fe106b9072e3584151bfe31a7e351cb",
+      "source_path": "good/train/good/ok_0327.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0328.jpg",
+      "sha256": "077327d94d015bb5b3d4b88eea2790a0089c3536c61a3ffc4f1a3664a274356d",
+      "source_path": "good/train/good/ok_0328.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0329.jpg",
+      "sha256": "8e38b5ece568670399fe4aee57bc5fd34dae16b8ea50f45bcec0d658578e61b3",
+      "source_path": "good/train/good/ok_0329.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0330.jpg",
+      "sha256": "33e2cb64e93b8c344043f83066d37dbc404a33d0951e59a1e8bc4d9a2fa95562",
+      "source_path": "good/train/good/ok_0330.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0331.jpg",
+      "sha256": "e09c49de032cbdba664d96f38435277948598a59848637fea4304955bb045960",
+      "source_path": "good/train/good/ok_0331.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0332.jpg",
+      "sha256": "133013c6b118b1bb1a4c26203c9c988bf84feb7bdc680be0cfe7ee84645e9e9f",
+      "source_path": "good/train/good/ok_0332.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0333.jpg",
+      "sha256": "61c91decc0b30f5977ae288cb442d4d3fb7482a0432af823f266401b8355ca56",
+      "source_path": "good/train/good/ok_0333.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0334.jpg",
+      "sha256": "49f22bb585421ff3869296ff1e3e507f3cf712bea362bba15a7ed49b137b9953",
+      "source_path": "good/train/good/ok_0334.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0335.jpg",
+      "sha256": "66453a14ff19ea89e3114a15d72ac39a4c57096df38c5fb9a146b15ac93e22dc",
+      "source_path": "good/train/good/ok_0335.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0336.jpg",
+      "sha256": "609cd1d1a9c34a36736b4657f1383f4ef98dfc5440c19ca2b669fb017a4ec994",
+      "source_path": "good/train/good/ok_0336.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0337.jpg",
+      "sha256": "52e832f37b35b7b6da347b79020de977dc519903f1db8597e9ee829cf4446856",
+      "source_path": "good/train/good/ok_0337.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0338.jpg",
+      "sha256": "aa615f5d261db861cae0f6659a62bfad51eede6b2484650c2034ecc919c144d8",
+      "source_path": "good/train/good/ok_0338.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0339.jpg",
+      "sha256": "e2bb62e72cdc93b16fbc6788fb7b2faf6a063881a4e85cc25987b943347d0feb",
+      "source_path": "good/train/good/ok_0339.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0340.jpg",
+      "sha256": "ffb2116a9100c433ed168ba5e6260f1295fdb44174032b33fb545f021180b84c",
+      "source_path": "good/train/good/ok_0340.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0341.jpg",
+      "sha256": "e526cb496d471894960ee4a5f44305700ec4f3991da8954d3ae7e6eda8d58f9c",
+      "source_path": "good/train/good/ok_0341.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0342.jpg",
+      "sha256": "b2a17fe1cd729b49136dcc3b62c3d066949b719dc971fe5dd6c514b3a4f0bc00",
+      "source_path": "good/train/good/ok_0342.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0343.jpg",
+      "sha256": "700f8e4908d147fe7595b6bf63832940b8d3cc56db66a261cfe4bff44a0dc300",
+      "source_path": "good/train/good/ok_0343.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0344.jpg",
+      "sha256": "ac48783154de2d5bb58116e855de0c3c9910b29d038e084211bcae6f6e1b278d",
+      "source_path": "good/train/good/ok_0344.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0345.jpg",
+      "sha256": "f1ca1952cddb57e789ee6c56cd03535eb38cdf696fd82f923b85576366bf5a8c",
+      "source_path": "good/train/good/ok_0345.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0346.jpg",
+      "sha256": "cec4fdacccf77d25a82e578cdc4bcc05deabafbc16657416af1eeb2c76b15768",
+      "source_path": "good/train/good/ok_0346.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0347.jpg",
+      "sha256": "324e7c0446dc4d81f1918624c689557645464e08db6301d94ded3a00222c40f9",
+      "source_path": "good/train/good/ok_0347.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0348.jpg",
+      "sha256": "fc2b88fd7c8ea585fbb803f0a4892f2832a79de36951bb050bb5606c7c9a9934",
+      "source_path": "good/train/good/ok_0348.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0349.jpg",
+      "sha256": "70ccfbff2a0bee1588b7f2e8f45b14f99b8f17fa3c3ce18a41fa7bcef06352fa",
+      "source_path": "good/train/good/ok_0349.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0350.jpg",
+      "sha256": "ddd333548f4ec1745faa2fb61ce4c0b86b5a50c7206cb4bed7b07927323d2c54",
+      "source_path": "good/train/good/ok_0350.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0351.jpg",
+      "sha256": "7c45f63f4f80b02941f8cacc8d06e92e717fdd0dbaedff2a38049593ffdc7263",
+      "source_path": "good/train/good/ok_0351.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0352.jpg",
+      "sha256": "784c7e92f92547506bca1d1f3534fd32c507804ad8273c15003eff958c7be6d8",
+      "source_path": "good/train/good/ok_0352.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0353.jpg",
+      "sha256": "341e68f4102904c497022ecc2b17672f8dbac0f4853dabefe010c1d46409e2fe",
+      "source_path": "good/train/good/ok_0353.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0354.jpg",
+      "sha256": "bac76a86df0de454c66d69781d53553b021212ff55bfb68a532d884b0d7faaf7",
+      "source_path": "good/train/good/ok_0354.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0355.jpg",
+      "sha256": "521c684536b403fde32af5473ea9988668a0351b7cdc584131d2ba017884cb9b",
+      "source_path": "good/train/good/ok_0355.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0356.jpg",
+      "sha256": "42f72bd1eb6954e4ecd479b74de351ddd9d9d5a84f6740ec750aa50eda9427a0",
+      "source_path": "good/train/good/ok_0356.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0357.jpg",
+      "sha256": "c397e9c39bad4df7e87e0027a8e7e9da642e17d4ee24e86357d3bef42d1207a7",
+      "source_path": "good/train/good/ok_0357.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0358.jpg",
+      "sha256": "23665747254ee660f0d8508fdbec2b13b84a3f347ba74dee45d3455a88bee7fa",
+      "source_path": "good/train/good/ok_0358.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0359.jpg",
+      "sha256": "ada6d71fbab35247c2c1150686f27b9b5311518de8e1bcf565e9862d6b58bb81",
+      "source_path": "good/train/good/ok_0359.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0360.jpg",
+      "sha256": "4d37ec20c01a1e75279c17c3c3069672004c24267c5202be0fa2a5f7de60e278",
+      "source_path": "good/train/good/ok_0360.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0361.jpg",
+      "sha256": "9217850d6bcafcab49bdc4bcd094bcfaac6094dcb8c9c2a251d0b1c390de53fe",
+      "source_path": "good/train/good/ok_0361.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0362.jpg",
+      "sha256": "d7ce836a18fad969ee5cfbcc78d93331242df8ed89d4b704257e9adc4ca8a339",
+      "source_path": "good/train/good/ok_0362.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0363.jpg",
+      "sha256": "2ec785ceecce8fd497dd1e6a3e957bb8e0ea3e21131f338a671e0caa768e3ff0",
+      "source_path": "good/train/good/ok_0363.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0364.jpg",
+      "sha256": "0f1dd48dbfc0b6251d2080453d863d9ea887de1cbfe178ed7ec0cc32efd3ed82",
+      "source_path": "good/train/good/ok_0364.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0365.jpg",
+      "sha256": "2c76f1d9880536a341a2860da01930033f5f051a6505d1733aa4940e3a5970d9",
+      "source_path": "good/train/good/ok_0365.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0366.jpg",
+      "sha256": "ff62c19bc0204940d725f3c9c33f0a776eda86a4097255cf0bae0ca396f3f3ee",
+      "source_path": "good/train/good/ok_0366.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0367.jpg",
+      "sha256": "8b31a8d3037acbf3ed8c87d9d59744386420d069c925b031db511e72695b34da",
+      "source_path": "good/train/good/ok_0367.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0368.jpg",
+      "sha256": "9f15f6c44135d415cc1b9f93cb407afe8dd40367df83edf50dbf962b9319049d",
+      "source_path": "good/train/good/ok_0368.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0369.jpg",
+      "sha256": "6c925cb2f5a4ef89c34112a58488e0e03691a19fd17dc1df6bca4c0d831453ec",
+      "source_path": "good/train/good/ok_0369.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0370.jpg",
+      "sha256": "fcd2e67765aaeae8a9e3aa7d154abcdfec19622ffeae702e03cfab3d8abcf114",
+      "source_path": "good/train/good/ok_0370.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0371.jpg",
+      "sha256": "9e7285164865ec52fae17798ba5c640eb9496aa1933103f17ce231665c7a958e",
+      "source_path": "good/train/good/ok_0371.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0372.jpg",
+      "sha256": "34159dc454df041d6a4315cf030712c90919049d6958bea68209b6b54fbfd534",
+      "source_path": "good/train/good/ok_0372.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0373.jpg",
+      "sha256": "57d4a25ae32deafa8638331cbfa42944706370ed2ab69e4586c15ccfc9cf43b4",
+      "source_path": "good/train/good/ok_0373.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0374.jpg",
+      "sha256": "07c0e3da00fff4d932f2d0efa2ad022cc0f6aeb1dc8fa44a56916f67b56006b9",
+      "source_path": "good/train/good/ok_0374.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0375.jpg",
+      "sha256": "9038361d92a836cc4a5244d4df4820f85e28a5dd6a07d8fd49776883df018805",
+      "source_path": "good/train/good/ok_0375.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0376.jpg",
+      "sha256": "4f62285fd634b622edc94a670f98d1f0d49eecb20a7f9e01518a09bb9839de34",
+      "source_path": "good/train/good/ok_0376.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0377.jpg",
+      "sha256": "a8024f001523b245815109a5bff64695bf2a22bdb42677d96e2897cb799e9080",
+      "source_path": "good/train/good/ok_0377.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0378.jpg",
+      "sha256": "bdcf670c228459fe927c37352a9369ded92fd1b29c79bb3f6445790adcb8dd8c",
+      "source_path": "good/train/good/ok_0378.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0379.jpg",
+      "sha256": "0fa5028f47628eea2f95bae13659118a835c6532ed940f0fbe92d0d5edac0aa5",
+      "source_path": "good/train/good/ok_0379.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0380.jpg",
+      "sha256": "c28d9a7e114be7f34a6e5277f0d88d459ede506aac11dd1fa2be626aa5ddc036",
+      "source_path": "good/train/good/ok_0380.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0381.jpg",
+      "sha256": "ffd770dd1ac3da27f5aaa5fe6ab74e92c9c7afa20eca7b23bc50887dd8f28578",
+      "source_path": "good/train/good/ok_0381.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0382.jpg",
+      "sha256": "843e9f7eb641fc579a06afde36dd4b148129edbea6c9dd0a23bf671469e41638",
+      "source_path": "good/train/good/ok_0382.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0383.jpg",
+      "sha256": "4091cec67feb80dab1e650d779d6e4d32a4be55f84ee4149a03bc67e015dfadd",
+      "source_path": "good/train/good/ok_0383.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0384.jpg",
+      "sha256": "d0b3c0c09c8a8fe676fefb6259686b37251ac6ba4e572423d507eccc12e32f14",
+      "source_path": "good/train/good/ok_0384.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0385.jpg",
+      "sha256": "43f7626a5dec56f848ff1ff28d99704cd54e8d01705127b9e2044463d9b3b0aa",
+      "source_path": "good/train/good/ok_0385.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0386.jpg",
+      "sha256": "2e35011ee47ac32058d223aa401f03229bd76d7a82f1636969ea8e00b4cf94d4",
+      "source_path": "good/train/good/ok_0386.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0387.jpg",
+      "sha256": "3aefc3a0118043999d307cf07730acd1e4ae900c796226fd018400ee4b4dca82",
+      "source_path": "good/train/good/ok_0387.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0388.jpg",
+      "sha256": "de023aa896defb614d2deedef6859bfc2f5310dabebd5bb1985d424d84e42e33",
+      "source_path": "good/train/good/ok_0388.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0389.jpg",
+      "sha256": "0029ce42cc6d706e303c097958b9eb59ae690333ad1f3630b123e22639b7cb41",
+      "source_path": "good/train/good/ok_0389.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0390.jpg",
+      "sha256": "37fe62658e3d42eeda633980808a1f3e2d177a6f349f6440955dc714a9ca103c",
+      "source_path": "good/train/good/ok_0390.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0391.jpg",
+      "sha256": "19f3da29a142fbeefbbc12b1aa5adfaedb04a3ab3386234ad49893eb05f6390c",
+      "source_path": "good/train/good/ok_0391.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0392.jpg",
+      "sha256": "b1633fbb67987df7ae37be129b5d75aea68e28a3739115cb3b309c432292ef61",
+      "source_path": "good/train/good/ok_0392.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0393.jpg",
+      "sha256": "acc16c6ce969e8067446c4873e454663b42a9681324fe93628da87d3b1bd188e",
+      "source_path": "good/train/good/ok_0393.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0394.jpg",
+      "sha256": "53a2c6cd3549e5db86b05ee724f87899577431a48a0784c588f9067df50af091",
+      "source_path": "good/train/good/ok_0394.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0395.jpg",
+      "sha256": "5c6601864ca0a6a9bc26ef8aa83dc2e44af3216869cd965165a2ebf718170f1a",
+      "source_path": "good/train/good/ok_0395.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0396.jpg",
+      "sha256": "287836bfe14966e3994f3f5f0fb013e0c3d6deef65672c56ffc327257607632d",
+      "source_path": "good/train/good/ok_0396.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0397.jpg",
+      "sha256": "adf378b7efc6e4d999f6afddca9f7dace9066093f6fe6facfadcdf0e0807adb8",
+      "source_path": "good/train/good/ok_0397.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0398.jpg",
+      "sha256": "13712b1489256fc5f16b506a4585534ccc8274bab8f5186fe2fa8a29ea25ecc5",
+      "source_path": "good/train/good/ok_0398.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0399.jpg",
+      "sha256": "7975518ebbde5f80240619b5c79f95983880511e0afd05f046b086b33c234a93",
+      "source_path": "good/train/good/ok_0399.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0400.jpg",
+      "sha256": "db09d0b929fd33fb70a6cf0fd5bd1dc6958542b1dbb0b4fdaa3d7f926385ba67",
+      "source_path": "good/train/good/ok_0400.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0401.jpg",
+      "sha256": "bcec1f090be60798c77c7d515271006657ba26e1695e1e9960733a7427165e22",
+      "source_path": "good/train/good/ok_0401.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0402.jpg",
+      "sha256": "548d12432e2d81fc7000c4dd945688e4f51d90e0fddc99a4660e0dff28f880f5",
+      "source_path": "good/train/good/ok_0402.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0403.jpg",
+      "sha256": "ee4bdca1b19c7597927d07898e949f5cb7e9dace1242d5f5ebe480ed62778e5d",
+      "source_path": "good/train/good/ok_0403.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0404.jpg",
+      "sha256": "4e21f4810d6045c382a5abb35fabc762a93fcf767023ee5fea4e2af81bef68ea",
+      "source_path": "good/train/good/ok_0404.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0405.jpg",
+      "sha256": "78ee731c8f3b70293fcef5d78ea2b654ea4922434267455e990ea052e708f4d5",
+      "source_path": "good/train/good/ok_0405.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0406.jpg",
+      "sha256": "046fda7470b7c6c790cf4f56b7d3c13f3de35fd35f81673af06fa89fe97d69e9",
+      "source_path": "good/train/good/ok_0406.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0407.jpg",
+      "sha256": "4fd5c69afd5badffd8cabd6e804ac46713acbba6b34cc9e803028cecfa85317c",
+      "source_path": "good/train/good/ok_0407.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0408.jpg",
+      "sha256": "aaa0cc88bd45e69b89c8af524797c550487626b8dbbaf6fa77463f0babc1831e",
+      "source_path": "good/train/good/ok_0408.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0409.jpg",
+      "sha256": "6d93350b3d47408bebcfcdfaa21086a65c5e8b79a2b8b5891f5b6d0c6e01865f",
+      "source_path": "good/train/good/ok_0409.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0410.jpg",
+      "sha256": "681f8013b6507391eda5c6dd049b35a4a8ede5ae423ee409729444dd16a052b4",
+      "source_path": "good/train/good/ok_0410.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0411.jpg",
+      "sha256": "493c97749999c2f4e978a137d79cd7a61f56f4e9cbed3beddaf98b821da2cb13",
+      "source_path": "good/train/good/ok_0411.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0412.jpg",
+      "sha256": "107929335f6b7ec2cbf3e244798bb8a7a92737bbb427c606dac72b11420862de",
+      "source_path": "good/train/good/ok_0412.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0413.jpg",
+      "sha256": "30cbc8166f45ece5f2bdd56d60a07075d76281e813f23a114f86b349a457491c",
+      "source_path": "good/train/good/ok_0413.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0414.jpg",
+      "sha256": "f7d60726e074ac5aff599cc29dafc35b2e0abf543f7da8f06d56bf1778d9f7aa",
+      "source_path": "good/train/good/ok_0414.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0415.jpg",
+      "sha256": "98d6b7e57da8fdcd24898340d9b7f0b71879123aa98761e4bc2519b3dea59087",
+      "source_path": "good/train/good/ok_0415.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0416.jpg",
+      "sha256": "0a26839f1e97a2d647cf12687210d9c4f98fb440986a353f8247d3f8a3339762",
+      "source_path": "good/train/good/ok_0416.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0417.jpg",
+      "sha256": "c95c8019de0997d60f55b5b77e4e0a0a808dc99900c88ff60875e1335ff701f4",
+      "source_path": "good/train/good/ok_0417.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0418.jpg",
+      "sha256": "1f359dbead149943a5ff62d50cf42de6e87257e764f1caee20bb6cf2541fc0c3",
+      "source_path": "good/train/good/ok_0418.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0419.jpg",
+      "sha256": "5db11af060c504b80bc81bee1070906cafe83d97ce39993209c258a40ba23d62",
+      "source_path": "good/train/good/ok_0419.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0420.jpg",
+      "sha256": "ac020afda89dfa1086eae1528322ce32da1e8fe896e4765600111d0e6c47be62",
+      "source_path": "good/train/good/ok_0420.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0421.jpg",
+      "sha256": "cc37bc470c11af827579868f08efa09ae6582c14e19d61f068ee789785dd4fe4",
+      "source_path": "good/train/good/ok_0421.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0422.jpg",
+      "sha256": "3c05931e8683a9582b2267a4c938aad4f092f716319b461adccfa5b532e38f77",
+      "source_path": "good/train/good/ok_0422.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0423.jpg",
+      "sha256": "75c3a96c8ff24add29ec2374667120bf655a63252c18d37d265f92d7b82a7000",
+      "source_path": "good/train/good/ok_0423.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0424.jpg",
+      "sha256": "79be9e7ad0065225b1393846ec1ba5290e491811d1566b5153a7417ee3c306a7",
+      "source_path": "good/train/good/ok_0424.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0425.jpg",
+      "sha256": "11e52449f4c4b00e478750d3b5608df7fd2a68dbda8f3dde5b1d03215d05aad1",
+      "source_path": "good/train/good/ok_0425.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0426.jpg",
+      "sha256": "372c59b3d7750dfed5ba1b24143857f1ca8682761b273d646983b62aef8d3c23",
+      "source_path": "good/train/good/ok_0426.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0427.jpg",
+      "sha256": "7d679257a5908b674e960c277c15287369e3d7138f6f11edaac7a7556d7d5bff",
+      "source_path": "good/train/good/ok_0427.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0428.jpg",
+      "sha256": "2a9060941230bea27dfedf88bdbccd2e797053454b80badf2c822e4aeff7868d",
+      "source_path": "good/train/good/ok_0428.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0429.jpg",
+      "sha256": "cc4690c27e6a873f92409b3b224d51b10d979485ca777731c93c68df174000ae",
+      "source_path": "good/train/good/ok_0429.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0430.jpg",
+      "sha256": "f3b31292f756eea728cfad7b7cc56c395653d7e083e090760f0d1af3a96ebde9",
+      "source_path": "good/train/good/ok_0430.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0431.jpg",
+      "sha256": "2d26bdac60d7958ae8651b98d6003737b8e2e8facece0c50157de3ab24bbab69",
+      "source_path": "good/train/good/ok_0431.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0432.jpg",
+      "sha256": "701cd46d29730582723f7db11428b71812ca6180fc012de6fd19c27cf8bec648",
+      "source_path": "good/train/good/ok_0432.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0433.jpg",
+      "sha256": "991a6f294d5c22107a16c35a890dd5af01404883ca7b817c2bd9a62f3fb33fa2",
+      "source_path": "good/train/good/ok_0433.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0434.jpg",
+      "sha256": "a12e51cf6335f5d59d58f8a1ab21e9cc05e048db392461020adad8873c04650c",
+      "source_path": "good/train/good/ok_0434.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0435.jpg",
+      "sha256": "a39318857b5cc3b7c69d38ec9977499b47a1ccd2e6ae5b11182b948cabb9341e",
+      "source_path": "good/train/good/ok_0435.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0436.jpg",
+      "sha256": "0d2215a89a7bc2e2b5eddb18b46b44f8405e89e01f730366ec840f301969bfa6",
+      "source_path": "good/train/good/ok_0436.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0437.jpg",
+      "sha256": "78ea0639aec6b5bd944f801a25abc8a7584c7b016d6fef224169738793e856d6",
+      "source_path": "good/train/good/ok_0437.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0438.jpg",
+      "sha256": "03eac96ad06fb869f50082a2dd744e8ea7f191ef57faf9e25e820d6a2b69c0e3",
+      "source_path": "good/train/good/ok_0438.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0439.jpg",
+      "sha256": "93fb496d9195cce1810fc1c3314fc1459dc67cb2671a1a914cecb776f8bcb4c5",
+      "source_path": "good/train/good/ok_0439.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0440.jpg",
+      "sha256": "9f162094100342ce2b056eebe28a34ccd4489c1b54a8f2ad3ee77c11e4d043c9",
+      "source_path": "good/train/good/ok_0440.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0441.jpg",
+      "sha256": "958a48091b6aed5ba455544d3dea04dd39e8ebd9902ec9046e9a2efea6b18cfd",
+      "source_path": "good/train/good/ok_0441.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0442.jpg",
+      "sha256": "8dcea81e3f3716f3fd23aa74e9523776f4bac5c2477f25c51357b688f09bf57f",
+      "source_path": "good/train/good/ok_0442.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0443.jpg",
+      "sha256": "d1a53b1b4f48dc0431725aff17022c7ec26f0b3512d1f59cdb6b103db8f3d9c5",
+      "source_path": "good/train/good/ok_0443.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0444.jpg",
+      "sha256": "b976cf03bd06b7f1a1fa4cbc4afd58dd1a3a009e88d340fddece73416c065c36",
+      "source_path": "good/train/good/ok_0444.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0445.jpg",
+      "sha256": "068cd404e59ccd91506312f1cdad4a6ce7fa275e624c92a7005ba126441caf34",
+      "source_path": "good/train/good/ok_0445.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0446.jpg",
+      "sha256": "17aabe94caf1fcc083af786fce9fc7e362a1c8d5f37cbb38394bdc6a8652691d",
+      "source_path": "good/train/good/ok_0446.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0447.jpg",
+      "sha256": "38b9f364ed9cf4778918c4345aa58d9735d46f209071d1e1e67cc3b595ecded8",
+      "source_path": "good/train/good/ok_0447.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0448.jpg",
+      "sha256": "862585bb22c24b75ba52edb58b05bfe7600185cd29366eee31a0937653fc7f19",
+      "source_path": "good/train/good/ok_0448.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0449.jpg",
+      "sha256": "9944bd9a9f354e7a4e74335496d0e885c6e1bff7da732db98fde573894c16144",
+      "source_path": "good/train/good/ok_0449.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0450.jpg",
+      "sha256": "0c3895d609b42030fe1f664e1edab44a3e88a799f2f8dd0a9d8972fd175a84c5",
+      "source_path": "good/train/good/ok_0450.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0451.jpg",
+      "sha256": "eb38e3889c87bb6df8291901a705a3c8dc2621a1cff61066d19df4ce62367259",
+      "source_path": "good/train/good/ok_0451.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0452.jpg",
+      "sha256": "211b3b3e73884732093665462777a906a342f3c5899fd63e63033306810b0953",
+      "source_path": "good/train/good/ok_0452.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0453.jpg",
+      "sha256": "ff05bda18f0aafbdba6d7bd343d0eb1fa5920a96b18d092cd11179c2e0b86385",
+      "source_path": "good/train/good/ok_0453.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0454.jpg",
+      "sha256": "c3637c68321d4760c438c79be844df4ee8ece0363ef505b6716afe19d99fab43",
+      "source_path": "good/train/good/ok_0454.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0455.jpg",
+      "sha256": "c073dddac655f1bc40fc202b3802f6f9639ca0a800c196d9121e84c61b4e2f07",
+      "source_path": "good/train/good/ok_0455.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0456.jpg",
+      "sha256": "aaefe2e65d18d327fd9b6ae6d088b919a5da694c6dadcda6b064519d6a432022",
+      "source_path": "good/train/good/ok_0456.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0457.jpg",
+      "sha256": "5422ac4c6f884bb437f2ba02a9d5097a9c8a3ee6c0b3947ad1753e8fbbd0ddb2",
+      "source_path": "good/train/good/ok_0457.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0458.jpg",
+      "sha256": "d9dac077cdb81f05d08d60e1c46fbc30109e047e835aafb09c0c87757f495868",
+      "source_path": "good/train/good/ok_0458.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0459.jpg",
+      "sha256": "c3f9b47a8bee705bf6a314fca95ca7b69f485df5b39cb2201ffaca831c8090c2",
+      "source_path": "good/train/good/ok_0459.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0460.jpg",
+      "sha256": "44cd5679033bdd3928a045f236d0bcb5702da135ea3c2cc51004bc7c1566727c",
+      "source_path": "good/train/good/ok_0460.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0461.jpg",
+      "sha256": "87b88fe7409e735728b1014b05e3b67f9eda2d0a7a0a7e3aab59b49041aef709",
+      "source_path": "good/train/good/ok_0461.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0462.jpg",
+      "sha256": "56936226db18212d2460a84321c22c6db9318c847658237d73fc865a2b7540a3",
+      "source_path": "good/train/good/ok_0462.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0463.jpg",
+      "sha256": "74e353063885c1d0f6d7b5c80339abc03c41c70b45b9eb5cbd7adfe14ca10405",
+      "source_path": "good/train/good/ok_0463.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0464.jpg",
+      "sha256": "22c4e1fcbe5e8c2192369eaf87ce6d6e19dbdd89f92a61c6c3a8cbeaede1d05e",
+      "source_path": "good/train/good/ok_0464.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0465.jpg",
+      "sha256": "9d2a3cded9d98bb9307bcbbf9ebc39d81845ef6992fb800fd9c97492e27234cb",
+      "source_path": "good/train/good/ok_0465.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0466.jpg",
+      "sha256": "1d2b0bf3018366640feef2f689b18acf885e129fc39afff462595efe18847e57",
+      "source_path": "good/train/good/ok_0466.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0467.jpg",
+      "sha256": "07918b916d101350552a0a229a6b35665e9bf54fc975b1f7285668956550c439",
+      "source_path": "good/train/good/ok_0467.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0468.jpg",
+      "sha256": "00f72569686e9b397c69ca86af67dc8dfac548aeaf7bd2bf8376f5c7ce243693",
+      "source_path": "good/train/good/ok_0468.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0469.jpg",
+      "sha256": "2f5a62f6105c63de8d56e4a6ddc4a686933191f6bafec5dae52a5aa08f19f7dc",
+      "source_path": "good/train/good/ok_0469.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0470.jpg",
+      "sha256": "334b58aa4bbed4653e2ec6ae62b4371fcd664bbf62f795d96a9352c66c733276",
+      "source_path": "good/train/good/ok_0470.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0471.jpg",
+      "sha256": "cac6a20fa34a85bc12e7da61fb321106ebb68dece37f9cbd939913db10f39bc6",
+      "source_path": "good/train/good/ok_0471.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0472.jpg",
+      "sha256": "f67ce50983c1f6c6515104e1006b7ec3b2925c8e576124a5b01c5ff419c2fb94",
+      "source_path": "good/train/good/ok_0472.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0473.jpg",
+      "sha256": "0ff7ca12553583cfb866684f0c5161a722daf5388af2c51e3a36e12de1fad736",
+      "source_path": "good/train/good/ok_0473.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0474.jpg",
+      "sha256": "42f02244c40b79e9c4d2d62034ee87fe0946ce9c0acb7ea447f6a98705aae9a6",
+      "source_path": "good/train/good/ok_0474.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0475.jpg",
+      "sha256": "3c7aabfb9cba86c83b7e244f0e96cad6d2c11847cf3671f00116353cdb5b7e68",
+      "source_path": "good/train/good/ok_0475.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0476.jpg",
+      "sha256": "cdb2adb7b027d23129b18a12a90c77bb85a0cf02a76a9ca79c54b02c87813f95",
+      "source_path": "good/train/good/ok_0476.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0477.jpg",
+      "sha256": "fab910e620cab46b8ab66d908f9f1b5df07639f8790e944ea096b71c5812a9c9",
+      "source_path": "good/train/good/ok_0477.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0478.jpg",
+      "sha256": "e8755bce2761684fcc997b8c3fdc11fd2b141ab257593e6d68314ddd2a0ad714",
+      "source_path": "good/train/good/ok_0478.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0479.jpg",
+      "sha256": "ee99d238132fde4fbbfcfcc3bbcce18317d151798b0d6b9ee785e2c3635e65f5",
+      "source_path": "good/train/good/ok_0479.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0480.jpg",
+      "sha256": "11aceced3e2edb1a787babd077f1e44ba3b243d8e3925c816102d4294fabf7ef",
+      "source_path": "good/train/good/ok_0480.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0481.jpg",
+      "sha256": "85ebb7cffc081b8456c7ce09b45f030590ed1c6aede0cc6e8bc3060b537bde2e",
+      "source_path": "good/train/good/ok_0481.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0482.jpg",
+      "sha256": "2f167b2650258f18d273a01c8aafbe1921eefe44fb1ab383454798d361ecaeef",
+      "source_path": "good/train/good/ok_0482.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0483.jpg",
+      "sha256": "3b90f4ff28b4105e2ad3363ddddc36eecc9aac7c2ce804e6d39ad001aa9420ec",
+      "source_path": "good/train/good/ok_0483.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0484.jpg",
+      "sha256": "8d6f9eaf8208e211032a4bc947550fbb0e0206e9c00045fbdf6131ef4e11c6bb",
+      "source_path": "good/train/good/ok_0484.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0485.jpg",
+      "sha256": "31e771205514fd4c47147d94d1b739870f47809105338942facd975d5c5b3bca",
+      "source_path": "good/train/good/ok_0485.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0486.jpg",
+      "sha256": "6233da36c1012cca767b50acaaba71cc37c1922991792f37b09ee98d87ced702",
+      "source_path": "good/train/good/ok_0486.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0487.jpg",
+      "sha256": "5f44b5f8cc6866fddf1e85bf9bddba6528cef30ee4c09be8874e821896fc293d",
+      "source_path": "good/train/good/ok_0487.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0488.jpg",
+      "sha256": "4ad5cdd2c07009562bf9affe94e10072c511dc2232e889805902e303f9908864",
+      "source_path": "good/train/good/ok_0488.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0489.jpg",
+      "sha256": "69df20e7e25eed6cf8bf6976554f793824bc37d59e662404d23dfdd901b8788a",
+      "source_path": "good/train/good/ok_0489.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0490.jpg",
+      "sha256": "399e7d66b7aa34f42aa309832af662a58ffbcda4a07d4eba0bb4a597cec96975",
+      "source_path": "good/train/good/ok_0490.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0491.jpg",
+      "sha256": "207693dfc86a6ac25fbdef8f3cf471e124923b5ceebd60594004d614266b4c9a",
+      "source_path": "good/train/good/ok_0491.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0492.jpg",
+      "sha256": "169b44d42256bad38e58e2113f4125d640985cd2c562e2400c18e845cce374bd",
+      "source_path": "good/train/good/ok_0492.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0493.jpg",
+      "sha256": "af5dc02b351d8cf81211b74b27a3d51757e6916280dbb14ffe79eccdd80ffae4",
+      "source_path": "good/train/good/ok_0493.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0494.jpg",
+      "sha256": "cf3f8eeb2a3d9f78f1b6dec23647fe637f619380167029e5c5a0e4b22b807128",
+      "source_path": "good/train/good/ok_0494.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0495.jpg",
+      "sha256": "782af265b1e1d7f8e02e6f184b6e72456ce5f2327913198631587dae9fc6f8b5",
+      "source_path": "good/train/good/ok_0495.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0496.jpg",
+      "sha256": "fe40511361c53f323d71af5de3c342846652d19ffe19bb6ebc6ffd803cdbd1ed",
+      "source_path": "good/train/good/ok_0496.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0497.jpg",
+      "sha256": "7dbc16309fc0847ad8edb70dd19ed4055ad4db1daeb733a1d8c3c6aebeb06517",
+      "source_path": "good/train/good/ok_0497.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0498.jpg",
+      "sha256": "961fd9e2a6ef86052344755e0b705cfd006963c660788931faf3c2fcc1894b08",
+      "source_path": "good/train/good/ok_0498.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0499.jpg",
+      "sha256": "fb421a159b9bdb7ab136e574f4cadca7b5e839cdf5655b1216951f9b52201da3",
+      "source_path": "good/train/good/ok_0499.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0500.jpg",
+      "sha256": "8d8144eb06661b2224ac763f49f3cadd381662547ea670aff127e0953bdb1e7a",
+      "source_path": "good/train/good/ok_0500.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0501.jpg",
+      "sha256": "793f66c614028e26a49fd5cc153b46180e4a92c722e6c24ce9a8a5bb99c98c4c",
+      "source_path": "good/train/good/ok_0501.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0502.jpg",
+      "sha256": "01a546e00571429e7c4742494aee761ce03a3e70ea7bad345a6af22ac32b7f1e",
+      "source_path": "good/train/good/ok_0502.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0503.jpg",
+      "sha256": "fcdd13ecf25c8a9a3d06cf0dbe9f289e25ff3f420df8d770308a87118f4142a7",
+      "source_path": "good/train/good/ok_0503.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0504.jpg",
+      "sha256": "5418cac38527b473e72a73427f16e4a05cf75b27b3645cd48b28eaaa8395ed67",
+      "source_path": "good/train/good/ok_0504.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0505.jpg",
+      "sha256": "a8a79f13db9a84509b72e7db6eb616f202c7a0862985589b5a08af4056604e18",
+      "source_path": "good/train/good/ok_0505.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0506.jpg",
+      "sha256": "cb3ec1680ad840e1cae15de8e1728167d46180d4f8cba68d9e618c2410e656f7",
+      "source_path": "good/train/good/ok_0506.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0507.jpg",
+      "sha256": "a07e080b78a169b0af9213dc40f665acabec96a0a14698e4d14d4be8ebaf3d93",
+      "source_path": "good/train/good/ok_0507.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0508.jpg",
+      "sha256": "4b2373c4e3a5f546a7df3d3701d359ca881b1746a0a828edd67af66b34cc6a94",
+      "source_path": "good/train/good/ok_0508.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0509.jpg",
+      "sha256": "4c1e3f1b03eca5609253ef2c049908ba2e7cbe6d819348aa82e6dbf5ff5bfdfa",
+      "source_path": "good/train/good/ok_0509.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0510.jpg",
+      "sha256": "a101e7153b0dc3af2b9ae24a611776876c2bc571eec4410f00a9110ee2bfb073",
+      "source_path": "good/train/good/ok_0510.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0511.jpg",
+      "sha256": "ebe68f18968f400986c6fb5e88d48bc8aff1bede3c29c7be781edfbb5e3cc7a6",
+      "source_path": "good/train/good/ok_0511.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0512.jpg",
+      "sha256": "161de0c0d445786e1bab4416ff8332ba9d0377652ed24d2690c0157e33a7a127",
+      "source_path": "good/train/good/ok_0512.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0513.jpg",
+      "sha256": "6188817a345694d78f6ba69a5c7435b24d1a323ecb2aa6bada5dc94a79fe4b6a",
+      "source_path": "good/train/good/ok_0513.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0514.jpg",
+      "sha256": "2065f0635a0fd9ae18b88ea088de6df462e1f01959dacfceb2c8ebc22a42987f",
+      "source_path": "good/train/good/ok_0514.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0515.jpg",
+      "sha256": "4227207e75f4be191f262f51606dddbc1d9140db06049e125f5af9cc832a0503",
+      "source_path": "good/train/good/ok_0515.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0516.jpg",
+      "sha256": "357d20729bc4c3bc827a6b0b901f0b19b81dc0ace6ef81383d3c9104f7035dce",
+      "source_path": "good/train/good/ok_0516.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0517.jpg",
+      "sha256": "acd9bd4249ffa1af2d947fe8844a825fecf814004a770b891b512823ba92a9fa",
+      "source_path": "good/train/good/ok_0517.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0518.jpg",
+      "sha256": "b032addb075eb73562e6798ed162881e8dd4d622a7ca451d1ea54506f8df8751",
+      "source_path": "good/train/good/ok_0518.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0519.jpg",
+      "sha256": "d409fb89c337021eaa750b4b0422bed8fa41fc015afa998aef05fea8f1b00e1f",
+      "source_path": "good/train/good/ok_0519.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0520.jpg",
+      "sha256": "6d2ba1afd6bcc82f5189713cc65374e400f9e29a0040f887d7d2a48b24d950ed",
+      "source_path": "good/train/good/ok_0520.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0521.jpg",
+      "sha256": "f7d551b16fc7d2842878115eb9f470ca28558f2066213da9de9eb8aadc0963fe",
+      "source_path": "good/train/good/ok_0521.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0522.jpg",
+      "sha256": "63144821837ffb73ca660fb1372a9ebd9ee4126ea9e799d4de3ea01770c2aec9",
+      "source_path": "good/train/good/ok_0522.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0523.jpg",
+      "sha256": "297af7d6fc8c2893fd0d8d38c3f1e064fb74d09aa6e6ee66c10fb54cf54a65fc",
+      "source_path": "good/train/good/ok_0523.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0524.jpg",
+      "sha256": "02a2f04a325c3508098d42c33cf037e889551e2bce55e14f6f19cd72676617e8",
+      "source_path": "good/train/good/ok_0524.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0525.jpg",
+      "sha256": "1fcdb61f563fc23d542fecc8c276ef2478144e85eb6e28c9daf5ac360ce6de87",
+      "source_path": "good/train/good/ok_0525.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0526.jpg",
+      "sha256": "6eac2984f76bb0c1fb6d729efe46c8bf87bf27c5e81cc85d0a0e172d78bc976a",
+      "source_path": "good/train/good/ok_0526.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0527.jpg",
+      "sha256": "6d7b4485229f562953b6d88f65f1487836a1d77f25195cfb46839bf097c33a5b",
+      "source_path": "good/train/good/ok_0527.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0528.jpg",
+      "sha256": "a0c615daddef44d0208b9e7ea3787caaa766a8047fafffd998ee2774dc48768e",
+      "source_path": "good/train/good/ok_0528.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0529.jpg",
+      "sha256": "a26311e0f90754e0cb33f87751d68d7940d77b3e9233ef5c9f34fe07cdf26ada",
+      "source_path": "good/train/good/ok_0529.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0530.jpg",
+      "sha256": "9b2bb25b90aca43e78c4ff7f39f7e7071b18270d27055b8da8082c5d083f32e6",
+      "source_path": "good/train/good/ok_0530.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0531.jpg",
+      "sha256": "f70f47ba2795bf461532899bacb465bc988a8db3cacef698a3f96c3f333536b9",
+      "source_path": "good/train/good/ok_0531.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0532.jpg",
+      "sha256": "7acc6573c4f10fe63790a9095b47405e6900f22b9577031c7fb10df6d246637b",
+      "source_path": "good/train/good/ok_0532.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0533.jpg",
+      "sha256": "54708d02eb7c3de50d573cbe58bb16644c55a81a3be4551624d422ce3cfb26c6",
+      "source_path": "good/train/good/ok_0533.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0534.jpg",
+      "sha256": "54f337ec3de3903a193cef892183a7541a3fe5930575ad8e8bf4891e49113391",
+      "source_path": "good/train/good/ok_0534.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0535.jpg",
+      "sha256": "c2213e391b7b25cdbc800a8205d29335c2e3f620bb8aefe8b37e417981d5718b",
+      "source_path": "good/train/good/ok_0535.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0536.jpg",
+      "sha256": "3aa3afd937d36552c90e1e9b00f34e0504e46c74b5247f0f445563a6247c95cd",
+      "source_path": "good/train/good/ok_0536.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0537.jpg",
+      "sha256": "5324f92d995af59e403ad723585016d3a36e4b0e02c837f460992a072aeda890",
+      "source_path": "good/train/good/ok_0537.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0538.jpg",
+      "sha256": "a4433545bec922530e543354d745aec85e0a1f774d9efbe5c813929f76ad20e2",
+      "source_path": "good/train/good/ok_0538.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0539.jpg",
+      "sha256": "e66ff94aef348a580da8cbea383812ff63685f38681ffca7f30c15ea50123a7c",
+      "source_path": "good/train/good/ok_0539.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0540.jpg",
+      "sha256": "62cbf24e50be81f2c81e50b07fac771092cbc99a6387caa76bae849612ea4bba",
+      "source_path": "good/train/good/ok_0540.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0541.jpg",
+      "sha256": "e52ff6a22041f1b4d7f27dcda6b4c279f10fcf2768068ef1361d27a2d15d4b5f",
+      "source_path": "good/train/good/ok_0541.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0542.jpg",
+      "sha256": "bf184fb00d35f0cc2ec2e167b8872e2b97517031f91e7940b3756c2a88f324d3",
+      "source_path": "good/train/good/ok_0542.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0543.jpg",
+      "sha256": "6364120bdbe53913ec3cb18955459f292c5a5fc9d4179c88c532228d042653ba",
+      "source_path": "good/train/good/ok_0543.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0544.jpg",
+      "sha256": "01a7e8ecd03297fc415c396ea4bec8eef83b02454f177c66ddc224c1e680107d",
+      "source_path": "good/train/good/ok_0544.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0545.jpg",
+      "sha256": "a345c1b8283c9efe51ff2d753657198a56288096994bcb89528c0bfdd9015d9d",
+      "source_path": "good/train/good/ok_0545.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0546.jpg",
+      "sha256": "b8acde6eff80da21dd199c9b29c92cc40178761d3955362c8c5792b06a4b562b",
+      "source_path": "good/train/good/ok_0546.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0547.jpg",
+      "sha256": "c0637cfc21146e1c7e9ae79ba4c2362ea5ae671036230cafeae35b327c64dfe2",
+      "source_path": "good/train/good/ok_0547.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0548.jpg",
+      "sha256": "cdd5dd0ed971349a524baf7eb86b92efaab0e1768d201577c1a42df0b6276abe",
+      "source_path": "good/train/good/ok_0548.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0549.jpg",
+      "sha256": "46c257966ac06a0428f02adcda147bb8f09ee5f376b3d6b6d2f0085a02cd192b",
+      "source_path": "good/train/good/ok_0549.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0550.jpg",
+      "sha256": "84266e099508b0cd9f656c2a971a6a8d1342be811ddac2454c5ffba0d4e8c3f8",
+      "source_path": "good/train/good/ok_0550.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0551.jpg",
+      "sha256": "80d9ae21bbe4b482f42f0a155d5e9d5c32c877f827ed5341584e22c8502534f6",
+      "source_path": "good/train/good/ok_0551.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0552.jpg",
+      "sha256": "205b75b31f7bbd5aa4160a8ab09e2d6826738dcaea71074540d25457ad515901",
+      "source_path": "good/train/good/ok_0552.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0553.jpg",
+      "sha256": "49ebc89e71029071287ce435765a7df69ffed663eb0aa4a3e50800144960bef3",
+      "source_path": "good/train/good/ok_0553.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0554.jpg",
+      "sha256": "b0b525fe7aa8cdbfbab6e13c9a226080d8e8b0a5113a2d61da2f98f6d788579f",
+      "source_path": "good/train/good/ok_0554.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0555.jpg",
+      "sha256": "df34c8b300641e99750bdf46e3eec47fa026cd24815af05dd7efd2cb3a61ef20",
+      "source_path": "good/train/good/ok_0555.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0556.jpg",
+      "sha256": "50146dbc60ea102d638a8861e33ac4783a8449f72e35ab027b348da0eeb03ade",
+      "source_path": "good/train/good/ok_0556.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0557.jpg",
+      "sha256": "8c42c0ff747f94df34904aeff205f35476b8e94c5fad85ef0df187cc645fb9c1",
+      "source_path": "good/train/good/ok_0557.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0558.jpg",
+      "sha256": "7e521975349cd08bc7cedfcf02264a24fba4cc750554654f1ed3780ab44cb7d1",
+      "source_path": "good/train/good/ok_0558.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0559.jpg",
+      "sha256": "efc2f21a0ed9b37cc6d3c012e81aa77396a5aa35cad289abc497ea2de0ae40ee",
+      "source_path": "good/train/good/ok_0559.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0560.jpg",
+      "sha256": "91206c7da85adb32ff105d36e4611b3928fb9f8ca0d8c404445084370363ea3f",
+      "source_path": "good/train/good/ok_0560.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0561.jpg",
+      "sha256": "58d3d0c4bb369ab3a72b87930fdaddd8dc3e3ef1d20b88d33eeab4708e78ca66",
+      "source_path": "good/train/good/ok_0561.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0562.jpg",
+      "sha256": "6290cb8e60d8c4a11537301a30a3b5592159f38b26e3bb73108435c879cf9167",
+      "source_path": "good/train/good/ok_0562.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0563.jpg",
+      "sha256": "c1534c11cf8201bcc35a64f43aaaba9454a8691efb44cc1cb650581b8d0e528d",
+      "source_path": "good/train/good/ok_0563.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0564.jpg",
+      "sha256": "6f33fdb25c5b077c377efc3b986e182c072b3a3660d83d98afd52958516de2c4",
+      "source_path": "good/train/good/ok_0564.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0565.jpg",
+      "sha256": "1b91feb514830e221ccba004696984e0483a97aeb0f8e67ca8084faa1540809f",
+      "source_path": "good/train/good/ok_0565.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0566.jpg",
+      "sha256": "0fd07e223fd9bc887816e06449d1a7a4bee4d6af4420201c0854af5f0704420d",
+      "source_path": "good/train/good/ok_0566.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0567.jpg",
+      "sha256": "e01dd9e8c91f9633887856c3d6e34e7bed753afd0ae9a5f00278b52d56ddfaa3",
+      "source_path": "good/train/good/ok_0567.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0568.jpg",
+      "sha256": "a278691f289593114c0c1c581826fa06e6bce064a5c8c6d5de62a3bac59d9761",
+      "source_path": "good/train/good/ok_0568.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0569.jpg",
+      "sha256": "981d5ce6004f956543f5b47bd4d6d10e798c7d3b657427716891190838e66775",
+      "source_path": "good/train/good/ok_0569.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0570.jpg",
+      "sha256": "2c9bc8b9f65313d65a6acc9b450eb8e50bacddbf7598ccce791bb4467b67ec16",
+      "source_path": "good/train/good/ok_0570.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0571.jpg",
+      "sha256": "2a88126752b0f71a670d453c1cc82cd57e974eb131c899127ce953c636006f8d",
+      "source_path": "good/train/good/ok_0571.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0572.jpg",
+      "sha256": "01f77542948dc96a56cc07db726a4c92ce0e36a44edc2ff1cbb5c32d813e2c26",
+      "source_path": "good/train/good/ok_0572.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0573.jpg",
+      "sha256": "a288690cb0062e3e3ce1b4533f2aff1cc33de751dde8a017be2a1f73f60a724c",
+      "source_path": "good/train/good/ok_0573.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0574.jpg",
+      "sha256": "c3b50d2f820a684e5584febb9f2cdf4bceaf4833e02466557e7ec968636b733b",
+      "source_path": "good/train/good/ok_0574.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0575.jpg",
+      "sha256": "9320b03ca2b2ad5dc45014f6ce5489d020669b4bf5a443ae2fd5d0610d3968d8",
+      "source_path": "good/train/good/ok_0575.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0576.jpg",
+      "sha256": "926cedc42cbc55b08688a8cf7847d414d56e46bfbbdba8c13b1ce6e3fe885b02",
+      "source_path": "good/train/good/ok_0576.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0577.jpg",
+      "sha256": "062c661120edb7c0ca530a50c62f225a8a30697b35ecfc6e747cd0a257ee1fb6",
+      "source_path": "good/train/good/ok_0577.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0578.jpg",
+      "sha256": "455d2b3379d1c652ed850b7f6e1f3210da24ef443689957a12f1ab13d0d2fa58",
+      "source_path": "good/train/good/ok_0578.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0579.jpg",
+      "sha256": "6d0e10ed71d843341e4405d2866dcebdb068db87b1b417559b4399a655a13ac7",
+      "source_path": "good/train/good/ok_0579.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0580.jpg",
+      "sha256": "e488551cccc1811e345029cc32a3c6a5f619c0d42adff069e560668274fc29f0",
+      "source_path": "good/train/good/ok_0580.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0581.jpg",
+      "sha256": "4a19a85996b165054dbe40c8604421924251c06f2957ffd7f74f268c7b7d9ab7",
+      "source_path": "good/train/good/ok_0581.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0582.jpg",
+      "sha256": "4e726ac78382b78b30b02f9b0afef5cddf21a361951a9248be755ace019287f0",
+      "source_path": "good/train/good/ok_0582.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0583.jpg",
+      "sha256": "7600795f0109a7fbf022ecfd48cac2a3329084cfb5c90153b9914a915c5a4891",
+      "source_path": "good/train/good/ok_0583.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0584.jpg",
+      "sha256": "50a64213c8326caa690f4e146e8174e96cd8f860994a8064bc259b1952adba99",
+      "source_path": "good/train/good/ok_0584.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0585.jpg",
+      "sha256": "ee597cf38679bf0292d2f00afadb49d6adfa3ea8299d375a01d60cb74cc81ea8",
+      "source_path": "good/train/good/ok_0585.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0586.jpg",
+      "sha256": "14cb557af37ae09a6fdc6cf6308c317f72e8624f90b950a88f36906ff82a2bcf",
+      "source_path": "good/train/good/ok_0586.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0587.jpg",
+      "sha256": "65d085db16896eef53a8b8cac3d48c9abe70923488c92aa423f77ebdff8e9a5e",
+      "source_path": "good/train/good/ok_0587.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0588.jpg",
+      "sha256": "3449e2bb54ca4edddbeabdf73b95c947a19e925dd6f845b85490b448922e3e07",
+      "source_path": "good/train/good/ok_0588.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0589.jpg",
+      "sha256": "51c9ea5100f43f2da1500354577fa808cec1715752021485065eba082b2c4c4a",
+      "source_path": "good/train/good/ok_0589.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0590.jpg",
+      "sha256": "af6e818c4a1f2c5dd667b6cda63efc727679a56d63059e0aac3b050d5bd67ccd",
+      "source_path": "good/train/good/ok_0590.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0591.jpg",
+      "sha256": "1a6f59dfa7ee4cac97c2fa2063213a4ab4fdec225abfd368d936701c5ed20a2b",
+      "source_path": "good/train/good/ok_0591.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0592.jpg",
+      "sha256": "e22cd9fc57500083d1f0245066963449ae4c7fa0bd0f7b577e0ccf2d58187611",
+      "source_path": "good/train/good/ok_0592.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0593.jpg",
+      "sha256": "d920e75a87b433840d44b652b38d2271d301e80d1970b3f8739f942f9ea2f23e",
+      "source_path": "good/train/good/ok_0593.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0594.jpg",
+      "sha256": "e269708ca288c482bcaa93257d6ea6df928743c67d66cfc9b4da0e46c05e8e18",
+      "source_path": "good/train/good/ok_0594.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0595.jpg",
+      "sha256": "1397b15d4b2fc980a3b9bfeca1cd4cd8eea74dd3e1cbf5767aa8e5b0592689a4",
+      "source_path": "good/train/good/ok_0595.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0596.jpg",
+      "sha256": "d3e8430d6056e2d7d581dd683abc791e3740e2c157d5b0b4a823b486d0fa968a",
+      "source_path": "good/train/good/ok_0596.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0597.jpg",
+      "sha256": "207bf54038c5d916fa9d27c29bd90a15f53a8800500c2210ca1d74cf3fdc70d9",
+      "source_path": "good/train/good/ok_0597.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0598.jpg",
+      "sha256": "7c86808cfc58dd92f5f2157078d7ea90a220fc750c8e5551d4fac08d4f462b6e",
+      "source_path": "good/train/good/ok_0598.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0599.jpg",
+      "sha256": "27c4e0294caf9e101a8c14bd79046d963294b7f29a9559045cd594795910bde5",
+      "source_path": "good/train/good/ok_0599.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0600.jpg",
+      "sha256": "7a8d9cb4b6955c30cbc2eeae176503798e037dc9713c16334b492f134b697ebe",
+      "source_path": "good/train/good/ok_0600.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0601.jpg",
+      "sha256": "67b27d20dabb4c4ae8b61fbbd128f4b4179867af71a979e96dbcb79627fc6543",
+      "source_path": "good/train/good/ok_0601.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0602.jpg",
+      "sha256": "b4875a0e69e04ad9e297bcbcb348d6a89e7821e599d85a0d04357ae801491637",
+      "source_path": "good/train/good/ok_0602.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0603.jpg",
+      "sha256": "4562e5306c537b6514fb50c816fc712c5f90cdcfa5a2a54bf5655a3ca63727db",
+      "source_path": "good/train/good/ok_0603.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0604.jpg",
+      "sha256": "4f5d62ed982bf166d061a1373392b64504ce8bda355f332fa8d0f904721bdbe2",
+      "source_path": "good/train/good/ok_0604.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0605.jpg",
+      "sha256": "1bff226e9e8bd21915831c1bb4a1708cc153ab825bad9cdc3cba65fec6334b2c",
+      "source_path": "good/train/good/ok_0605.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0606.jpg",
+      "sha256": "22c69b9530b7f08696676bda18ed7d33836b1f02a2568a45635063422d928c6f",
+      "source_path": "good/train/good/ok_0606.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0607.jpg",
+      "sha256": "178dd400a7de3b310700d1a33ae1cbe6fa12d5c52489e02b964d637333912819",
+      "source_path": "good/train/good/ok_0607.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0608.jpg",
+      "sha256": "f3e32700b15d1f9244bd53cad925d52c056fd62082f374cb8396209902acfaa2",
+      "source_path": "good/train/good/ok_0608.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0609.jpg",
+      "sha256": "9db426f84ba9374fc9aa969c3dc5360cbefc7904ec9188b6a76a795034134703",
+      "source_path": "good/train/good/ok_0609.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0610.jpg",
+      "sha256": "b491a34cb042bed42c43bc6cebf767b325e657ab33d0e83ef54d3e5fad56d5ed",
+      "source_path": "good/train/good/ok_0610.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0611.jpg",
+      "sha256": "a16cab2472fb93670c37b59266c3e8a73a9f3c1b31c899ee520b2aa445dfacb0",
+      "source_path": "good/train/good/ok_0611.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0612.jpg",
+      "sha256": "d2417f107a98f9e6e7610a140d17e443b53a84a026bfb0801720a947f7d20648",
+      "source_path": "good/train/good/ok_0612.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0613.jpg",
+      "sha256": "cd6dd13664a4c712fcc5584e3d4863cbeb57a26a01983c3c90a616ac96a21b40",
+      "source_path": "good/train/good/ok_0613.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0614.jpg",
+      "sha256": "c91b652cd85db55606b0e6c1bf076a3a5167efae4c0e9d0c0ed26d1150772c13",
+      "source_path": "good/train/good/ok_0614.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0615.jpg",
+      "sha256": "7378a9d855880299af6a714f9f33703de71afeaf8db0ff2126f210c93fe7de70",
+      "source_path": "good/train/good/ok_0615.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0616.jpg",
+      "sha256": "65df5ab1990b272724909fe8bbbc7b068b24fd1daa9965bee53fa9522ff46cfd",
+      "source_path": "good/train/good/ok_0616.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0617.jpg",
+      "sha256": "1b0d13df50e2c777c23038c9bb38df6dfa156a7ef0ca65e65c44de693a6dc417",
+      "source_path": "good/train/good/ok_0617.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0618.jpg",
+      "sha256": "ad2ce1321bed3bb79e5751c274c98a0a812c8f59245f591431155a0f45ee0b16",
+      "source_path": "good/train/good/ok_0618.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0619.jpg",
+      "sha256": "f047b48dc85158f4b30bed33bb1a2175dd53a002ea0b83c409d210078e22bc23",
+      "source_path": "good/train/good/ok_0619.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0620.jpg",
+      "sha256": "e0c9705cc2b6ae614d9d0c06e7a12c607e2468473269c338ca1b93f850c003c2",
+      "source_path": "good/train/good/ok_0620.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0621.jpg",
+      "sha256": "8727ada5984cd92da776229acbc49f9d7c36c8b4fd8acbca7330480795acb663",
+      "source_path": "good/train/good/ok_0621.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0622.jpg",
+      "sha256": "626ea7499121f1189b540facd38d7dfb30dea32b9eced69e90ded59c6b6a9abb",
+      "source_path": "good/train/good/ok_0622.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0623.jpg",
+      "sha256": "fe565a7e35f4437db50327a3af1949a12ab2cc8a00607f1e524e47dc62d27ed8",
+      "source_path": "good/train/good/ok_0623.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0624.jpg",
+      "sha256": "bcebf61b1fe326d21a0d10c371e0bcf2016bb8f175acc517e1020148e9aa1802",
+      "source_path": "good/train/good/ok_0624.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0625.jpg",
+      "sha256": "70e9f15a45b96bc1e969cb8697ae15bfa8d58814cc7532a3da8242ecbae50b91",
+      "source_path": "good/train/good/ok_0625.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0626.jpg",
+      "sha256": "9fa569c2a3ecefaaed0f8a46e75ecbc4bcc6ef515652afad89976297e3a6bbf0",
+      "source_path": "good/train/good/ok_0626.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0627.jpg",
+      "sha256": "806ece229cf0aaee617edd9808bca4b40a32fdd6dcb19bf0542c905110ed53ce",
+      "source_path": "good/train/good/ok_0627.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0628.jpg",
+      "sha256": "e8c79d7523cbb82e4102ad0075d4aa58bd50c1380b85e1c868a362dbfcfcca97",
+      "source_path": "good/train/good/ok_0628.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0629.jpg",
+      "sha256": "2cc604f7fbf4e112c757d9f4cc1c4f02d94b6a888736ef7b89c11eff41f7600a",
+      "source_path": "good/train/good/ok_0629.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0630.jpg",
+      "sha256": "de60e9055438a643f064a450308f8fb876e9e09d547573bff7448e997945e579",
+      "source_path": "good/train/good/ok_0630.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0631.jpg",
+      "sha256": "83e59ff59632848584ba45f33a3d3ad0399d5f31f8540afd52214b544048a9a5",
+      "source_path": "good/train/good/ok_0631.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0632.jpg",
+      "sha256": "6da4820d4401c9519c1260b7a5b0ea11176fc12b40c90bcee29ac9107a3f5fd6",
+      "source_path": "good/train/good/ok_0632.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0633.jpg",
+      "sha256": "78e4f18b67ad59278605c48e3ea8d2e6306eb04ab92b1fce68e486a9fb8eb9cf",
+      "source_path": "good/train/good/ok_0633.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0634.jpg",
+      "sha256": "05fea1607a4c268a58ec4a80029e0ae5cabb3c664825ce00fe6adaa3d45623f7",
+      "source_path": "good/train/good/ok_0634.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0635.jpg",
+      "sha256": "1412a3bb313d77d922ba54d50d0f90dec5d19575f2ecd5b009744fa3016e4012",
+      "source_path": "good/train/good/ok_0635.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0636.jpg",
+      "sha256": "f9d1da414f4ab70f2ee19b143725e017a7bf85bd62674bfbbb3b27f1518f71e4",
+      "source_path": "good/train/good/ok_0636.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0637.jpg",
+      "sha256": "fb44e11f469b411be0ffcb444fff1034f8463bbedd844f91b966a54df96bea1b",
+      "source_path": "good/train/good/ok_0637.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0638.jpg",
+      "sha256": "f08d5345a93bd703c5996a5693591f0b410b968859dd8a707d43c88b9ea42a15",
+      "source_path": "good/train/good/ok_0638.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0639.jpg",
+      "sha256": "8f5abc363bc5199274817be3cea5671ac9543ee815e976b2dac775d152ff8cca",
+      "source_path": "good/train/good/ok_0639.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0640.jpg",
+      "sha256": "c67a7d081f91ab893c2cceddea299f16158d315d13d4ff554396e9c7053da029",
+      "source_path": "good/train/good/ok_0640.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0641.jpg",
+      "sha256": "c28101492e8052e2d2f379608c12adfe0bc620136609625b415eb55650ad525b",
+      "source_path": "good/train/good/ok_0641.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0642.jpg",
+      "sha256": "5943022f64fa004135d601b2d0911a8da340b85392cec53ab4c287f1b3ac8019",
+      "source_path": "good/train/good/ok_0642.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0643.jpg",
+      "sha256": "a2ca366c1e632c2aa7809c2d0966fba5d8c4ed0965940dde5c45a19e711b8fdd",
+      "source_path": "good/train/good/ok_0643.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0644.jpg",
+      "sha256": "f8d7f4de131844be06d3505ec6a1ad239be06353e078ead6688eecc67b94219a",
+      "source_path": "good/train/good/ok_0644.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0645.jpg",
+      "sha256": "8d67c0ba0e5d695a50bd15e958599bab9f9366a377cda595cbef9717d57ff31d",
+      "source_path": "good/train/good/ok_0645.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0646.jpg",
+      "sha256": "4e6022acd3b07155fc73ce94cd68fda9c2d96e49b694c0157d72242673241c45",
+      "source_path": "good/train/good/ok_0646.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0647.jpg",
+      "sha256": "1e6a456be000cbef3efde76c51ae5ef16c3f7183e707371a2677c6e1650bdbf4",
+      "source_path": "good/train/good/ok_0647.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0648.jpg",
+      "sha256": "9dbe57f3eae0ae8544ffcaeea863fd1b5d097832a4e8d8c38b853fce1684a759",
+      "source_path": "good/train/good/ok_0648.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0649.jpg",
+      "sha256": "f96ef3d880da92a81cf53f25abd2c9b12fcc4073582303872d883c5c009e56e5",
+      "source_path": "good/train/good/ok_0649.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0650.jpg",
+      "sha256": "439e61a796d6fd63b787c128d649f746683e8c71fd025051b6dcab6c1efcd90e",
+      "source_path": "good/train/good/ok_0650.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0651.jpg",
+      "sha256": "e4156d4cc9d289521c813a7bf943085dda669db23245aa7ad57ef4ee16a2c5ab",
+      "source_path": "good/train/good/ok_0651.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0652.jpg",
+      "sha256": "c446ba7c413aef45fc6d5b12971a3a287d3bd0438460bf687273d678201e0776",
+      "source_path": "good/train/good/ok_0652.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0653.jpg",
+      "sha256": "a0a42a08940d2931da7d485d9da193ed9700d4f6177172bc7c1bad6b2f9ece72",
+      "source_path": "good/train/good/ok_0653.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0654.jpg",
+      "sha256": "a03f7f2a72fb4842a6ae1444ff22a42c174328d25e8daffe5df0094bc94025ba",
+      "source_path": "good/train/good/ok_0654.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0655.jpg",
+      "sha256": "8a3b95a7a1b756487164d44c320edefbe487ced2a99d603dbb42ebfd5afc2be5",
+      "source_path": "good/train/good/ok_0655.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0656.jpg",
+      "sha256": "c23cdba0bce12e7195f05a1ec8b2f9a751eb87d54aae3fce1bd6b09aa9d2d9e2",
+      "source_path": "good/train/good/ok_0656.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0657.jpg",
+      "sha256": "7c110ecb5ce1f6dfeebcbc3184e3117c1925c47ab3bf3a42504cd90ec201902d",
+      "source_path": "good/train/good/ok_0657.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0658.jpg",
+      "sha256": "0189d38cbb7b1321c0803c944c7bb45f964d30c7f70c4cede0d82a07bba76f37",
+      "source_path": "good/train/good/ok_0658.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0659.jpg",
+      "sha256": "0d148620c387324260161b91c086f0dac32beb3c6e69105d0557e5e30309416d",
+      "source_path": "good/train/good/ok_0659.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0660.jpg",
+      "sha256": "60ac642f1a201b61fce26305d4f08299cce454436a04d760199d962b690f788a",
+      "source_path": "good/train/good/ok_0660.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0661.jpg",
+      "sha256": "386e9e01bd566d38a198fa578cf53dcf6bfaa008f19b7096e89f938c4648d2d7",
+      "source_path": "good/train/good/ok_0661.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0662.jpg",
+      "sha256": "e49cd83108915228a352658903ccffe877c9ca14a24ab6b0e0239f337d089f6e",
+      "source_path": "good/train/good/ok_0662.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0663.jpg",
+      "sha256": "c976da949f954b2676d501ba2f3c60416144b7e846ba4c7c1ce2f2b73100774e",
+      "source_path": "good/train/good/ok_0663.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0664.jpg",
+      "sha256": "b5cc34fa37e536e022097d2f24359b2181b6823f35ccc90577316f1be845c2dd",
+      "source_path": "good/train/good/ok_0664.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0665.jpg",
+      "sha256": "298f00465a1d1d821e093791836fffc6241ac7388b3d32a18b8890658a109bc3",
+      "source_path": "good/train/good/ok_0665.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0666.jpg",
+      "sha256": "f4976c30529b9cb659895b5fb46fdc86091750d0a3441ef60f0c8fde6507dee7",
+      "source_path": "good/train/good/ok_0666.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0667.jpg",
+      "sha256": "8a02fca5dacbf605aa8c7f8657c54eb924eede7aa9d36959fd68b71a3f6e5454",
+      "source_path": "good/train/good/ok_0667.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0668.jpg",
+      "sha256": "e61285f288676d23a8ab8d1e57dd1e6725d571c0d36b98f50728c94c2636476b",
+      "source_path": "good/train/good/ok_0668.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0669.jpg",
+      "sha256": "646a395ca194687692468dd3f4fc7861fa5d174df6940b66b630c34581f895a0",
+      "source_path": "good/train/good/ok_0669.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0670.jpg",
+      "sha256": "acfeb94a3311cba0f4d1ffcb09b4a387c7805c6184700b01638893608c9962e3",
+      "source_path": "good/train/good/ok_0670.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0671.jpg",
+      "sha256": "01700738cfe6bc412e33aa672ec60dffd643ed0d807af68a6e90f2b38a70b997",
+      "source_path": "good/train/good/ok_0671.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0672.jpg",
+      "sha256": "051ae578c6818ffd0e5d18e423ced1e1e35c7f4d53c073b1bfecff532c259a38",
+      "source_path": "good/train/good/ok_0672.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0673.jpg",
+      "sha256": "397b1cc7b24aefc86196b34f8cf1437fb8b9da164b5340a80f10f76038904289",
+      "source_path": "good/train/good/ok_0673.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0674.jpg",
+      "sha256": "3e9eaa638ac358c45061fefb88771d92c93844ddcb8ccdab13a86fc8aa4142c2",
+      "source_path": "good/train/good/ok_0674.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0675.jpg",
+      "sha256": "514829d605a7099dda8e3e6aa7f84c7f93552bf47d513371eba6ea28ea16590a",
+      "source_path": "good/train/good/ok_0675.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0676.jpg",
+      "sha256": "edfc2732d5d88b588d99da12d4dabef44d029e1f488940f2d401ed138274a911",
+      "source_path": "good/train/good/ok_0676.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0677.jpg",
+      "sha256": "7eea50322c2e12107acf60a2afe9d5b8e1abf0bdd4b4d5fe6b9b9bd06ee2c378",
+      "source_path": "good/train/good/ok_0677.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0678.jpg",
+      "sha256": "9f4db3d26fc635c7e6d9298376626713c924f8334370ee10798bb29bcbe3a191",
+      "source_path": "good/train/good/ok_0678.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0679.jpg",
+      "sha256": "30dd2c40511cb6cc0863fb65521055a92d139a22522565ed7a5141fd2f21a11d",
+      "source_path": "good/train/good/ok_0679.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0680.jpg",
+      "sha256": "e06592f1ecdec38c0719c8920ec5110bfb1ce815291d45f98f1406d8d435265f",
+      "source_path": "good/train/good/ok_0680.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0681.jpg",
+      "sha256": "e35c9d02e8ace44322f03a04c7bb96e62d2caf214525ceb718f5ba0a8c6f14ed",
+      "source_path": "good/train/good/ok_0681.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0682.jpg",
+      "sha256": "4d02061e276215db7ae008181c27f691ee754265df7b65ee85f77a320b4f86f9",
+      "source_path": "good/train/good/ok_0682.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0683.jpg",
+      "sha256": "c193eb6806f72b5e618e18e3614bd56d56ce80cba5384661010e1d9cfef81750",
+      "source_path": "good/train/good/ok_0683.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0684.jpg",
+      "sha256": "4ce083a5f28ad9efb99e87f6295b54219a4d33a7ea3248846534821864d9ada1",
+      "source_path": "good/train/good/ok_0684.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0685.jpg",
+      "sha256": "1d7f0cfc7fb17d10b0d06a3407876ed4f6b672c24477e84b1dc3d0a6e8475f26",
+      "source_path": "good/train/good/ok_0685.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0686.jpg",
+      "sha256": "0b297be32216dc8a376891a0c9b51f97d89b441e88605e0cf598989629d20378",
+      "source_path": "good/train/good/ok_0686.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0687.jpg",
+      "sha256": "92728a397479578e47cafc6f936e9f80bbffdba400e1b85eb98cb3a2ced54616",
+      "source_path": "good/train/good/ok_0687.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0688.jpg",
+      "sha256": "6e286748422f12ec143e1b30f6fd4d38224a241aaa45f22761391346dff6cddb",
+      "source_path": "good/train/good/ok_0688.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0689.jpg",
+      "sha256": "133af6e8949d919abc2f55dbc1d0b3db398cb934c72e62de571dddf29ac57a95",
+      "source_path": "good/train/good/ok_0689.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0690.jpg",
+      "sha256": "815931d5174c4944c431c1202db4643dd51fa100d896c34c2e0092db49fb6212",
+      "source_path": "good/train/good/ok_0690.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0691.jpg",
+      "sha256": "ee756631a7e52890b837e060399719e8df0a09c499fb1d8c880bfdc11ccf3e7d",
+      "source_path": "good/train/good/ok_0691.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0692.jpg",
+      "sha256": "83b7da0c41ec8cb7771f42d90ce28d0f7158be5a6c4671e5e35b3b271e02fe72",
+      "source_path": "good/train/good/ok_0692.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0693.jpg",
+      "sha256": "953b4674d71509b20b6c27727495176c4b3a96a8642c89c3915cba947bc2c61c",
+      "source_path": "good/train/good/ok_0693.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0694.jpg",
+      "sha256": "6e00f27adfb553df18747c9cba8b1835bebde0750b7bf288e653322cafaed543",
+      "source_path": "good/train/good/ok_0694.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0695.jpg",
+      "sha256": "a251fdd472db93a18e152fa68cf6f9db22ec257d29243610cfbd0bc4351b8774",
+      "source_path": "good/train/good/ok_0695.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0696.jpg",
+      "sha256": "715b465c6a2ee3efa98ef59ab57d031ede8201f3c109ec3cbd1dae784d8da0e6",
+      "source_path": "good/train/good/ok_0696.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0697.jpg",
+      "sha256": "33ba5da299dd4ea5e588517297878fa5328f3405c907f77698b9fa843f763e64",
+      "source_path": "good/train/good/ok_0697.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0698.jpg",
+      "sha256": "21aa27002200828314a4ad7b1b07a326eed31abe53d2088a658d416f954f31cf",
+      "source_path": "good/train/good/ok_0698.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0699.jpg",
+      "sha256": "26a64ca70a2aa52797191f8cd92b55a96efff30f078a78e362ba99a2f65de9f5",
+      "source_path": "good/train/good/ok_0699.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0700.jpg",
+      "sha256": "fec3c2e2082872fb7752b637dfd860a133ca20981ffb5d0d9a306144c45846b6",
+      "source_path": "good/train/good/ok_0700.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0701.jpg",
+      "sha256": "37ffde466b0fb4766537620c2463e2ade0ba171e8242142b07978cb44d180f1a",
+      "source_path": "good/train/good/ok_0701.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0702.jpg",
+      "sha256": "f83ee4b494e7d47a95976c222f1f75c6e290651c79e145a0ebac7cec5932e4b4",
+      "source_path": "good/train/good/ok_0702.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0703.jpg",
+      "sha256": "ebca22de563001b305ffb8b83d9618c15191dfaf643eaa2cb4e989f6ab551577",
+      "source_path": "good/train/good/ok_0703.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0704.jpg",
+      "sha256": "7ca53cde2fe2b57c0d9345c5632e37c52c8caa184a7b5bef44db6a7e8640a24b",
+      "source_path": "good/train/good/ok_0704.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0705.jpg",
+      "sha256": "11ce0a4f1223076ce49b987cde13807da666e8cbf6bf4ebd7347cfff5be7edd1",
+      "source_path": "good/train/good/ok_0705.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0706.jpg",
+      "sha256": "9513c8d367189e86f3d1b2a7c5b58c5aa2dc0dd7ad8930cd2cfffee5978db2f9",
+      "source_path": "good/train/good/ok_0706.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0707.jpg",
+      "sha256": "3f210cd7fe7f877db3155e217878ca99edbc5660ec54388f2d977c04a524ce79",
+      "source_path": "good/train/good/ok_0707.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0708.jpg",
+      "sha256": "a643d1e504976f0d95bd849027ba5a12ab0c191d6d7343d1e5cefb92e17e02bc",
+      "source_path": "good/train/good/ok_0708.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0709.jpg",
+      "sha256": "73e808929f28dc8a3592ef695a1c988dddd7f3d95011fb7e4ad018619081350c",
+      "source_path": "good/train/good/ok_0709.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0710.jpg",
+      "sha256": "18d6936dc661525836d0d11cbe4c9c0a6ff80e1241eafabf266284ab04c89cbc",
+      "source_path": "good/train/good/ok_0710.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0711.jpg",
+      "sha256": "36c164d6140f70e90c6523b3e06065ad107ada1c0eef847a1cb31ad9703ee6c3",
+      "source_path": "good/train/good/ok_0711.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0712.jpg",
+      "sha256": "a0c9bad88776ef1b0fc7697d535809ff428b9534229c05e162cb9ae20abb4643",
+      "source_path": "good/train/good/ok_0712.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0713.jpg",
+      "sha256": "1604e5be49f13053a69ace29582dbbaf8c3905552752cec315832c3977842252",
+      "source_path": "good/train/good/ok_0713.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0714.jpg",
+      "sha256": "e77c6f07bc6ac469d15291eef723b99fcbc6dbdd8c4d962516069f2957e49fa0",
+      "source_path": "good/train/good/ok_0714.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0715.jpg",
+      "sha256": "e0aa0c491edbbdc25cd77f1f5f3011df29b609b1f00d3b5d4f16586e0700d365",
+      "source_path": "good/train/good/ok_0715.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0716.jpg",
+      "sha256": "3c578e40cf65656f57b671c606039eac495495b970c996a6145c3af291769344",
+      "source_path": "good/train/good/ok_0716.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0717.jpg",
+      "sha256": "f10008ec6c4c65c663fd3a87b115bee01b1262143b06540401c75bd7dee3b6b0",
+      "source_path": "good/train/good/ok_0717.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0718.jpg",
+      "sha256": "eb3c86d5ecd126dff5445ce6f3377a4f9292628c4fbf16951e54d32030b0b4d5",
+      "source_path": "good/train/good/ok_0718.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0719.jpg",
+      "sha256": "3867bc885382e85c3df6ac62a015b57670928be70fdf776961ea62bd0ae6cf62",
+      "source_path": "good/train/good/ok_0719.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0720.jpg",
+      "sha256": "c573c969befa4ed0782fc27aceb8bf5cdea194369c49d3ec7d1a5130d199042d",
+      "source_path": "good/train/good/ok_0720.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0721.jpg",
+      "sha256": "1618508bd19262cba6195b600eb15576190d0ab6538b589a205f6f5664b9237d",
+      "source_path": "good/train/good/ok_0721.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0722.jpg",
+      "sha256": "11a59460eb46eca556dbc8a24ddada4e9488540c18c942fd62df365efa6e2712",
+      "source_path": "good/train/good/ok_0722.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0723.jpg",
+      "sha256": "41bb143e791f4fc7645c311832ad96c8b8b35e7ea273e216c978d00f2250d5bb",
+      "source_path": "good/train/good/ok_0723.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0724.jpg",
+      "sha256": "325d3aa363ecfcf597babccd2f4661343d611efde943c4555e586dcfa46f9b1f",
+      "source_path": "good/train/good/ok_0724.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0725.jpg",
+      "sha256": "db346d52d5ccbadaae59c06a5841ffccc25107e3e1ff19e507e7baebd3c15ac8",
+      "source_path": "good/train/good/ok_0725.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0726.jpg",
+      "sha256": "44659b22f6fb452a02b72773f766475f9da3c076d26e3d2e1059f88c41cbf14e",
+      "source_path": "good/train/good/ok_0726.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0727.jpg",
+      "sha256": "5c9e6df92e39f2915ab256a48508c04b146a0ad7387b18444c266ebdc3b16f72",
+      "source_path": "good/train/good/ok_0727.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0728.jpg",
+      "sha256": "dde160ff76602eb636b5a51f25a08def31535a1f02dda834a1386bbcea5d1e5c",
+      "source_path": "good/train/good/ok_0728.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0729.jpg",
+      "sha256": "73d2ec7ec68cd128a30f138391575f4c5dd8189b01170e3ed210eb7a87997874",
+      "source_path": "good/train/good/ok_0729.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0730.jpg",
+      "sha256": "e3c641912a9c21e073ecc2a414645e8b63f9adbca4fdfa9a7fd9bd8a2511e793",
+      "source_path": "good/train/good/ok_0730.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0731.jpg",
+      "sha256": "875a16fd2c498446ec0032c8f23256ab903c238b378e785912c3a09c73fc0fe9",
+      "source_path": "good/train/good/ok_0731.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0732.jpg",
+      "sha256": "4de928490dc7c50ba09efa9d93e8cb0e32f1fa9bc2263b51ef60d22d76f858f8",
+      "source_path": "good/train/good/ok_0732.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0733.jpg",
+      "sha256": "f3a3c405ff6cf5c82927c0782702df5df7ca8c2aaa669d71f87b70ed2639e82b",
+      "source_path": "good/train/good/ok_0733.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0734.jpg",
+      "sha256": "9324bd035873cadfd288631bcf9160037e57fb379248b5ad8747e51a932f1ffd",
+      "source_path": "good/train/good/ok_0734.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0735.jpg",
+      "sha256": "9bb07f6683396e0c0f3684569b1a248e6a73304c4d5079a41c722a21406c1263",
+      "source_path": "good/train/good/ok_0735.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0736.jpg",
+      "sha256": "f322c51b2a46e1a2c2342c61b9cc87c6b1daa6a51c7939621fe46cc6d3d34374",
+      "source_path": "good/train/good/ok_0736.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0737.jpg",
+      "sha256": "367960f1eb5c69ad2f6dec01cd95b05ab127454dc197b511f81e74f3b471e485",
+      "source_path": "good/train/good/ok_0737.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0738.jpg",
+      "sha256": "af2039fbaf3c4ac0470529826975c9687f1e17dd31b24619a0e89c7c3e983363",
+      "source_path": "good/train/good/ok_0738.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0739.jpg",
+      "sha256": "90b977f5ef3a666907fdd0ebeb6095e2b8b0c1b434b746253031437802f54b30",
+      "source_path": "good/train/good/ok_0739.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0740.jpg",
+      "sha256": "9414615057bd78497ba30e65e703c07e85a255f6cb485bb79786d7a6cc2d7995",
+      "source_path": "good/train/good/ok_0740.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0741.jpg",
+      "sha256": "7aff58981488ef706429909a40998a622fde710c52893695fdb9175ca3528610",
+      "source_path": "good/train/good/ok_0741.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0742.jpg",
+      "sha256": "3df00778f52f17eb3f7dbfe987d90419b7c2d43cd78f76058e66360b7b95de93",
+      "source_path": "good/train/good/ok_0742.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0743.jpg",
+      "sha256": "2dcb9b89101d7f2b8fdd0ed8c38946f2f29a91f2235bdbdb506acc757ee5af0d",
+      "source_path": "good/train/good/ok_0743.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0744.jpg",
+      "sha256": "27c4a0d297dc249cee099a89755a342f4aba285b6c1cfdf48c48fea960e259f4",
+      "source_path": "good/train/good/ok_0744.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0745.jpg",
+      "sha256": "d6ce1f25d6b5fb44ff6563d5afd1e682d601d108fd7d2d5d28a7abed01df0254",
+      "source_path": "good/train/good/ok_0745.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0746.jpg",
+      "sha256": "2ca235076f730c1cba9cb790e1cb755b90d9d82714dc2edbdab65fc24f289f00",
+      "source_path": "good/train/good/ok_0746.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0747.jpg",
+      "sha256": "3c9b778ec37caba9a12dd2b8e77b6d0921d41763d3458f0dc34f3b6fd6321ff4",
+      "source_path": "good/train/good/ok_0747.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0748.jpg",
+      "sha256": "60a632fe977f468481e478382db2cdef71b372c4a062bc22227f659a43cbd3e9",
+      "source_path": "good/train/good/ok_0748.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0749.jpg",
+      "sha256": "b1df912fe46bc14b6ba0ca3aab6705385d6a999786a9e5e07a30b0c2b464b04a",
+      "source_path": "good/train/good/ok_0749.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0750.jpg",
+      "sha256": "bd1bd72c05490468fbb25fabfdbdeb6fa5a6632e6719b5369ed1fa04323502ec",
+      "source_path": "good/train/good/ok_0750.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0751.jpg",
+      "sha256": "2d0eff7903faf6b13492d1c0cbd4aec33e1623f0678cd01f76324c0ccf298879",
+      "source_path": "good/train/good/ok_0751.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0752.jpg",
+      "sha256": "a5687640eebb28e91eab3ff4c8d7fec576ccdfb4c96376da29c6471568d3ac94",
+      "source_path": "good/train/good/ok_0752.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0753.jpg",
+      "sha256": "70027449bb64e6d49edf68733832798a22a0e95f3e0e5a03bb55b157cd71bfe6",
+      "source_path": "good/train/good/ok_0753.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0754.jpg",
+      "sha256": "e2761a1f8d6b6443243ba91bb17b21e852401abd48785693da12cd4e70edf536",
+      "source_path": "good/train/good/ok_0754.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0755.jpg",
+      "sha256": "625ab0375d003691967ece2832a456ad7524ff5c432d0ad75618f4b745d9c383",
+      "source_path": "good/train/good/ok_0755.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0756.jpg",
+      "sha256": "d9b727ee8cfc2bab953b37d0f58a4af266e0b637e0d2a5f38113faab4d679885",
+      "source_path": "good/train/good/ok_0756.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0757.jpg",
+      "sha256": "5fd914b0e6a051e4ad704f23d7f13b50ab5102553ad48cced501bd1c94f56e4e",
+      "source_path": "good/train/good/ok_0757.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0758.jpg",
+      "sha256": "43de8dafeac3735f6e38951f885c5d54fadec089e87bd5da6aac0c905b1debba",
+      "source_path": "good/train/good/ok_0758.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0759.jpg",
+      "sha256": "4c00a5ad5b124d3772f2e58bf6daf9b6b9e371813655e48c80c8dd89f425cd81",
+      "source_path": "good/train/good/ok_0759.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0760.jpg",
+      "sha256": "8b4e50f262b4e03f3baf1b52f448fb00c0e0bd16cb1b3e3241df42b95b383a68",
+      "source_path": "good/train/good/ok_0760.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0761.jpg",
+      "sha256": "c68816cf4c4a6c053deef67e3a820140b7c44272b360a78af6fd030c0881f184",
+      "source_path": "good/train/good/ok_0761.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0762.jpg",
+      "sha256": "28852ea9a574db9072124bce9146f93716ed4dfb89c03a84735804548109925c",
+      "source_path": "good/train/good/ok_0762.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0763.jpg",
+      "sha256": "5746ecbe87b25d66beef684c05a9820a83f08c945b23530bd9a107ba52bfd465",
+      "source_path": "good/train/good/ok_0763.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0764.jpg",
+      "sha256": "139768ef573aaabc729f22d188f0a4febff7a3c7a623a5a6f369222de88b9d53",
+      "source_path": "good/train/good/ok_0764.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0765.jpg",
+      "sha256": "0f39360b0a463a537edde528335e72ee1f81cb9cad4202892ce39defb4d19848",
+      "source_path": "good/train/good/ok_0765.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0766.jpg",
+      "sha256": "fa8fc86f470dac4e3765df155d9d2fd5a9a7407794a70352861b8f362202eec7",
+      "source_path": "good/train/good/ok_0766.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0767.jpg",
+      "sha256": "522f6c3dcedab8bc4ccd06da15c120308e4f8adf5a960da5f042224bc2074447",
+      "source_path": "good/train/good/ok_0767.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0768.jpg",
+      "sha256": "00ea1bfb7fbab3698b20b497384301d12dee44579cc5334ac0874246bce13445",
+      "source_path": "good/train/good/ok_0768.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0769.jpg",
+      "sha256": "045a1bc7d4097eacf42957af63379cd22f974052e9c292619c11b5a7f69573bd",
+      "source_path": "good/train/good/ok_0769.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0770.jpg",
+      "sha256": "72647e5462d0d575bfeaef3e1072327e7c2466ca94db60971c74d81848a347e7",
+      "source_path": "good/train/good/ok_0770.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0771.jpg",
+      "sha256": "3ab1553b1a71086b05540ace091d8a5bd93639c642ba64c4b8f40259772cdcb5",
+      "source_path": "good/train/good/ok_0771.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0772.jpg",
+      "sha256": "22083e0b58b37ae3ec9c25d7e512f2bb7ecc1fa12461fc3b2b8702f5ac4d33ac",
+      "source_path": "good/train/good/ok_0772.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0773.jpg",
+      "sha256": "c220828a813c52aff30ebf338598afa540f02dd0b05249edf9acab729e8f505e",
+      "source_path": "good/train/good/ok_0773.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0774.jpg",
+      "sha256": "d8774ba2f464157706f68ec4b9345cd6e2484d39dc196e80d151e15be7a98c6c",
+      "source_path": "good/train/good/ok_0774.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0775.jpg",
+      "sha256": "92cc43e940902510b21aee4cc8d03bb4cd0d089a11138eada62a18e4e264a432",
+      "source_path": "good/train/good/ok_0775.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0776.jpg",
+      "sha256": "20b412a731b531230172aca28a2fb3aef2bf883cc0433ac05447c8b7b03ee51e",
+      "source_path": "good/train/good/ok_0776.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0777.jpg",
+      "sha256": "4e0fd6da32eaa0d6f2ba3325f7acd76200473d5c3a4f745aad2d5f43c21484ee",
+      "source_path": "good/train/good/ok_0777.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0778.jpg",
+      "sha256": "ee3414405eef3f0d26fc6333b9baf4c46ae322b946ac92d03ac0c0948bebd3c8",
+      "source_path": "good/train/good/ok_0778.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0779.jpg",
+      "sha256": "2f377a2eee8d5ee762f72f166dc01798ceac32486b29b9ef0a8048bb9e0879be",
+      "source_path": "good/train/good/ok_0779.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0780.jpg",
+      "sha256": "b85c99da051992dd23cef748815ece4f80d428c420df3efc2930abdfa7ee4927",
+      "source_path": "good/train/good/ok_0780.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0781.jpg",
+      "sha256": "0e6d19700a9473760dcdc47591293c707d63f81e99b0115941f6525f9954b298",
+      "source_path": "good/train/good/ok_0781.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0782.jpg",
+      "sha256": "43ba23d6e5138e4fcd77b91a6449f814a56223b8372b57dfe2966ef3885e318d",
+      "source_path": "good/train/good/ok_0782.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0783.jpg",
+      "sha256": "6611d6a09ac0e9dd148084c28df9c9cb18adb37831be8291c30a6e2bd141eb0b",
+      "source_path": "good/train/good/ok_0783.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0784.jpg",
+      "sha256": "dda93b8c0bb731f298ae267e8ae1e9f4ba2420a8c64a7e669a40de6fc9e410f1",
+      "source_path": "good/train/good/ok_0784.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0785.jpg",
+      "sha256": "6ffa34c01bf5435f87d78812233715a2c7682ff332e9291c7de75e4acd52b047",
+      "source_path": "good/train/good/ok_0785.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0786.jpg",
+      "sha256": "ebc25604fe07c1072cb6ec05bdf2bbd585036adc5d19c955c085305d22795caf",
+      "source_path": "good/train/good/ok_0786.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0787.jpg",
+      "sha256": "5a4118be46d3a3120a346f0205d9a85bf2888e9f2a019792a480faff7cbf51d2",
+      "source_path": "good/train/good/ok_0787.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0788.jpg",
+      "sha256": "4c383dc03b815a9f3cad5ef7ecf54428d883a09b23b2c20af736b578cabb18a2",
+      "source_path": "good/train/good/ok_0788.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0789.jpg",
+      "sha256": "76954b8834c2801a41d6e62f498b0cfef7c659776872902eedc9c6b42e7d2f2d",
+      "source_path": "good/train/good/ok_0789.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0790.jpg",
+      "sha256": "be43277e491d17f3eb3af3f2141d2944bad8d238b63ec222a0ea56201a650916",
+      "source_path": "good/train/good/ok_0790.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0791.jpg",
+      "sha256": "749a663b68656672229ae57b64e63558aa525ad21e79fb5e455cf86c75b65509",
+      "source_path": "good/train/good/ok_0791.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0792.jpg",
+      "sha256": "98b2a078f2a3a75cbfd5b1f0a90573d94bef2f4f8a0e62be2a46687d1314465b",
+      "source_path": "good/train/good/ok_0792.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0793.jpg",
+      "sha256": "d52989618f275e2c38fe84bd2b2544e2cb7e33225778a65ebd95effb48290c68",
+      "source_path": "good/train/good/ok_0793.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0794.jpg",
+      "sha256": "442e3b56be121f438bc32ba5e1e33dd8c62ae451fcb4f6d882e877d8f3973e96",
+      "source_path": "good/train/good/ok_0794.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0795.jpg",
+      "sha256": "817baa8f579823672f9011a835a965ff575eaa3ce81e56d4bbdb0da293c616c2",
+      "source_path": "good/train/good/ok_0795.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0796.jpg",
+      "sha256": "9f0f9fb317b2a7cda9ed241c4e3edbac443d87934184534bfd46e1ffee7b6efa",
+      "source_path": "good/train/good/ok_0796.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0797.jpg",
+      "sha256": "a8cd1351cc70916071bcd141056661e8069f02226d546932fc14b44e5db51e5d",
+      "source_path": "good/train/good/ok_0797.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0798.jpg",
+      "sha256": "504f028a009102abd612be71facb3680f619a3981a4cb0f50cb4f613f92cd09a",
+      "source_path": "good/train/good/ok_0798.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0799.jpg",
+      "sha256": "84d3d753f392568878953ff9bc095f8a6252e1bc112b8b6809f3c0764ffee5ae",
+      "source_path": "good/train/good/ok_0799.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0800.jpg",
+      "sha256": "f66e5bdd604b8a4eacb94363628afc36b2c8746423762d87f157e92e0b3a25f4",
+      "source_path": "good/train/good/ok_0800.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0801.jpg",
+      "sha256": "749c91ecda9a849031b2c53fb90836ed9a0266bdf57b766fc401c3dcab71c4cc",
+      "source_path": "good/train/good/ok_0801.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0802.jpg",
+      "sha256": "a1a915b94a4133fcc99a0abcd020379a0cd2585372d7a5713327a546e27d2814",
+      "source_path": "good/train/good/ok_0802.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0803.jpg",
+      "sha256": "9ab777493be67b54fd60a8ac688f9e2f46bdf149279e1cfc99b5468fd6c4b6bf",
+      "source_path": "good/train/good/ok_0803.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0804.jpg",
+      "sha256": "e67c9b143b0884ca032c95a032f562e6a82730a47ce66c5695efa8dc834c1db9",
+      "source_path": "good/train/good/ok_0804.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0805.jpg",
+      "sha256": "7e1c956aa2a71d833aaaeadbdc7494c815f80c1f02b7df077d8e4d963c4a03bf",
+      "source_path": "good/train/good/ok_0805.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0806.jpg",
+      "sha256": "5091b4bd23a7d9472f09021f9432265a10fa5e908aaee42f224ab7351f6c937d",
+      "source_path": "good/train/good/ok_0806.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0807.jpg",
+      "sha256": "17ffcd531f87d2c990730bcb87a03f72cf66b359551c077e30611d7dcd986a2c",
+      "source_path": "good/train/good/ok_0807.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0808.jpg",
+      "sha256": "050257be32579e51ccca7790369bb10eefa96b6edab6647980cddb0bd628305e",
+      "source_path": "good/train/good/ok_0808.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0809.jpg",
+      "sha256": "3a66b4b48dc0b4f4032ca84d07f81fd365f1a4af20ae9fbb5c1f4139dba355f7",
+      "source_path": "good/train/good/ok_0809.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0810.jpg",
+      "sha256": "e3f1084b39c269fecfc90ee6e6bc3bfb54d0e1f14d9de2e6d15a2c3ca90ea503",
+      "source_path": "good/train/good/ok_0810.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0811.jpg",
+      "sha256": "2e102eb6f7c2e7bcdbb678681e0c6407bb0779e4628faa79c2be954e36f6c21f",
+      "source_path": "good/train/good/ok_0811.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0812.jpg",
+      "sha256": "794e2b006bc7656c7ea24870cd66262cf6aada3af96ae0ff18415024d1acec7a",
+      "source_path": "good/train/good/ok_0812.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0813.jpg",
+      "sha256": "7a8a5cc21c08ded90777cf517dec7942bf20e9a57632e2ccae1b8406e7dc84f7",
+      "source_path": "good/train/good/ok_0813.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0814.jpg",
+      "sha256": "8be573ebb6f3f15cf464b0c7b428ffd81aac04e1536089b1793359de426a7bd3",
+      "source_path": "good/train/good/ok_0814.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0815.jpg",
+      "sha256": "f6b8e1d54897049f27794bbf0fe52caa62e1dfef16f16efc0f8cec770ecc5cbf",
+      "source_path": "good/train/good/ok_0815.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0816.jpg",
+      "sha256": "2dc39a58c872f73c1ac7e2a9c78bdc78b241b0a7a2a39bc901ad7b5a55de607c",
+      "source_path": "good/train/good/ok_0816.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0817.jpg",
+      "sha256": "30800ba4ebfa9bddf0797e8133de14ecd90f200baaf8c91b7836401abfdd7405",
+      "source_path": "good/train/good/ok_0817.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0818.jpg",
+      "sha256": "33b785e65fe61649f7fd0c5ad61b8bfc808d1ac07c2d9b7e8632833f2a6380e0",
+      "source_path": "good/train/good/ok_0818.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0819.jpg",
+      "sha256": "dae1dd9f3da04fe2c311c347948e59609510f572ccc778a3c63b50c792223910",
+      "source_path": "good/train/good/ok_0819.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0820.jpg",
+      "sha256": "9d7db0fda0e7fc8bcdc18ef29d73a51c812df5fc7b84a1a08f2505d242ea9574",
+      "source_path": "good/train/good/ok_0820.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0821.jpg",
+      "sha256": "05525c562bfd0cefc786a2e4a43d1cb4277f13d03f1250047c71e875809f3a0a",
+      "source_path": "good/train/good/ok_0821.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0822.jpg",
+      "sha256": "dd2001483112ac696a8c31f08b2b3881745ff4ba302ed6fd299ec024bbe421cc",
+      "source_path": "good/train/good/ok_0822.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0823.jpg",
+      "sha256": "2b3dc6941cf94f02dd2f4fbdd5fe5670d6185a2466f30ee9b84b1e677b7aab7e",
+      "source_path": "good/train/good/ok_0823.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0824.jpg",
+      "sha256": "c91cdd5ac90662121ef8057861838042603e4648a1a6d3c13fdd67192d63157a",
+      "source_path": "good/train/good/ok_0824.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0825.jpg",
+      "sha256": "a00ca7ce49d08cb42a23960153ab217edc3774c20699331de10e0084a91ec838",
+      "source_path": "good/train/good/ok_0825.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0826.jpg",
+      "sha256": "9834831df941b41dae1bb90d678551eac73a99a4cb239e6cd6536288b5c97298",
+      "source_path": "good/train/good/ok_0826.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0827.jpg",
+      "sha256": "8b88616a35352cdee0bb44f739ecfcea07723b0f9f264bcbed74f9cd438f232c",
+      "source_path": "good/train/good/ok_0827.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0828.jpg",
+      "sha256": "73364e17e44a87c40d7ddf0d4bf12f9b7741ee1a559c9d1788920cb23f43bb4a",
+      "source_path": "good/train/good/ok_0828.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0829.jpg",
+      "sha256": "5220bdbf971da87f42002bc3b0c06890f07b138a9415ba131f24c125f41baeaa",
+      "source_path": "good/train/good/ok_0829.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0830.jpg",
+      "sha256": "778e8618ba9e8194fd6ae910f380e3bdca415fa2de58926cc5a8c84d2531df2a",
+      "source_path": "good/train/good/ok_0830.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0831.jpg",
+      "sha256": "e5129c23f3052e9255012148b8d5753f008caf93e7ca8fc0f9e33722a1fc90a8",
+      "source_path": "good/train/good/ok_0831.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0832.jpg",
+      "sha256": "a852c78191f5ae922a5f1e2cd8d48450734f652bc2d3dfe9e62d02ec2059b13e",
+      "source_path": "good/train/good/ok_0832.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0833.jpg",
+      "sha256": "8b8e6b9d7ac780540d1f966a966b3c7a4420a6bd665ad8dfcbaa3e6d8554fc64",
+      "source_path": "good/train/good/ok_0833.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0834.jpg",
+      "sha256": "43b39fa6ccb15ebe7a992381ffb536ffe3e8d8a70be5314e6b4486a17a5cd586",
+      "source_path": "good/train/good/ok_0834.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0835.jpg",
+      "sha256": "06dcfe26314ee2911f0ee46738cbe8ccd529289372ad07d9cda431cad6fe5ec9",
+      "source_path": "good/train/good/ok_0835.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0836.jpg",
+      "sha256": "f5ec8b0186c6696faa8f47dcbe46b44c156f16953acc80ce3ef305b2b2c98fa8",
+      "source_path": "good/train/good/ok_0836.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0837.jpg",
+      "sha256": "2d28463963ad53d1ab7ada5760d736b3638938c4fc3236a7aa7e3a90efa11ae2",
+      "source_path": "good/train/good/ok_0837.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0838.jpg",
+      "sha256": "2acf76f0cb3748432d09bf211722de688b295072b74f50d7cdf8e25843b19227",
+      "source_path": "good/train/good/ok_0838.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0839.jpg",
+      "sha256": "b127a0693ac783e59afd47657bbd63447dfc1882c5f779f86aa01bedf34480cd",
+      "source_path": "good/train/good/ok_0839.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0840.jpg",
+      "sha256": "e85469c188293181f7bec01deab3123de77ed2a23067ba2f9873ed6af335e436",
+      "source_path": "good/train/good/ok_0840.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0841.jpg",
+      "sha256": "432350ea87390cb33ebee510eb7ad7be73cb0b148e6c7a1d2eb346e287a0e110",
+      "source_path": "good/train/good/ok_0841.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0842.jpg",
+      "sha256": "9b6546972844581a21db76bfab7e44c5eaa0f17f1722b6c6e95d38ee2a1c4c11",
+      "source_path": "good/train/good/ok_0842.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0843.jpg",
+      "sha256": "3ce0d468a48f3a0f27e3ea75b2e8c7cb9bc13d673158573312c0ed3140114191",
+      "source_path": "good/train/good/ok_0843.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0844.jpg",
+      "sha256": "cc0cb8d4badf940ee1ce4162f58b004f0afedc4fe0ac91750cdbafc689d80858",
+      "source_path": "good/train/good/ok_0844.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0845.jpg",
+      "sha256": "57a0df5304877a33aa54ac90ba1ccda7b77507e66ec4bca0fc70ad21401004b7",
+      "source_path": "good/train/good/ok_0845.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0846.jpg",
+      "sha256": "d3282de600a7cd5e0dfbdf2f15f3d7506aee841b02f8d994a2f13a479f726b1f",
+      "source_path": "good/train/good/ok_0846.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0847.jpg",
+      "sha256": "a51acc63f66ee1b64c79a0dbe3f620476638b129f40dc7076c3919b50d9e3ebd",
+      "source_path": "good/train/good/ok_0847.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0848.jpg",
+      "sha256": "2863f36307f295d2e97c2e27bfaee8b02344b289d485546235ab525cf3b67450",
+      "source_path": "good/train/good/ok_0848.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0849.jpg",
+      "sha256": "5c2df2aa9d195f8335c9f595eb2f11990781bf25e515396bd261fda0217318bc",
+      "source_path": "good/train/good/ok_0849.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0850.jpg",
+      "sha256": "916378f2b763f936d991c9a27e8cf22a01c9e327a3f3407606824bed6e99d6d4",
+      "source_path": "good/train/good/ok_0850.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0851.jpg",
+      "sha256": "a78d1f9ba9e0f8a1c58a809a67379e2dfcae4dd0305eb4e3de4e6f27a703a080",
+      "source_path": "good/train/good/ok_0851.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0852.jpg",
+      "sha256": "ca083bfc189ff03be82d82e4ee088e115e66e1bf1070074590689a377e7bf863",
+      "source_path": "good/train/good/ok_0852.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0853.jpg",
+      "sha256": "3b385d9ab42eaf7edab46151975281dc26bbeb4614544eabb486147bbca0f533",
+      "source_path": "good/train/good/ok_0853.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0854.jpg",
+      "sha256": "88b470e3e1313796a6b62c55139cb20f1a161ed2496ea95025c6c7f693f62fd4",
+      "source_path": "good/train/good/ok_0854.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0855.jpg",
+      "sha256": "927d8a3572a6b1785675064dfc16a4258d034ef80e335a9743b11365d1ada3cf",
+      "source_path": "good/train/good/ok_0855.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0856.jpg",
+      "sha256": "bf8d3516e8182e84be8f2953b9bd29c95d5e02b3fbc61e8589ddf7b19c8984f3",
+      "source_path": "good/train/good/ok_0856.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0857.jpg",
+      "sha256": "bb2b6cf35fae585b216b6b8ec2934413ee216be464cc4f059b4ac154a4a25906",
+      "source_path": "good/train/good/ok_0857.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0858.jpg",
+      "sha256": "2cf1458a83418be22246ac16b37e115579f1ca1f794f1af01fd7f404229490a7",
+      "source_path": "good/train/good/ok_0858.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0859.jpg",
+      "sha256": "ad12fcdcf3429efc1a8d484ddb2692e1293d9f88bf6cf0edba71dec994ef0d8f",
+      "source_path": "good/train/good/ok_0859.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0860.jpg",
+      "sha256": "a2b6f6727993d91cc8b9bc84f8ca0086893039993994f2ed71ec85ffa60fc531",
+      "source_path": "good/train/good/ok_0860.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0861.jpg",
+      "sha256": "a473bfe4faed5b00b52172a425ed6392a001e076190efdf257cf0487bded8694",
+      "source_path": "good/train/good/ok_0861.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0862.jpg",
+      "sha256": "19335bb873293f299272ca3278c57da8fb3e452c63978fb400d7d45f5fd6187e",
+      "source_path": "good/train/good/ok_0862.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0863.jpg",
+      "sha256": "9af2265b64a6153bf2eba1987310463f470475116c23d67918af8cf1aa341d06",
+      "source_path": "good/train/good/ok_0863.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0864.jpg",
+      "sha256": "e6882a7939c467ed39c320cbab0fc96e56cdb3562f10de9a82f717a5a4252c5b",
+      "source_path": "good/train/good/ok_0864.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0865.jpg",
+      "sha256": "133bb4da18693663c0a332323ef3d73a18a55687ed631044dbe8f6e0f17e0c20",
+      "source_path": "good/train/good/ok_0865.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0866.jpg",
+      "sha256": "13d63ffc7eef87cda2c40b79533bd70cb5c677d257144f508d11874a2c3fffe8",
+      "source_path": "good/train/good/ok_0866.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0867.jpg",
+      "sha256": "2b6865dfcaffe9372f8bb758adc0fdd46afed951a6231833ad06d60fcc075129",
+      "source_path": "good/train/good/ok_0867.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0868.jpg",
+      "sha256": "2ac06f1f5b89e094eaaa02973e68059b851e1fecfe1c2647e94cf8dd7254ea40",
+      "source_path": "good/train/good/ok_0868.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0869.jpg",
+      "sha256": "42b7ad42791bae592146674f30ff816cd9baf89b0bfe49fbf11b852662cd3a08",
+      "source_path": "good/train/good/ok_0869.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0870.jpg",
+      "sha256": "86c928421b303ae09368a7bfbf18047a20f4d1a0a409fea3528be0fa7f2d06d2",
+      "source_path": "good/train/good/ok_0870.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0871.jpg",
+      "sha256": "e21cf1a5903d97c4b0607a5ed5ffb50b6848fc76d2dd126c3f947fd3d763fbf0",
+      "source_path": "good/train/good/ok_0871.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0872.jpg",
+      "sha256": "ce66a351d294b3315b95bb3c8da1729bd38377767c36a0b039e0ec6701959c11",
+      "source_path": "good/train/good/ok_0872.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0873.jpg",
+      "sha256": "a35b2d97846bd98676e97f73dbe76c23bacb62163391af088498831ea755c15b",
+      "source_path": "good/train/good/ok_0873.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0874.jpg",
+      "sha256": "efb7ae88571f75ca5d04146b41b2eaf0413e3fa85973366707fe442d1faa3876",
+      "source_path": "good/train/good/ok_0874.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0875.jpg",
+      "sha256": "6f1b4abb728f60fdac49e461329e6717d7a6837f8413e58db20a996b0bfad2d2",
+      "source_path": "good/train/good/ok_0875.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0876.jpg",
+      "sha256": "987ad3ec96bef46694d76a070ad78bea55098a88b890424ce0d273ddfbcac168",
+      "source_path": "good/train/good/ok_0876.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0877.jpg",
+      "sha256": "24f4cae235b56e2f8d9f84ea6c72f982cffcb98d24d684100e6a273f3a45e4cf",
+      "source_path": "good/train/good/ok_0877.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0878.jpg",
+      "sha256": "97f59bb7f09843deebad76e39837441ea989572b9186cc4d056ca0e79f4f9dd3",
+      "source_path": "good/train/good/ok_0878.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0879.jpg",
+      "sha256": "971b87e477ae0afb4e111d123c1e02d64254aab09ede42862577583b73874d48",
+      "source_path": "good/train/good/ok_0879.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0880.jpg",
+      "sha256": "03567845fb9cc8106a02534cb50e19409422c51d1bf90f5a73e9c27be18e6d03",
+      "source_path": "good/train/good/ok_0880.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0881.jpg",
+      "sha256": "72f2adfd9e4d1dc59e4fd513c41fb02a2a61ee217f0fc6c30601333bb0712ff3",
+      "source_path": "good/train/good/ok_0881.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0882.jpg",
+      "sha256": "43e25604f55cc4f02e725164807141255ca81575fc98d7e698ca8d3d3d49b9c3",
+      "source_path": "good/train/good/ok_0882.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0883.jpg",
+      "sha256": "79c6c40a051ce5f7439af443ba32d27ea7618b87f31fbe336873f27b347ad215",
+      "source_path": "good/train/good/ok_0883.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0884.jpg",
+      "sha256": "129366074714cc1bd98105a8673c96ebb467f931b3d60495b8f845a745caa59b",
+      "source_path": "good/train/good/ok_0884.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0885.jpg",
+      "sha256": "cd5b54336024f9d76e9da6cd2cd20ec1129c3f557d8111b394d3f80501f9f240",
+      "source_path": "good/train/good/ok_0885.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0886.jpg",
+      "sha256": "bd1c3256c775563efa63ab3b55ccd0713792ef572f0b80bd276039af9f467d42",
+      "source_path": "good/train/good/ok_0886.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0887.jpg",
+      "sha256": "32e46b21d555151bf002a7a702224795d96469df69ef8a3275623e8aa052f88d",
+      "source_path": "good/train/good/ok_0887.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0888.jpg",
+      "sha256": "0dd941246216b407c1597d1576a947994860f95e162ad12917cb3d45a2a99148",
+      "source_path": "good/train/good/ok_0888.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0889.jpg",
+      "sha256": "8c60938d1e0b615ff43122de5e9b4185ec0a3564c7bfa5cb95808378d755e4ef",
+      "source_path": "good/train/good/ok_0889.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0890.jpg",
+      "sha256": "e7e74cc29ef5421dc45201547e65ecf0eec3788b7b8b760b7e9a3a43ef009c88",
+      "source_path": "good/train/good/ok_0890.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0891.jpg",
+      "sha256": "2b2cfe7d76c4ffe7917a334b2e7ebf2a78f5edaaa2a6959e6d8b636d70032a27",
+      "source_path": "good/train/good/ok_0891.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0892.jpg",
+      "sha256": "d82b6f5ea6c37705548d908ea6348f9c641ed0499931b09c6f605cf555ddabea",
+      "source_path": "good/train/good/ok_0892.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0893.jpg",
+      "sha256": "9700ae334ac5e2f280d4654bcaeeba8209621a4442a069e89a61e8aa6d2d48a4",
+      "source_path": "good/train/good/ok_0893.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0894.jpg",
+      "sha256": "3e6eb3782cd70ac87e926801ff273c36816429a62ad7ecfa81066d7b51eee6b5",
+      "source_path": "good/train/good/ok_0894.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0895.jpg",
+      "sha256": "caa8cb9dd4ec852ab81ccbc93572c8a76de5809ff92394ca7bd07b5ae6f805dd",
+      "source_path": "good/train/good/ok_0895.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0896.jpg",
+      "sha256": "523e9e56c4874f0af43bc6f4201f7ace73e8d52f5415fa0a0ebace250df4079a",
+      "source_path": "good/train/good/ok_0896.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0897.jpg",
+      "sha256": "99fa6c0e9bc87c6cbafe46a94160756cf6b6a6305634495cf9c41a7f89479496",
+      "source_path": "good/train/good/ok_0897.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0898.jpg",
+      "sha256": "21a09828f920458b04cbd815bc0c75b2bb6e99ca569664f32eef866209c9125d",
+      "source_path": "good/train/good/ok_0898.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0899.jpg",
+      "sha256": "60faee2a15c6e9ecf26be33bb7b845cf05d8a530f7dc2440cd888f1dcccbc9cc",
+      "source_path": "good/train/good/ok_0899.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0900.jpg",
+      "sha256": "b2c0ff3511521d460af6a1c34da82ebac5e168c5841f52dd097cda70f07c1ad6",
+      "source_path": "good/train/good/ok_0900.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0901.jpg",
+      "sha256": "54c029b3ea1539265f0a20f60cae3dff1e2d57e238c15175ba0e31a6d77d5e93",
+      "source_path": "good/train/good/ok_0901.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0902.jpg",
+      "sha256": "272418e7c4bf1dc2a59077dee1378f16e27e0ae9ff05bae4f73c16b1c4797327",
+      "source_path": "good/train/good/ok_0902.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0903.jpg",
+      "sha256": "81129084014e82c0c25d2087c481a59a8bf475a09c7837f4b1e11a0d445d021e",
+      "source_path": "good/train/good/ok_0903.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0904.jpg",
+      "sha256": "862f820cd0d659034c670dde27bed9f801387822e6c1bf232f75353d6504dccc",
+      "source_path": "good/train/good/ok_0904.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0905.jpg",
+      "sha256": "699d28577e1b3afb34ee1ed79fb328f818291aecf3c6492ef72337c2792cfbc3",
+      "source_path": "good/train/good/ok_0905.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0906.jpg",
+      "sha256": "5907dcf5e85ffa72724d8a2027f730d9d611eefee28384e396a84ed2c7a77421",
+      "source_path": "good/train/good/ok_0906.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0907.jpg",
+      "sha256": "b8e47bd23f46027c99ba4baa8a0cf4307e3ea456a623be73809df78c28180268",
+      "source_path": "good/train/good/ok_0907.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0908.jpg",
+      "sha256": "e36ad926ccc87eea3ca3a38a8e69d8d528a9853555fd3dab076ca3c2f6c5e0ed",
+      "source_path": "good/train/good/ok_0908.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0909.jpg",
+      "sha256": "ba54bb3a7460dbd9f2182778f2da5d05c0b69e857f121aee88e3d3e81fa7d67c",
+      "source_path": "good/train/good/ok_0909.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0910.jpg",
+      "sha256": "c91f68644e992a1b52e7943ee73cbe76dcc17c35982be6abd87e974311c45d6e",
+      "source_path": "good/train/good/ok_0910.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0911.jpg",
+      "sha256": "f4f019f64f9d54861d5e8f445de18d1b76e3f323ce5953601c952a359daaf25a",
+      "source_path": "good/train/good/ok_0911.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0912.jpg",
+      "sha256": "559b54cd0f47bf69402c0b78ec2a15f98a1f4b3a65283c479e6801e55fbb7258",
+      "source_path": "good/train/good/ok_0912.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0913.jpg",
+      "sha256": "9716a6b08be4ad00d4ec25c79e6cf633656ab75504ed6e019c91f032c84d2079",
+      "source_path": "good/train/good/ok_0913.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0914.jpg",
+      "sha256": "9d3d08dfb600ee59b17a175a5acc4a58754d15436a5341571964ead3567a50cb",
+      "source_path": "good/train/good/ok_0914.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0915.jpg",
+      "sha256": "b67186820eede4f6c4748ddb50ca63aa42fe28e6546b4ead479438e6dd344182",
+      "source_path": "good/train/good/ok_0915.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0916.jpg",
+      "sha256": "c74b58990f350d2eedf144c88ead1db0ed39526b2b34c1ec48e0ed71213af6b9",
+      "source_path": "good/train/good/ok_0916.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0917.jpg",
+      "sha256": "e492af7cdde87b932cc3b29d9b038f11f91212c70332d63b457bfe49650413d5",
+      "source_path": "good/train/good/ok_0917.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0918.jpg",
+      "sha256": "fb26fc14ca1d5a036d31c308e4482fbc20adfd61e816e9f1512ac03ef6ba78c2",
+      "source_path": "good/train/good/ok_0918.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0919.jpg",
+      "sha256": "647589d9246ba670d20a82a3f9b312f1befe3582d326daf70822fdf118a89e92",
+      "source_path": "good/train/good/ok_0919.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0920.jpg",
+      "sha256": "4f240d7435ff706960cc056612d0b384d7ddb2f89c3e68cc4c0b3e90c2ab2a28",
+      "source_path": "good/train/good/ok_0920.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0921.jpg",
+      "sha256": "db45f32de26a6c44e3b620d4576f93cf7f6a0bbe9c44bf0dc514bfc709301501",
+      "source_path": "good/train/good/ok_0921.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0922.jpg",
+      "sha256": "5de2f7fc4996dd2dd3f4fe8ad363c6d0a26853586fd71098697a3e7f8899f03a",
+      "source_path": "good/train/good/ok_0922.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0923.jpg",
+      "sha256": "eced92356e05ace9de036de490d85b8b829c5df836e8bf3616ca2b2a2d2a712e",
+      "source_path": "good/train/good/ok_0923.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0924.jpg",
+      "sha256": "e14c541b90d10c1d5890019de4965584cbf537d4e28cb9da8c222d6e5d246b3e",
+      "source_path": "good/train/good/ok_0924.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0925.jpg",
+      "sha256": "30bcefb36dcab70f34e375453dfa6865489126ebfd6bc6705234dde2ba160f10",
+      "source_path": "good/train/good/ok_0925.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0926.jpg",
+      "sha256": "f1cd1c039f9d6917563d9b7cac70477823ab63499ba437bfd957dc71c61c88cb",
+      "source_path": "good/train/good/ok_0926.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0927.jpg",
+      "sha256": "0ab0bdd95450815b88f92204d6b858d0aba4f7f32325cdb6891a5a93bb098f62",
+      "source_path": "good/train/good/ok_0927.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0928.jpg",
+      "sha256": "162782caa8a4970cc7a9bf38e82748144182c7a289afb62bbf0bd515e0eb76a0",
+      "source_path": "good/train/good/ok_0928.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0929.jpg",
+      "sha256": "a0f1d99365b92cf572520726873f7f1af3dd1231786f7b34fb41c69c6ee39dde",
+      "source_path": "good/train/good/ok_0929.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0930.jpg",
+      "sha256": "7b49421e8b9b229d7af93bc5a2b887699ac61884ef744e826a163f3f41423713",
+      "source_path": "good/train/good/ok_0930.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0931.jpg",
+      "sha256": "6d853b67f3e16e97cf400af4a42b1c7d50a9980240bd0743be7c75957e35564a",
+      "source_path": "good/train/good/ok_0931.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0932.jpg",
+      "sha256": "19cf2fcc67ebf70dc6bb099a102f872037c0d7cefcb20824d96753d6adccf490",
+      "source_path": "good/train/good/ok_0932.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0933.jpg",
+      "sha256": "8c7cb4a9c5bb7d6bae4f93486983178a1685562e578296c93aca4d648b15a8c9",
+      "source_path": "good/train/good/ok_0933.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0934.jpg",
+      "sha256": "83c256ca562949bb751c711d63e319afe99a0051675163422e1ee996c259bcaf",
+      "source_path": "good/train/good/ok_0934.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0935.jpg",
+      "sha256": "2cf66a3c28a0df3f97f64d6e05f961a9c7b8c901744bae07fe8c050d2f2112c1",
+      "source_path": "good/train/good/ok_0935.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0936.jpg",
+      "sha256": "8f3865433b40e70848e51795894411da6182e2fee63ef459ed5f9a06ffb3dc7b",
+      "source_path": "good/train/good/ok_0936.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0937.jpg",
+      "sha256": "a927a9210f7445befa8fe4d07833d53184582872f14de8c6ab2861ffb248b186",
+      "source_path": "good/train/good/ok_0937.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0938.jpg",
+      "sha256": "a4092d313a0a8807f14039d323e663222bf8e9e57aab0590147a504139f3dd70",
+      "source_path": "good/train/good/ok_0938.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0939.jpg",
+      "sha256": "0593634b11bc77134f3fceaf8d5b5e9d3c51742b9960a3eededfe8fcc3b03bea",
+      "source_path": "good/train/good/ok_0939.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0940.jpg",
+      "sha256": "82455fae026f23424c74923286de2fbff645f1de863b1324751a34c38740228f",
+      "source_path": "good/train/good/ok_0940.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0941.jpg",
+      "sha256": "e86ec4ad6e803a3475414e31a902c54941fcbee2b5dcd397a9bac89afc87c7af",
+      "source_path": "good/train/good/ok_0941.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0942.jpg",
+      "sha256": "55d76816574ab6c6971626d4b356ecbb06fae73c4c428a536e2d5da52a931f1f",
+      "source_path": "good/train/good/ok_0942.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0943.jpg",
+      "sha256": "13cc8fefcf3f9f0a407b0f526bc4e1dcd445ac52403b8f4f91e49e4bcc6c3fc3",
+      "source_path": "good/train/good/ok_0943.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0944.jpg",
+      "sha256": "eccafb22aa94d4d77ddfa760fd0974e66a40d6ca7a594e00b9c37cfabbd7911a",
+      "source_path": "good/train/good/ok_0944.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0945.jpg",
+      "sha256": "0bca4cff5269363b6ab8d36eed7f1bbfccf7d3a3f009d90de2e434a35a7e98e6",
+      "source_path": "good/train/good/ok_0945.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0946.jpg",
+      "sha256": "7aab2174aef69eb683da0fecc4cc879731b53d27eed5cbeb7e9aa8e8f2b60e93",
+      "source_path": "good/train/good/ok_0946.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0947.jpg",
+      "sha256": "a46f6e1f46090f9462b5657453e08a624b615288fc84b3db3555c89e6071f02f",
+      "source_path": "good/train/good/ok_0947.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0948.jpg",
+      "sha256": "175ea3f0eb8057de91ad319850c3bf8f1730b2d8e9c727e920ecebe3e6944af4",
+      "source_path": "good/train/good/ok_0948.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0949.jpg",
+      "sha256": "8cb9586623212579bca0bc44c84611b88e26cd9a3e57cce7821c0c0074b2ae15",
+      "source_path": "good/train/good/ok_0949.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0950.jpg",
+      "sha256": "2031eb7355c01ae0c41ec3631e47c4ccde039966b313ff7c17a79929d9007c12",
+      "source_path": "good/train/good/ok_0950.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0951.jpg",
+      "sha256": "2434af23e72597007eee0ee465a798c2042c25969cb9d12858441229707b5152",
+      "source_path": "good/train/good/ok_0951.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0952.jpg",
+      "sha256": "2dbe5aa6031ec87c5a1a1488216c5bb4632bc8cc39324846d78f402b3fd565ea",
+      "source_path": "good/train/good/ok_0952.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0953.jpg",
+      "sha256": "da0b82ed8f0111aac9b963bb9da156c0711f9fb23276514b44710f8b0c244838",
+      "source_path": "good/train/good/ok_0953.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0954.jpg",
+      "sha256": "815c67fe4ffe835c4c4355e89bfad816d415ad789b5ffdb72ce3d152ac10ac8c",
+      "source_path": "good/train/good/ok_0954.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0955.jpg",
+      "sha256": "5f04c311ddc954aae55da6420201044c7d025ec5fd0507595997795662ae7113",
+      "source_path": "good/train/good/ok_0955.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0956.jpg",
+      "sha256": "74fd91f5abe3949c7386b5e33d55b4ba954477ae070cae0ba797ed9a59262690",
+      "source_path": "good/train/good/ok_0956.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0957.jpg",
+      "sha256": "94f44e6741f985e1aecd126f7416313b1263a5975c21e20d1273051beb54663f",
+      "source_path": "good/train/good/ok_0957.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0958.jpg",
+      "sha256": "e4feae49bb39cb66f87671f3d2d611c06d9e6a2f746bba567e8589a06391fdd1",
+      "source_path": "good/train/good/ok_0958.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0959.jpg",
+      "sha256": "4c6518d3a68215048fc540041fd8e8988d6c9cb92761dd9d641b1acf5e1c4bb2",
+      "source_path": "good/train/good/ok_0959.jpg"
+    },
+    {
+      "image_id": "good/train/good/ok_0960.jpg",
+      "sha256": "51a18a61b2e025eec2478b6783277f8fa1b978c28828450ec0a14419708791eb",
+      "source_path": "good/train/good/ok_0960.jpg"
+    }
+  ],
+  "source_patch_count": 983040
+}

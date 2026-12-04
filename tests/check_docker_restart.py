@@ -1,5 +1,5 @@
 """Verify a real Compose restart without disclosing credentials or mutating events."""
-import json,os,subprocess,time,hashlib
+import json,os,subprocess,time
 from pathlib import Path
 import httpx
 root=Path(__file__).resolve().parents[1]

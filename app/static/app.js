@@ -70,10 +70,13 @@ function showWorkspace(data){
 // ---------- Utilidades de interfaz ----------
 function option(value,label=value){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
 function eventCode(id){return 'SIM-'+String(id).padStart(4,'0');}
+function rowCode(row){return row.image_id||eventCode(row.id);}
+const isModel=row=>row&&row.origin==='MODELO';
 function setStation(value){
  station=value;message();
  document.querySelectorAll('[data-station]').forEach(b=>{const active=b.dataset.station===value;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
  $('scenario').replaceChildren(...['Sin defecto',...catalog[value]].map(x=>option(x)));
+ $('modelCard').hidden=value!=='PC08'||!window.hasPermission('simulate');
  $('frameStation').textContent=value+' · '+names[value].toUpperCase();$('resultStation').textContent=value;refresh();
 }
 function populateDefects(){const s=$('filterStation').value;const previous=$('filterDefect').value;const values=['Sin defecto',...new Set(s?catalog[s]:Object.values(catalog).flat())];$('filterDefect').replaceChildren(option('','Todos los defectos'),...values.map(x=>option(x)));if(values.includes(previous))$('filterDefect').value=previous;}
@@ -84,13 +87,13 @@ function reviewControl(row){
  const select=document.createElement('select');
  for(const [v,l] of Object.entries(REVIEW_LABELS))select.append(option(v,l));
  select.value=row.review_status;select.className='review-select '+row.review_status;
- select.setAttribute('aria-label','Revisión del evento '+eventCode(row.id));
+ select.setAttribute('aria-label','Revisión del evento '+rowCode(row));
  select.onchange=async()=>{
   const previous=row.review_status;select.disabled=true;
   try{
    await request('/ui/events/'+row.id+'/review',{method:'POST',body:JSON.stringify({status:select.value})});
    row.review_status=select.value;select.className='review-select '+select.value;
-   message(`Revisión de ${eventCode(row.id)} guardada como «${REVIEW_LABELS[select.value]}».`,'success');
+   message(`Revisión de ${rowCode(row)} guardada como «${REVIEW_LABELS[select.value]}».`,'success');
    await loadHistory();
   }catch(e){select.value=previous;reportError(e);}
   finally{select.disabled=false;}
@@ -103,8 +106,8 @@ function renderRows(target,rows,full){
  for(const row of rows){
   const tr=body.insertRow();
   const values=full
-   ?[eventCode(row.id),timeLabel(row.stamp,true),row.station,row.verdict,row.defect,row.confidence.toFixed(1)+' %']
-   :[eventCode(row.id),timeLabel(row.stamp),row.verdict,row.defect,row.confidence.toFixed(1)+' %'];
+   ?[rowCode(row),timeLabel(row.stamp,true),row.station,row.verdict,row.defect,row.confidence.toFixed(1)+' %']
+   :[rowCode(row),timeLabel(row.stamp),row.verdict,row.defect,row.confidence.toFixed(1)+' %'];
   for(const value of values){const td=tr.insertCell();if(value==='OK'||value==='Defecto')td.append(verdictTag(value));else td.textContent=value;}
   if(full){
    tr.insertCell().textContent=row.owner_name||'Sin asignación (registro anterior)';
@@ -120,12 +123,16 @@ function renderEvent(event){
   $('verdictBadge').textContent='Sin inspecciones';$('verdictBadge').className='verdict-badge waiting';
   $('defectName').textContent='Esperando la primera inspección';$('confidence').textContent='—';$('confidenceBar').style.width='0%';
   $('eventNumber').textContent='—';$('captureId').textContent=station+' / EN ESPERA';$('frameTime').textContent='Genera un caso para ver el resultado aquí';
-  $('reviewStatus').textContent='—';$('defectMarker').setAttribute('hidden','');return;
+  $('reviewStatus').textContent='—';$('defectMarker').setAttribute('hidden','');$('originLabel').textContent='—';return;
  }
  const bad=event.verdict==='Defecto';
  $('verdictBadge').textContent=bad?'Defecto detectado':'Pieza OK';$('verdictBadge').className='verdict-badge'+(bad?' bad':'');
  $('defectName').textContent=event.defect;$('confidence').textContent=event.confidence.toFixed(1)+' %';$('confidenceBar').style.width=event.confidence+'%';
- $('eventNumber').textContent=eventCode(event.id);$('captureId').textContent=event.station+' / '+eventCode(event.id);$('frameTime').textContent=timeLabel(event.stamp,true);
+ $('eventNumber').textContent=rowCode(event);$('captureId').textContent=event.station+' / '+rowCode(event);
+ const real=isModel(event);
+ $('confidenceLabel').textContent=real?'Confianza del modelo':'Confianza simulada';
+ $('confidenceNote').textContent=real?'Distancia al umbral de PatchCore, no una probabilidad calibrada. '+(event.defect==='Golpes'?'Cajas = zonas con mayor anomalía.':''):'Valor de demostración; no es una probabilidad calibrada.';
+ $('originLabel').textContent=real?'Modelo PatchCore'+(event.blade_model?' · '+event.blade_model:''):'Simulación';$('frameTime').textContent=timeLabel(event.stamp,true);
  $('reviewStatus').textContent=REVIEW_LABELS[event.review_status]||'Pendiente';
  window.inspector.applyMarker();
 }
@@ -170,6 +177,26 @@ async function simulate(automatic=false){
  catch(e){running=false;updateAuto();reportError(e);}
  finally{busy=false;$('simulate').disabled=false;}
 }
+async function inspectPhoto(){
+ const file=$('photoInput').files[0];
+ if(!file){message('Elige primero una foto JPG o PNG.');return;}
+ if(busy)return;busy=true;const button=$('inspectPhoto');button.disabled=true;button.textContent='Analizando…';message();
+ const form=new FormData();form.append('file',file);form.append('modelo',$('bladeModel').value);
+ const epoch=accessEpoch;
+ try{
+  let r;
+  try{r=await fetch('/ui/inspect',{method:'POST',body:form,headers:{'X-Demo-Request':'1'}});}
+  catch{throw new Error(LOGIN_NOTICES.unavailable);}
+  let data=null;try{data=await r.json();}catch{data=null;}
+  if(epoch!==accessEpoch)return;
+  if(r.status===401){handleUnauthorized();return;}
+  if(!r.ok)throw new Error(friendlyError(r.status,data));
+  $('photoInput').value='';
+  message(`${data.image_id}: ${data.verdict==='Defecto'?'golpe detectado':'pieza OK'} según el modelo`+(data.inference_ms?` (${Math.round(data.inference_ms)} ms).`:'.'),'success');
+  await refresh();
+ }catch(e){reportError(e);}
+ finally{busy=false;button.disabled=false;button.textContent='Analizar foto';}
+}
 function updateAuto(){
  $('auto').textContent=running?'Detener secuencia':'Secuencia automática';
  $('auto').setAttribute('aria-pressed',String(running));$('auto').classList.toggle('running',running);
@@ -194,6 +221,7 @@ document.querySelectorAll('[data-station]').forEach(b=>b.onclick=()=>setStation(
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>changePage(b.dataset.page));
 $('viewHistory').onclick=()=>{$('filterStation').value=station;populateDefects();changePage('history');};
 $('simulate').onclick=()=>simulate(false);
+$('inspectPhoto').onclick=inspectPhoto;
 $('auto').onclick=()=>{running=!running;updateAuto();if(running)simulate(true);};
 for(const id of ['filterStation','filterDate','filterDefect','filterFrom','filterTo','filterReview','filterOwner','filterRole'])$(id).onchange=()=>{
  message();

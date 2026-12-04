@@ -1,0 +1,56 @@
+{
+  "engine": "patchcore",
+  "info": {
+    "team": "Pimientero AI \u00b7 G2",
+    "station": "PC08 Enderezado",
+    "version": "2.0.0",
+    "mode": "b",
+    "model": "PatchCore \u00b7 torchvision-resnet18-l2l3-proj128-s0 \u00b7 enderezado-patchcore-v0.6.1-resnet18",
+    "threshold": 0.5,
+    "thresholds_by_blade_model": {
+      "M11-4": 1.697,
+      "A09-9": 1.807,
+      "A09-9p2": 2.392
+    },
+    "default_blade_model": "M11-4",
+    "timestamp": "2026-12-04T00:08:40.799108+00:00"
+  },
+  "dashboard_event": {
+    "id": 1,
+    "station": "PC08",
+    "defect": "Sin defecto",
+    "verdict": "OK",
+    "confidence": 57.0,
+    "stamp": "2026-12-03T18:08:42-06:00",
+    "owner_id": 1,
+    "image_id": "IMG-0001",
+    "origin": "MODELO",
+    "review_status": "pending",
+    "legacy": 0,
+    "detections": "[]",
+    "image_size": "[2000, 1500]",
+    "blade_model": "M11-4",
+    "inference_ms": 732.0
+  },
+  "scope": "real ResNet18",
+  "health": 200,
+  "info_auth": 200,
+  "info_anonymous": 401,
+  "predict": 200,
+  "invalid_image": 422,
+  "ui_static": 200,
+  "session_after_restart": 200,
+  "events_unchanged": true,
+  "events_sha256": "7d83de8bfe0c29e08a73792405082688b9f08129e8b91b83cea38fcc61e76b0e",
+  "prediction": {
+    "verdict": "OK",
+    "confidence": 0.576,
+    "mode": "b",
+    "detections": [],
+    "image_size": [
+      2000,
+      1500
+    ],
+    "inference_ms": 779.5
+  }
+}

@@ -1,0 +1,14 @@
+# Linter del CI. El código del Checkpoint 1 está escrito compacto (varias sentencias por línea);
+# se revisan errores reales (pyflakes: nombres sin definir, imports sin usar, etc.) en todo el repo,
+# y estilo completo (pycodestyle) en el servicio de inferencia nuevo.
+line-length = 120
+target-version = "py312"
+# ml/enderezado tiene su propio CI (.github/workflows/enderezado-ml.yml)
+extend-exclude = ["ml", "historico"]
+
+[lint]
+select = ["F", "E9", "E4", "E7", "W6"]
+ignore = ["E401", "E701", "E702", "E731", "E741"]
+
+[lint.per-file-ignores]
+"tests/*" = ["E402"]

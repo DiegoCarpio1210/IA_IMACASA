@@ -1,0 +1,18 @@
+{
+  "model_hashes": {
+    "memory_bank.npy": "518b9ea0993acaee2382825abedbfb9b037ea905d38c688b2c66522a71e591d2",
+    "metadata.json": "56cf1bf082750672d2242c395d8832f315635a6eea901779e9189e4bf834f5be"
+  },
+  "images_verified": 1490,
+  "partitions": {
+    "calibration": 140,
+    "test_final": 250,
+    "excluida": 20,
+    "calibration_normal": 100,
+    "train": 980
+  },
+  "physical_pieces": 5,
+  "loader_manifest_sha256": "5fd23b8c5e2edd8de024c57e8d24b356ec6e85e94427237c889dcb889e5997c2",
+  "model_manifest_sha256": "5fd23b8c5e2edd8de024c57e8d24b356ec6e85e94427237c889dcb889e5997c2",
+  "manifest_match": true
+}

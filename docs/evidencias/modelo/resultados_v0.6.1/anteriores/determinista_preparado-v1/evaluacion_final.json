@@ -1,0 +1,59 @@
+{
+  "artifact": "ml\\enderezado\\artifacts\\enderezado-patchcore-preparado-v1",
+  "dataset_manifest_sha256": "056af40506a714c6fc318de6d641b375205b3798f1051446cb12f95b14b33e5d",
+  "dataset_root": "C:\\Users\\alfre\\Documents\\GitHub\\IA_IMACASA\\datos-locales\\dataset_patchcore",
+  "duplicate_counts": {
+    "calibration_internal": 0,
+    "test_internal": 0,
+    "total_groups": 0,
+    "train_overlaps": 0,
+    "validation_test_overlaps": 0
+  },
+  "excluded_test_groups": [],
+  "module_version": "0.5.0",
+  "note": "Distribuciones descriptivas de anomaly_score sobre good/test; no hay umbral calibrado ni decisión OK/DEFECTO. Los grupos recuperados sin etiqueta explícita se reportan como no etiquetados.",
+  "requested_test_groups": [
+    "golpe",
+    "golpe_real_m11-4",
+    "good"
+  ],
+  "status": "ok",
+  "test_groups": {
+    "golpe": {
+      "count": 110,
+      "known_label": null,
+      "score_summary": {
+        "count": 110,
+        "max": 0.116504967212677,
+        "mean": 0.034682644514197655,
+        "min": 0.023245982825756073,
+        "p50": 0.030145104974508286,
+        "p95": 0.06358207277953624
+      }
+    },
+    "golpe_real_m11-4": {
+      "count": 45,
+      "known_label": null,
+      "score_summary": {
+        "count": 45,
+        "max": 0.15653660893440247,
+        "mean": 0.04731611332131757,
+        "min": 0.027184156700968742,
+        "p50": 0.03548867627978325,
+        "p95": 0.13929705023765557
+      }
+    },
+    "good": {
+      "count": 220,
+      "known_label": "normal",
+      "score_summary": {
+        "count": 220,
+        "max": 0.08156343549489975,
+        "mean": 0.03348892733285373,
+        "min": 0.023478154093027115,
+        "p50": 0.029657294042408466,
+        "p95": 0.062075901404023165
+      }
+    }
+  }
+}

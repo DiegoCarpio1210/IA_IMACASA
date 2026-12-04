@@ -1,0 +1,1 @@
+{"team":"Pimientero AI · G2","station":"PC08 Enderezado","version":"2.0.0","mode":"b","model":"PatchCore · torchvision-resnet18-l2l3-proj128-s0 · enderezado-patchcore-v0.6.1-resnet18","threshold":0.5,"thresholds_by_blade_model":{"M11-4":1.697,"A09-9":1.807,"A09-9p2":2.392},"default_blade_model":"M11-4","timestamp":"2026-12-03T23:17:22.744646+00:00"}

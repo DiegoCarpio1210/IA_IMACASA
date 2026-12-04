@@ -1,0 +1,28 @@
+{
+  "legacy_records_preserved": 1,
+  "event": {
+    "id": 2,
+    "station": "PC08",
+    "defect": "Sin defecto",
+    "verdict": "OK",
+    "confidence": 57.6,
+    "stamp": "2026-12-03T18:15:50-06:00",
+    "owner_id": 1,
+    "image_id": "IMG-0002",
+    "origin": "MODELO",
+    "review_status": "pending",
+    "legacy": 0,
+    "detections": "[]",
+    "image_size": "[2000, 1500]",
+    "blade_model": "M11-4",
+    "model_version": "PatchCore \u00b7 torchvision-resnet18-l2l3-proj128-s0 \u00b7 enderezado-patchcore-v0.6.1-resnet18",
+    "dataset_manifest_sha256": "5fd23b8c5e2edd8de024c57e8d24b356ec6e85e94427237c889dcb889e5997c2",
+    "inference_ms": 942.9
+  },
+  "persisted_after_restart": {
+    "model_version": "PatchCore \u00b7 torchvision-resnet18-l2l3-proj128-s0 \u00b7 enderezado-patchcore-v0.6.1-resnet18",
+    "dataset_manifest_sha256": "5fd23b8c5e2edd8de024c57e8d24b356ec6e85e94427237c889dcb889e5997c2",
+    "inference_ms": 942.9
+  },
+  "result": "PASS"
+}

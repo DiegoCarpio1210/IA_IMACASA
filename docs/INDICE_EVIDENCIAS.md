@@ -49,3 +49,11 @@ Revisión del 14/11/2026. Las capturas históricas se inspeccionaron; fechas seg
 | UI/API/Docker o calidad según archivo | 14/11/2026 | [revision-documental-20261114.json](evidencias/revision-documental-20261114.json) | Registro JSON verificado | Sin métricas industriales; capturas de fixture aislado, excepto respuestas HTTPS |
 | UI/API/Docker o calidad según archivo | 14/11/2026 | [supervisor-dashboard-20261114.png](evidencias/supervisor-dashboard-20261114.png) | Captura real del demo sintético | Sin métricas industriales; capturas de fixture aislado, excepto respuestas HTTPS |
 | UI/API/Docker o calidad según archivo | 14/11/2026 | [supervisor-historial-20261114.png](evidencias/supervisor-historial-20261114.png) | Captura real del demo sintético | Sin métricas industriales; capturas de fixture aislado, excepto respuestas HTTPS |
+
+## Evidencias v0.6.1 integradas
+
+[Paquete del responsable](evidencias/modelo) · [Ficha](MODELO_V0.6.1.md) · [Estado de reproducción y cautela estadística](CIERRE_MODELO_V061.md). Resultados reales aportados por el responsable, con reproducción local pendiente de releases.
+
+## Evidencia local con ResNet18 definitivo
+
+[Integridad, smoke, API, dashboard y persistencia](CIERRE_MODELO_V061.md#validación-local-real-de-los-releases-publicados). Resultados ejecutados localmente con artefactos verificados, diferenciados de evidencias del compañero y de pruebas stub.
