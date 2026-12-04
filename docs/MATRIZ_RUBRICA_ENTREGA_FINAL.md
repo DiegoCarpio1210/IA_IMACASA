@@ -69,3 +69,9 @@ Sin cambios al modelo, datasets, umbrales, algoritmos, dependencias ML, Word ni 
 [Detalle vigente y reproducción](CIERRE_MODELO_V061.md). GitHub Releases devolvió `[]`; modelo-v0.6.1 y dataset-v0.6.1 no estaban disponibles durante esta comprobación. No se inventaron ejecuciones locales del modelo. Las 80 imágenes aumentadas no son 80 observaciones independientes y el 3,8 % no garantiza desempeño industrial.
 
 Integración aditiva de 46 archivos. Sin modificaciones ni eliminaciones de archivos previamente rastreados durante el merge. Las únicas modificaciones posteriores son complementos de documentación. Ramas originales y respaldo preintegración conservados. Sin cambios a Word/PDF, modelo, datos, umbrales o dependencias, sin entrenamientos ni push.
+
+## Resultado vigente de integración real
+
+Servicio Docker IMPLEMENTADO Y VERIFICADO localmente con PatchCore ResNet18, salvo túnel pendiente. Demo VERIFICADA sobre muestras OK/DEFECTO y fallo conocido, sin garantía industrial. MLOps con releases, hashes, loader y smoke verificados, CI remoto y automatización de despliegue pendientes. Plan (15), planta (10), datos (10) e integración de estaciones (5) conservan estado PROPUESTO Y DOCUMENTADO. Calidad (5) actualizada con evidencia local reproducible. Pesos oficiales de servicio (20), demo (15) y MLOps (20) se mantienen, sin atribuir calificación.
+
+[Detalle de pruebas y límites](CIERRE_MODELO_V061.md#validación-local-real-de-los-releases-publicados). Sin pruebas ejecutadas fallidas. Trazabilidad parcial porque los eventos no persisten versión de modelo/dataset ni tiempo de inferencia. Sin cambios al modelo ni Word/PDF, sin eliminaciones ni push.

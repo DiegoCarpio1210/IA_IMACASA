@@ -1,0 +1,43 @@
+{
+  "datos-locales\\dataset_patchcore\\good\\test\\good\\ok_0021.jpg": {
+    "verdict": "OK",
+    "confidence": 0.567,
+    "mode": "b",
+    "detections": [],
+    "image_size": [
+      1024,
+      320
+    ],
+    "inference_ms": 250.7
+  },
+  "datos-locales\\dataset_patchcore\\good\\test\\golpe\\golpe_0021.jpg": {
+    "verdict": "DEFECTO",
+    "confidence": 0.762,
+    "mode": "b",
+    "detections": [
+      {
+        "bbox": [
+          263,
+          193,
+          63,
+          62
+        ],
+        "score": 0.696
+      },
+      {
+        "bbox": [
+          856,
+          195,
+          62,
+          58
+        ],
+        "score": 0.658
+      }
+    ],
+    "image_size": [
+      1024,
+      320
+    ],
+    "inference_ms": 111.6
+  }
+}

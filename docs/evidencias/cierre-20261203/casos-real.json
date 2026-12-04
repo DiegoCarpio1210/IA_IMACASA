@@ -1,0 +1,109 @@
+{
+  "OK": {
+    "verdict": "OK",
+    "confidence": 0.576,
+    "mode": "b",
+    "detections": [],
+    "image_size": [
+      2000,
+      1500
+    ],
+    "inference_ms": 803.7
+  },
+  "DEFECTO": {
+    "verdict": "DEFECTO",
+    "confidence": 0.608,
+    "mode": "b",
+    "detections": [
+      {
+        "bbox": [
+          157,
+          772,
+          402,
+          177
+        ],
+        "score": 0.607
+      },
+      {
+        "bbox": [
+          1004,
+          742,
+          216,
+          178
+        ],
+        "score": 0.587
+      },
+      {
+        "bbox": [
+          892,
+          863,
+          122,
+          93
+        ],
+        "score": 0.528
+      },
+      {
+        "bbox": [
+          1386,
+          935,
+          91,
+          16
+        ],
+        "score": 0.522
+      },
+      {
+        "bbox": [
+          916,
+          815,
+          48,
+          24
+        ],
+        "score": 0.516
+      }
+    ],
+    "image_size": [
+      2000,
+      1500
+    ],
+    "inference_ms": 756.2
+  },
+  "fallo_conocido": {
+    "verdict": "DEFECTO",
+    "confidence": 0.68,
+    "mode": "b",
+    "detections": [
+      {
+        "bbox": [
+          503,
+          205,
+          54,
+          35
+        ],
+        "score": 0.551
+      },
+      {
+        "bbox": [
+          852,
+          195,
+          27,
+          26
+        ],
+        "score": 0.544
+      },
+      {
+        "bbox": [
+          811,
+          153,
+          36,
+          50
+        ],
+        "score": 0.534
+      }
+    ],
+    "image_size": [
+      1024,
+      320
+    ],
+    "inference_ms": 172.1
+  }
+}

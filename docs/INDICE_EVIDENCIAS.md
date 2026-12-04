@@ -53,3 +53,7 @@ Revisión del 14/11/2026. Las capturas históricas se inspeccionaron; fechas seg
 ## Evidencias v0.6.1 integradas
 
 [Paquete del responsable](evidencias/modelo) · [Ficha](MODELO_V0.6.1.md) · [Estado de reproducción y cautela estadística](CIERRE_MODELO_V061.md). Resultados reales aportados por el responsable, con reproducción local pendiente de releases.
+
+## Evidencia local con ResNet18 definitivo
+
+[Integridad, smoke, API, dashboard y persistencia](CIERRE_MODELO_V061.md#validación-local-real-de-los-releases-publicados). Resultados ejecutados localmente con artefactos verificados, diferenciados de evidencias del compañero y de pruebas stub.

@@ -35,3 +35,7 @@ La confianza expresa distancia al umbral, no probabilidad calibrada. Las métric
 ## Cierre de infraestructura
 
 [Responsables, integración del artefacto, persistencia, respaldos y operación](docs/INTEGRACION_MODELO_Y_OPERACION.md). Modelo real PENDIENTE DEL RESPONSABLE DEL MODELO. Docker, túnel y aceptación industrial PENDIENTES DE VALIDACIÓN EXTERNA. Las pruebas stub solo acreditan infraestructura y contrato.
+
+## Validación real posterior a publicación de releases
+
+[Resultados vigentes y reproducción](docs/CIERRE_MODELO_V061.md#validación-local-real-de-los-releases-publicados). Releases y hashes verificados, smoke ResNet18 APROBADO, Docker PatchCore, endpoints, dashboard y persistencia comprobados localmente. Las notas anteriores de releases ausentes quedan como históricas. Trazabilidad completa por versión de modelo/dataset y túnel continúan pendientes.
